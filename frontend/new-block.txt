@@ -1,0 +1,10 @@
+﻿                        <UgandaLocationSelect
+                          value={regLocationObj}
+                          onChange={setRegLocationObj}
+                          errors={{
+                            region: fieldError.regLocation,
+                            district: fieldError.regLocation,
+                            subCounty: fieldError.regSubCounty,
+                            village: fieldError.regVillage,
+                          }}
+                        />

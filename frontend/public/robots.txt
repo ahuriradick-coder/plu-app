@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /staff/
+Disallow: /dashboard
+Disallow: /notifications
+Sitemap: https://plu-mobi.org/sitemap.xml

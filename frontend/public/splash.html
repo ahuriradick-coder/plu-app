@@ -1,0 +1,116 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PLU Mobi · Loading</title>
+  <style>#splash{--yellow:#ffff01;--ink:#0b0b0b;--red:#d4141c;--paper:#e9e4da;--ease:cubic-bezier(.22, 1, .36, 1);--snap:cubic-bezier(.76, 0, .24, 1);--glide:cubic-bezier(.25, .1, .2, 1);z-index:9999;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;flex-direction:column;display:flex;position:fixed;inset:0;overflow:hidden}#splash *,#splash :before,#splash :after{box-sizing:border-box;margin:0}#splash .half{transition:transform .9s var(--snap);flex:1;position:relative;overflow:hidden}#splash .pic{background:var(--paper);animation:pluShutT .9s var(--snap) backwards}#splash .mark{background:var(--yellow);animation:pluShutB .9s var(--snap) backwards;justify-content:center;align-items:center;display:flex}#splash.out .pic{transform:translateY(-101%)}#splash.out .mark{transform:translateY(101%)}#splash .zoom{transform-origin:50% 30%;animation:pluPush 4.6s var(--glide) .2s both;position:absolute;inset:0}#splash .zoom img{-o-object-fit:cover;object-fit:cover;-o-object-position:top center;object-position:top center;width:100%;height:100%;display:block}#splash .stage{aspect-ratio:382/523;height:76%;animation:pluDrift 4.8s var(--glide) .2s both;position:relative}#splash .lay{left:var(--l);top:var(--t);width:var(--w);height:var(--h);position:absolute}#splash .lay img{width:100%;height:100%;display:block}#splash .sl{height:100%;animation:pluFlagIn .8s var(--ease) calc(.55s + var(--i) * 13ms) backwards;position:absolute;top:0}#splash .sl>div{height:100%;animation:pluWave 1.5s ease-in-out calc(var(--i) * -42ms) infinite alternate}#splash .lion{transform-origin:50% 100%;animation:pluLionIn 1.2s var(--ease) .95s backwards}#splash .lion img{transform-origin:50% 100%;animation:3.2s ease-in-out 2.3s infinite alternate pluBreathe}#splash .ln{overflow:hidden}#splash .ln img{animation:pluUp 1s var(--ease) var(--d) backwards}#splash .l3{animation:pluWipeX .9s var(--ease) 1.75s backwards}#splash .shine{animation:4.2s cubic-bezier(.4,0,.2,1) 2.5s infinite backwards pluSheen}#splash .shine img{filter:brightness(0)invert();opacity:.55}#splash:not(.go),#splash:not(.go) *{animation-play-state:paused}#splash .band{z-index:4;background:#0b0b0b24;height:8px;margin-top:-4px;transition:opacity .25s;animation:.5s .6s backwards pluFade;position:absolute;top:50%;left:0;right:0}#splash .band div{clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);display:flex;position:absolute;inset:0}#splash .band i{flex:1}#splash .band i:nth-child(3n+1){background:var(--ink)}#splash .band i:nth-child(3n+2){background:var(--yellow)}#splash .band i:nth-child(3n){background:var(--red)}#splash.out .band{opacity:0}@keyframes pluUp{0%{transform:translateY(105%)}}@keyframes pluFlagIn{0%{opacity:0;transform:translate(-18px)}}@keyframes pluWave{0%{transform:translateY(calc(var(--a) * -1))}to{transform:translateY(var(--a))}}@keyframes pluLionIn{0%{clip-path:inset(100% 0 0);transform:translateY(14px)scale(1.05)}}@keyframes pluBreathe{to{transform:scale(1.014)}}@keyframes pluWipeX{0%{clip-path:inset(0 100% 0 0)}}@keyframes pluSheen{0%{clip-path:polygon(-40% 0,-25% 0,-45% 100%,-60% 100%)}45%,to{clip-path:polygon(125% 0,140% 0,120% 100%,105% 100%)}}@keyframes pluShutT{0%{transform:translateY(-100%)}}@keyframes pluShutB{0%{transform:translateY(100%)}}@keyframes pluShutL{0%{transform:translate(-100%)}}@keyframes pluShutR{0%{transform:translate(100%)}}@keyframes pluPush{to{transform:scale(1.22)}}@keyframes pluDrift{to{transform:scale(1.07)}}@keyframes pluFade{0%{opacity:0}}@media (prefers-reduced-motion:reduce){#splash .stage *,#splash .half,#splash .zoom,#splash .stage,#splash .band{clip-path:none!important;animation:.3s backwards pluFade!important;transform:none!important}#splash .shine{display:none}#splash.out .half{opacity:0;transform:none}#splash .half{transition:opacity .3s}}@media (width>=768px) and (aspect-ratio>=1){#splash{flex-direction:row}#splash .pic{animation-name:pluShutL}#splash .mark{animation-name:pluShutR}#splash.out .pic{transform:translate(-101%)}#splash.out .mark{transform:translate(101%)}#splash .band{width:8px;height:auto;margin:0 0 0 -4px;inset:0 auto 0 50%}#splash .band div{clip-path:inset(0 0 calc((1 - var(--p,0)) * 100%) 0);flex-direction:column}#splash .stage{height:70%}}</style>
+</head>
+<body>
+  <div id="splash" role="progressbar" aria-label="Loading PLU Mobi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <section class="half pic">
+      <div class="zoom">
+        <img src="/splash/mk-portrait.png" width="1254" height="1254" alt="General Muhoozi Kainerugaba, Chairman of PLU" />
+      </div>
+    </section>
+    <section class="half mark">
+      <div class="stage" role="img" aria-label="Patriotic League of Uganda logo">
+        <div class="lay" id="rib" style="--l:15.881%;--t:10.899%;--w:72.6%;--h:30.529%"></div>
+        <div class="lay lion" style="--l:20.942%;--t:27.087%;--w:62.391%;--h:30.019%">
+          <img src="/splash/layers/lion.png" alt="" />
+        </div>
+        <div class="lay ln" style="--l:10.471%;--t:59.465%;--w:79.319%;--h:12.747%;--d:1.35s">
+          <img src="/splash/layers/line1.png" alt="" />
+        </div>
+        <div class="lay ln" style="--l:18.412%;--t:71.511%;--w:65.445%;--h:13.321%;--d:1.47s">
+          <img src="/splash/layers/line2.png" alt="" />
+        </div>
+        <div class="lay l3" style="--l:25.218%;--t:86.616%;--w:53.927%;--h:4.143%">
+          <img src="/splash/layers/line3.png" alt="" />
+        </div>
+        <div class="lay shine" style="--l:10.471%;--t:10.899%;--w:79.319%;--h:79.86%" aria-hidden="true">
+          <img src="/splash/layers/full.png" alt="" />
+        </div>
+      </div>
+    </section>
+    <div class="band" aria-hidden="true">
+      <div id="fill"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById("splash");
+      var rib = document.getElementById("rib");
+      var fill = document.getElementById("fill");
+      if (!el || !rib || !fill) return;
+
+      function slices() {
+        var W = rib.clientWidth;
+        var Hh = rib.clientHeight;
+        if (!W || !Hh) return;
+        var N = 64;
+        var w = W / N;
+        rib.innerHTML = "";
+        for (var i = 0; i < N; i++) {
+          var d = document.createElement("div");
+          d.className = "sl";
+          d.style.cssText = "left:" + i * w + "px;width:" + (w + 1) + "px;--i:" + i + ";--a:" + ((i / N) * W * 0.05) + "px";
+          var inner = document.createElement("div");
+          inner.style.cssText = "background:url(/splash/layers/ribbon.png) " + (-i * w) + "px 0/" + W + "px " + Hh + "px no-repeat";
+          d.appendChild(inner);
+          rib.appendChild(d);
+        }
+      }
+
+      var MIN = 4000;
+      var t0 = 0;
+      var loaded = document.readyState === "complete";
+      var appMounted = false;
+      var p = 0;
+      var said = -1;
+      var exited = false;
+
+      window.addEventListener("load", function () { loaded = true; });
+      window.addEventListener("resize", function () { if (el.isConnected && !exited) slices(); });
+
+      window.__dismissSplash = function () { appMounted = true; };
+
+      function exit() {
+        if (exited) return;
+        exited = true;
+        el.classList.add("out");
+        var end = function () { if (el.isConnected) el.remove(); window.dispatchEvent(new CustomEvent("splash:done")); };
+        var pic = el.querySelector(".pic");
+        if (pic) pic.addEventListener("transitionend", end, { once: true });
+        setTimeout(end, 1400);
+      }
+
+      function frame(now) {
+        var t = now - t0;
+        var k = Math.min(t / MIN, 1);
+        var v = k * k * (3 - 2 * k) + 0.035 * Math.sin(k * 19) * (1 - k);
+        v = Math.max(p, Math.min(v, 0.96));
+        if ((loaded || appMounted) && t >= MIN) v = 1;
+        p = v;
+        fill.style.setProperty("--p", p);
+        var q = Math.floor(p * 4);
+        if (q !== said) { said = q; el.setAttribute("aria-valuenow", Math.min(q * 25, 100)); }
+        if (p < 1) { requestAnimationFrame(frame); } else { setTimeout(exit, 350); }
+      }
+
+      slices();
+      var rp = new Image();
+      rp.src = "/splash/layers/ribbon.png";
+      var imgs = Array.prototype.slice.call(el.querySelectorAll("img")).concat(rp);
+      Promise.all(imgs.map(function (img) { return img.decode ? img.decode().catch(function () { return 0; }) : Promise.resolve(); })).then(function () {
+        slices();
+        t0 = performance.now();
+        el.classList.add("go");
+        requestAnimationFrame(frame);
+      });
+
+      setTimeout(exit, 6500);
+    })();
+  </script>
+</body>
+</html>

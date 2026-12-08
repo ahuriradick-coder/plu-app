@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Build output
+dist/
+frontend/dist/
+build/
+
+# Prisma generated
+.prisma/
+
+# User uploads (real photos - not for git)
+backend/uploads/
+
+# Databases (never commit)
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backup-*
+*.bak
+*.bak2
+*.orig
+
+# Dev scripts we created (not app code)
+*.ps1
+*.cjs
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Vite
+.vite/
+
+# Keep example env files (they're templates, no secrets)
+!backend/.env.example
+!backend/.env.production.example

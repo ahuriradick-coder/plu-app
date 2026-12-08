@@ -1,0 +1,29 @@
+﻿# Dependencies
+node_modules/
+
+# Environment (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Build output (frontend is compiled elsewhere)
+assets/
+
+# Scraped artifacts (not source)
+live-endorsement.html
+live-home.html
+district-totals.json
+public-endorsement.js
+endorsement-form.js
+
+# Local state
+prisma/dev.db
+prisma/dev.db-journal
+uploads/
+*.bak
+*.bak-*
+*.log
+
+# OS junk
+Thumbs.db
+.DS_Store
