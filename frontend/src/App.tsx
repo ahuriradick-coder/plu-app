@@ -60,7 +60,7 @@ export default function App() {
         <Toaster position="top-center" richColors />
         <InstallPrompt />
         <Routes>
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Splash />} />
         </Routes>
       </BrowserRouter>
     );
