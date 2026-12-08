@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { api } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { notify } from "../lib/notify";
@@ -45,8 +46,8 @@ export default function Admin() {
     setLoading(true);
     setError("");
     Promise.all([
-      fetch("/api/admin/stats?period=1m", { headers }).then(r => r.ok ? r.json() : Promise.reject("stats")),
-      fetch("/api/admin/users?page=" + page + "&limit=" + limit + (search ? "&q=" + encodeURIComponent(search) : ""), { headers })
+      fetch(api("/admin/stats?period=1m"), { headers }).then(r => r.ok ? r.json() : Promise.reject("stats")),
+      fetch(api("/admin/users?page=") + page + "&limit=" + limit + (search ? "&q=" + encodeURIComponent(search) : ""), { headers })
         .then(r => r.ok ? r.json() : Promise.reject("users")),
     ])
       .then(([s, u]) => {
@@ -64,7 +65,7 @@ export default function Admin() {
     if (!confirm(action === "suspend" ? "Suspend " + member.name + "?" : "Activate " + member.name + "?")) return;
     setActionId(member.id);
     try {
-      const r = await fetch("/api/admin/users/" + member.id + "/" + action, {
+      const r = await fetch(api("/admin/users/") + member.id + "/" + action, {
         method: "POST",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       });
@@ -211,7 +212,7 @@ export default function Admin() {
             <input
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1); }}
-              placeholder="Search by name, PC, phoneÃ¢â‚¬Â¦"
+              placeholder="Search by name, PC, phoneÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦"
               className="w-full pl-9 pr-3 py-2.5 border border-ink-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-plu-yellow"
             />
           </div>
@@ -235,7 +236,7 @@ export default function Admin() {
                       {m.isAdmin && <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-plu-yellow text-ink-900 font-black uppercase">Admin</span>}
                       <span className={"text-[9px] px-1.5 py-0.5 rounded-full font-black uppercase " + statusColor(m.status)}>{m.status}</span>
                     </div>
-                    <p className="text-[11px] text-ink-400 truncate">{m.pcNumber} Ã‚Â· {m.phone || "no phone"} Ã‚Â· {m.location}</p>
+                    <p className="text-[11px] text-ink-400 truncate">{m.pcNumber} Ãƒâ€šÃ‚Â· {m.phone || "no phone"} Ãƒâ€šÃ‚Â· {m.location}</p>
                   </div>
                   <button
                     onClick={() => toggleSuspend(m)}
@@ -252,9 +253,9 @@ export default function Admin() {
 
           {pages > 1 && (
             <div className="flex items-center justify-between mt-4 pt-3 border-t border-ink-100">
-              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="text-xs font-bold text-ink-700 disabled:opacity-40">Ã¢â€ Â Prev</button>
+              <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="text-xs font-bold text-ink-700 disabled:opacity-40">ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Prev</button>
               <span className="text-xs text-ink-400">Page {page} of {pages}</span>
-              <button onClick={() => setPage(p => Math.min(pages, p + 1))} disabled={page === pages} className="text-xs font-bold text-ink-700 disabled:opacity-40">Next Ã¢â€ â€™</button>
+              <button onClick={() => setPage(p => Math.min(pages, p + 1))} disabled={page === pages} className="text-xs font-bold text-ink-700 disabled:opacity-40">Next ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</button>
             </div>
           )}
         </section>

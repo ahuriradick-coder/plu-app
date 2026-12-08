@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import LanguageSwitcher from "../components/LanguageSwitcher";
@@ -70,12 +71,12 @@ export default function Dashboard() {
     if (!token) { navigate("/login"); return; }
     const headers = { Authorization: "Bearer " + token };
     Promise.all([
-      fetch("/api/members/me", { headers }).then(r => {
+      fetch(api("/members/me"), { headers }).then(r => {
         if (r.status === 401) { logout(); navigate("/login"); throw new Error("Session expired"); }
         if (!r.ok) throw new Error("Could not load profile");
         return r.json();
       }),
-      fetch("/api/members/me/activity", { headers })
+      fetch(api("/members/me/activity"), { headers })
         .then(r => r.ok ? r.json() : { entries: [] })
         .catch(() => ({ entries: [] })),
     ])

@@ -1,11 +1,12 @@
 import { create } from "zustand";
+import { api } from "../lib/apiBase";
 
 export const useAuth = create<any>((set) => ({
   token: localStorage.getItem("plu_token"),
   member: JSON.parse(localStorage.getItem("plu_member") || "null"),
 
   login: async (identifier: string, pin: string, rememberMe = false) => {
-    const r = await fetch("/api/auth/login", {
+    const r = await fetch(api("/auth/login"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier, pin, rememberMe }),
@@ -20,7 +21,7 @@ export const useAuth = create<any>((set) => ({
   },
 
   verifyMfa: async (mfaToken: string, code: string, rememberMe = false) => {
-    const r = await fetch("/api/auth/mfa/verify", {
+    const r = await fetch(api("/auth/mfa/verify"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mfaToken, code, rememberMe }),
@@ -41,7 +42,7 @@ export const useAuth = create<any>((set) => ({
 }));
 
 export async function requestReset(identifier: string) {
-  const r = await fetch("/api/auth/forgot", {
+  const r = await fetch(api("/auth/forgot"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ identifier }),
@@ -52,7 +53,7 @@ export async function requestReset(identifier: string) {
 }
 
 export async function confirmReset(token: string, pin: string) {
-  const r = await fetch("/api/auth/reset", {
+  const r = await fetch(api("/auth/reset"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ token, pin }),
@@ -77,7 +78,7 @@ export async function register(payload: {
   identityNumber?: string;
   consent: boolean;
 }) {
-  const r = await fetch("/api/auth/register", {
+  const r = await fetch(api("/auth/register"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

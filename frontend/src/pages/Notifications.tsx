@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { api } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { ArrowLeft, Bell, CheckCircle2, AlertCircle, Info } from "lucide-react";
@@ -21,7 +22,7 @@ export default function Notifications() {
 
   useEffect(() => {
     setLoading(true);
-    fetch("/api/notifications", { headers: { Authorization: "Bearer " + token } })
+    fetch(api("/notifications"), { headers: { Authorization: "Bearer " + token } })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(j => setItems(j.notifications || j.records || []))
       .catch(() => setError("Could not load notifications"))

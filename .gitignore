@@ -52,3 +52,13 @@ Thumbs.db
 # Keep example env files (they're templates, no secrets)
 !backend/.env.example
 !backend/.env.production.example
+# Duplicate nested folders (bug from earlier copies)
+backend/prisma/prisma/
+backend/src/src/
+backend/test/test/
+backend/src/middleware/New Text Document.txt
+
+# Backup files
+*.bak*
+*.broken-*
+.bak2-security

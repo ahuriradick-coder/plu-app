@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { api } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth, requestReset, confirmReset, register as apiRegister } from "../lib/auth";
 import { useTranslation } from "react-i18next";
@@ -263,7 +264,7 @@ export default function Splash() {
         fe.regIdentity = "Enter a valid NIN (e.g. CM91041234567AB) or passport number";
       }
     }
-    // Photo check moved to backend Ã¢â‚¬â€ server rejects if missing
+    // Photo check moved to backend ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â server rejects if missing
     if (!regConsent) fe.regConsent = "Please accept Terms and Privacy";
     setFieldError(fe);
     if (Object.keys(fe).length) return;
@@ -298,7 +299,7 @@ export default function Splash() {
       fd.append("consent", "true");
       if (regPhoto) fd.append("photo", regPhoto);
 
-      const r = await fetch("/api/auth/register", {
+      const r = await fetch(api("/auth/register"), {
         method: "POST",
         body: fd,
       });
@@ -332,7 +333,7 @@ export default function Splash() {
                 <img src="/plu-logo-96.png" alt="PLU" className="w-8 h-8 rounded-full ring-2 ring-plu-yellow/40" />
                 <div>
                   <p className="text-[10px] font-bold text-plu-yellow tracking-[0.25em] uppercase">PLU Mobi</p>
-                  <p className="text-[9px] text-white/50 font-medium">v3.0 Ãƒâ€šÃ‚Â· Secure</p>
+                  <p className="text-[9px] text-white/50 font-medium">v3.0 ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Secure</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -528,7 +529,7 @@ export default function Splash() {
                       )}
                       {regPhotoError && <p className="text-[11px] text-plu-red/90 mt-1.5">{regPhotoError}</p>}
                       {fieldError.regPhoto && <p className="text-[11px] text-plu-red/90 mt-1.5">{fieldError.regPhoto}</p>}
-                      <p className="text-[10px] text-white/40 mt-1">JPG / PNG / WEBP Ãƒâ€šÃ‚Â· max 2MB</p>
+                      <p className="text-[10px] text-white/40 mt-1">JPG / PNG / WEBP ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· max 2MB</p>
                     </div>
 
                     <div>
@@ -655,19 +656,19 @@ export default function Splash() {
                       <p className="text-xs font-bold text-white uppercase tracking-wider mb-2">What happens next</p>
                       <ul className="space-y-2 text-xs text-white/70">
                         <li className="flex items-start gap-2">
-                          <span className="text-plu-yellow mt-0.5">ÃƒÂ¢Ã¢â‚¬â€Ã‚Â</span>
+                          <span className="text-plu-yellow mt-0.5">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â</span>
                           <span>Your ID photo is under review. Approval typically takes up to 24 hours.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-plu-yellow mt-0.5">ÃƒÂ¢Ã¢â‚¬â€Ã‚Â</span>
+                          <span className="text-plu-yellow mt-0.5">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â</span>
                           <span>A confirmation email has been sent to your registered address.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-plu-yellow mt-0.5">ÃƒÂ¢Ã¢â‚¬â€Ã‚Â</span>
+                          <span className="text-plu-yellow mt-0.5">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â</span>
                           <span>Once your photo is approved, your PLU card will be issued.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-plu-yellow mt-0.5">ÃƒÂ¢Ã¢â‚¬â€Ã‚Â</span>
+                          <span className="text-plu-yellow mt-0.5">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â</span>
                           <span>You can access your dashboard right now to see your card status.</span>
                         </li>
                       </ul>
@@ -770,7 +771,7 @@ export default function Splash() {
                     <button type="button" onClick={() => setModal("support")} className="hover:text-plu-yellow transition py-2 px-1">Support</button>
                   </div>
                   <p className="text-center text-[9px] text-white/25 mt-4 tracking-[0.2em] uppercase">
-                    Ã‚Â© 2026 Patriotic League of Uganda
+                    Ãƒâ€šÃ‚Â© 2026 Patriotic League of Uganda
                   </p>
                 </>
               )}
