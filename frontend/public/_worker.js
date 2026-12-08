@@ -1,10 +1,15 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const response = await env.ASSETS.fetch(request);
-    if (response.status === 404 && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/assets/")) {
-      return env.ASSETS.fetch(new URL("/index.html", url));
+    const pathname = url.pathname;
+
+    if (pathname.startsWith("/api/") || pathname.startsWith("/assets/")) {
+      return env.ASSETS.fetch(request);
     }
-    return response;
+
+    const asset = await env.ASSETS.fetch(request);
+    if (asset.status !== 404) return asset;
+
+    return env.ASSETS.fetch(new URL("/index.html", url));
   }
 };
