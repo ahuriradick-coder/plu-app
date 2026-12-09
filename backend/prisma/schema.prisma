@@ -294,4 +294,32 @@ model IdempotencyRecord {
   expiresAt    DateTime
   @@index([expiresAt])
 }
+model Notification {
+  id        String   @id @default(cuid())
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  severity  String   @default("info")
+  category  String   @default("announcement")
+  alertId   String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
 
+  @@index([memberId])
+  @@index([readAt])
+}
+model BroadcastAlert {
+  id             String   @id @default(cuid())
+  title          String
+  body           String
+  severity       String   @default("info")
+  category       String   @default("announcement")
+  targetLevel    String   @default("all")
+  targetRegion   String?
+  targetDistrict String?
+  createdById    String
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -98,6 +98,9 @@ export default function Admin() {
           <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Events
           </button>
+          <button onClick={() => navigate("/admin/alerts")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Alerts
+          </button>
         </div>
  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
  {[1,2,3,4].map(i => (
@@ -160,6 +163,9 @@ export default function Admin() {
           </button>
           <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Events
+          </button>
+          <button onClick={() => navigate("/admin/alerts")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Alerts
           </button>
         </div>
  {/* Stats */}
