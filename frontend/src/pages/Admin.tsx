@@ -91,6 +91,11 @@ export default function Admin() {
  <div className="min-h-screen bg-ink-50 pb-24">
  <div className="bg-ink-900 h-16" />
  <main className="max-w-4xl mx-auto px-4 py-5 space-y-5">
+        <div className="flex justify-end">
+          <button onClick={() => navigate("/admin/officers")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Officers
+          </button>
+        </div>
  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
  {[1,2,3,4].map(i => (
  <div key={i} className="bg-white rounded-2xl shadow-lg p-4 border border-ink-100 animate-pulse">
@@ -146,6 +151,11 @@ export default function Admin() {
  </header>
 
  <main className="max-w-4xl mx-auto px-4 py-5 space-y-5">
+        <div className="flex justify-end">
+          <button onClick={() => navigate("/admin/officers")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Officers
+          </button>
+        </div>
  {/* Stats */}
  {stats && (
  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
