@@ -135,7 +135,7 @@ export default function Dashboard() {
   })();
 
   const maskedId = member.identityNumber
-    ? "â€¢â€¢â€¢â€¢ " + member.identityNumber.slice(-4)
+    ? "•••• " + member.identityNumber.slice(-4)
     : "Not provided";
 
   const locationFull = member.pathway === "DIASPORA"
@@ -186,7 +186,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-ink-50 via-white to-ink-50 pb-24">
 
-      {/* â•â•â• HEADER â•â•â• */}
+      {/*  HEADER  */}
       <header className="bg-ink-900 sticky top-0 z-30 shadow-2xl border-b border-white/5 animate-slide-down">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -215,7 +215,7 @@ export default function Dashboard() {
 
       <main className="max-w-2xl mx-auto px-4 py-5 space-y-5 stagger">
 
-        {/* â•â•â• 1. HERO CARD â•â•â• */}
+        {/*  1. HERO CARD  */}
         <section aria-label="Membership card" className="relative rounded-3xl overflow-hidden shadow-2xl animate-fade-up sweep-overlay">
           <div className="absolute inset-0 bg-gradient-to-br from-ink-900 via-ink-800 to-ink-900"></div>
           <div className="absolute inset-0 opacity-[0.08]" style={{
@@ -295,7 +295,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* â•â•â• 1b. CARD ACTIONS (white, below card) â•â•â• */}
+        {/*  1b. CARD ACTIONS (white, below card)  */}
         <section aria-label="Card actions" className="grid grid-cols-4 gap-2">
           <button
             onClick={() => { setShowCard(true); setCardSide("front"); }}
@@ -351,7 +351,7 @@ export default function Dashboard() {
           </button>
         </section>
 
-        {/* â•â•â• 1c. MEMBER DETAILS (all signup data) â•â•â• */}
+        {/*  1c. MEMBER DETAILS (all signup data)  */}
         <section aria-label="Member details" className="bg-white rounded-2xl shadow-lg p-5 border border-ink-100 animate-fade-up">
           <h2 className="text-xs font-black text-ink-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
             <User className="w-4 h-4 text-plu-yellow" /> Member Details
@@ -422,7 +422,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* â•â•â• 2. STATUS ALERT â•â•â• */}
+        {/*  2. STATUS ALERT  */}
         {member.photoStatus === "PENDING" && (
           <section role="status" aria-label="Status" className="bg-gradient-to-r from-amber-50 to-amber-100/60 border border-amber-200 rounded-2xl p-4 shadow-sm animate-slide-down">
             <div className="flex items-start gap-3">
@@ -466,7 +466,7 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* â•â•â• 3. QUICK ACTIONS â•â•â• */}
+        {/*  3. QUICK ACTIONS  */}
         <section aria-label="Quick actions" className="bg-white rounded-2xl shadow-lg p-5 border border-ink-100 animate-fade-up">
           <h2 className="text-xs font-black text-ink-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-plu-yellow" /> Quick Actions
@@ -487,7 +487,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* â•â•â• 4. MEMBERSHIP BENEFITS â•â•â• */}
+        {/*  4. MEMBERSHIP BENEFITS  */}
         <section aria-label="Membership benefits" className="bg-white rounded-2xl shadow-lg p-5 border border-ink-100 animate-fade-up">
           <h2 className="text-xs font-black text-ink-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
             <Crown className="w-4 h-4 text-plu-yellow" /> Membership Benefits
@@ -506,7 +506,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* â•â•â• 5. PERSONAL INFORMATION â•â•â• */}
+        {/*  5. PERSONAL INFORMATION  */}
         <section aria-label="Personal information" className="bg-white rounded-2xl shadow-lg border border-ink-100 overflow-hidden animate-fade-up">
           <button onClick={() => setShowAllInfo(!showAllInfo)}
             aria-expanded={showAllInfo}
@@ -554,8 +554,8 @@ export default function Dashboard() {
                 <div className="flex items-start gap-3">
                   <User className="w-4 h-4 text-ink-400 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-[10px] text-ink-400 uppercase tracking-wider font-bold">Sex Â· Age</p>
-                    <p className="text-sm text-ink-900">{[member.sex, member.age].filter(Boolean).join(" Â· ") || "—"}</p>
+                    <p className="text-[10px] text-ink-400 uppercase tracking-wider font-bold">Sex · Age</p>
+                    <p className="text-sm text-ink-900">{[member.sex, member.age].filter(Boolean).join(" · ") || "—"}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -577,7 +577,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* â•â•â• 6. RECENT ACTIVITY â•â•â• */}
+        {/*  6. RECENT ACTIVITY  */}
         <section aria-label="Recent activity" className="bg-white rounded-2xl shadow-lg p-5 border border-ink-100 animate-fade-up">
           <h2 className="text-xs font-black text-ink-400 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
             <Clock className="w-4 h-4 text-plu-yellow" /> Recent Activity
@@ -608,7 +608,7 @@ export default function Dashboard() {
           )}
         </section>
 
-        {/* â•â•â• 7. STAFF TOOLS â•â•â• */}
+        {/*  7. STAFF TOOLS  */}
         {(member.isAdmin || member.isReviewer) && (
           <section aria-label="Staff tools" className="space-y-2 animate-fade-up">
             {member.isAdmin && (
@@ -632,7 +632,7 @@ export default function Dashboard() {
 
       </main>
 
-      {/* â•â•â• CARD MODAL â•â•â• */}
+      {/*  CARD MODAL  */}
       {showCard && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setShowCard(false)}>
@@ -695,14 +695,14 @@ export default function Dashboard() {
                       <p className="text-[7px] font-black text-plu-yellow uppercase tracking-wider">Verify this card</p>
                       <p>Scan the QR code on the front, or visit plu-mobi.test/verify and enter your PC number.</p>
                       <div className="bg-white rounded px-2 py-1 text-center font-mono text-[7px] text-ink-900 my-1">
-                        {member.pcNumber} Â· {member.name.split(" ").map(s => s[0]).join("").toUpperCase()}
+                        {member.pcNumber} · {member.name.split(" ").map(s => s[0]).join("").toUpperCase()}
                       </div>
                       <p className="text-[7px] font-black text-plu-yellow uppercase tracking-wider mt-1">Member details</p>
-                      <p>{member.pathway === "DIASPORA" ? "Diaspora Â· " + (member.country || "—") : [member.subCounty, member.region].filter(Boolean).join(" Â· ") || "—"}</p>
+                      <p>{member.pathway === "DIASPORA" ? "Diaspora · " + (member.country || "—") : [member.subCounty, member.region].filter(Boolean).join(" · ") || "—"}</p>
                       <p className="text-[6px] text-white/50">Support: support@plu-mobi.test</p>
                     </div>
                     <div className="flex justify-between text-[6px] text-white/40 uppercase pt-2 border-t border-white/10">
-                      <span>Serial Â· {member.pcNumber.replace("PC-", "PLU-")}-{new Date(member.createdAt).getFullYear()}</span>
+                      <span>Serial · {member.pcNumber.replace("PC-", "PLU-")}-{new Date(member.createdAt).getFullYear()}</span>
                       <span className="text-plu-yellow font-black">{member.pcNumber}</span>
                     </div>
                   </div>

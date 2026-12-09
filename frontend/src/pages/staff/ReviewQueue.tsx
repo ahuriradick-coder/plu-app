@@ -130,7 +130,7 @@ export default function ReviewQueue() {
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <p className="text-sm font-black text-ink-900">{item.name}</p>
-                  <p className="text-[11px] text-ink-400">{item.pcNumber} Â· submitted {new Date(item.createdAt).toLocaleDateString()}</p>
+                  <p className="text-[11px] text-ink-400">{item.pcNumber} · submitted {new Date(item.createdAt).toLocaleDateString()}</p>
                 </div>
                 <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-black uppercase">{item.status}</span>
               </div>
@@ -147,7 +147,7 @@ export default function ReviewQueue() {
                   <div className="flex gap-2">
                     <button onClick={() => { setRejecting(null); setReason(""); }} className="flex-1 py-2.5 bg-ink-100 text-ink-700 font-bold rounded-xl text-sm">Cancel</button>
                     <button onClick={() => reject(item.id)} disabled={busy === item.id} className="flex-1 py-2.5 bg-rose-600 text-white font-bold rounded-xl text-sm disabled:opacity-50">
-                      {busy === item.id ? "Rejectingâ€¦" : "Confirm reject"}
+                      {busy === item.id ? "Rejecting”¦" : "Confirm reject"}
                     </button>
                   </div>
                 </div>
@@ -157,7 +157,7 @@ export default function ReviewQueue() {
                     <XCircle className="w-4 h-4" /> Reject
                   </button>
                   <button onClick={() => approve(item.id)} disabled={busy === item.id} className="flex-1 py-2.5 bg-emerald-600 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-1.5 hover:bg-emerald-700 transition disabled:opacity-50">
-                    <CheckCircle2 className="w-4 h-4" /> {busy === item.id ? "Approvingâ€¦" : "Approve"}
+                    <CheckCircle2 className="w-4 h-4" /> {busy === item.id ? "Approving”¦" : "Approve"}
                   </button>
                 </div>
               )}

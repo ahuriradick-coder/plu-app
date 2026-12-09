@@ -1,5 +1,5 @@
-﻿/**
- * Photo upload middleware â€” magic-byte validated.
+/**
+ * Photo upload middleware ”” magic-byte validated.
  * Rejects files whose actual content is not a real image, regardless of extension.
  */
 import multer from "multer";
