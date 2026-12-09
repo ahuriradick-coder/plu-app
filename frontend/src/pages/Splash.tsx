@@ -112,7 +112,7 @@ export default function Splash() {
  fe.identifier = t("auth.errors.phoneTooShort");
  if (!pin) fe.pin = t("auth.errors.pinRequired");
  else if (!/^\d{6}$/.test(pin)) fe.pin = t("auth.errors.pinFormat");
- if (!consent) fe.consent = t("auth.errors.consentRequired");
+ // removed
  setFieldError(fe);
  return Object.keys(fe).length === 0;
  }
