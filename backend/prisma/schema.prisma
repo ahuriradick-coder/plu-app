@@ -50,7 +50,7 @@ model Member {
   totpSecret      String?
   mfaEnrolledAt   DateTime?
   createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  updatedAt      DateTime  @default(now()) @updatedAt
 
   endorsements       Endorsement[]
   reviewsReceived    ReviewDecision[]   @relation("memberReviews")
@@ -152,6 +152,21 @@ model PatrioticOfficer {
 
   @@index([identityNumber])
   @@index([region])
+  level          String    @default("district")
+  district       String?
+  phone          String?
+  email          String?
+  bio            String?
+  appointedAt    DateTime?
+  termEndsAt     DateTime?
+  publicContact  Boolean   @default(false)
+  displayOrder   Int       @default(0)
+  updatedAt      DateTime  @default(now()) @updatedAt
+
+  @@index([level])
+  @@index([district])
+  @@index([status])
+
 }
 
 model ReviewDecision {
@@ -194,7 +209,7 @@ model CorruptionReport {
   verdict           String?
   verdictNotes      String?
   createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  updatedAt      DateTime  @default(now()) @updatedAt
   evidence          CaseEvidence[]
   @@index([status])
   @@index([stage])
@@ -223,7 +238,7 @@ model Event {
   endAt       DateTime?
   createdById String
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  updatedAt      DateTime  @default(now()) @updatedAt
   rsvps       EventRSVP[]
   @@index([startAt])
 }
