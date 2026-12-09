@@ -91,9 +91,12 @@ export default function Admin() {
  <div className="min-h-screen bg-ink-50 pb-24">
  <div className="bg-ink-900 h-16" />
  <main className="max-w-4xl mx-auto px-4 py-5 space-y-5">
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
           <button onClick={() => navigate("/admin/officers")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Officers
+          </button>
+          <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Events
           </button>
         </div>
  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -151,9 +154,12 @@ export default function Admin() {
  </header>
 
  <main className="max-w-4xl mx-auto px-4 py-5 space-y-5">
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
           <button onClick={() => navigate("/admin/officers")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Officers
+          </button>
+          <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
+            Manage Events
           </button>
         </div>
  {/* Stats */}
