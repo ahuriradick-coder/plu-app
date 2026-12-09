@@ -81,8 +81,8 @@ export default function Splash() {
  setTimeout(() => {
  setShowLogin(true);
  sessionStorage.setItem("plu_splash_seen", "1");
- }, 900);
- }, 10000);
+ }, 300);
+  }, 500);
  return () => clearTimeout(t);
  }, []);
 
