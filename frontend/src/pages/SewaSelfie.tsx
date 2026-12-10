@@ -1,74 +1,33 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Camera, ArrowLeft, Plus, Download, Search } from "lucide-react";
+﻿import { PageLayout } from "../components/PageLayout";
+import { Camera, Upload, CheckCircle2 } from "lucide-react";
 
 export default function SewaSelfie() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
-
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  const uploads = [
+    { id: 1, title: "Community Cleanup", date: "Dec 8, 2026", status: "Approved", points: "+50 pts" },
+    { id: 2, title: "Voter Education Drive", date: "Dec 5, 2026", status: "Pending", points: "+50 pts" },
+    { id: 3, title: "Blood Donation Drive", date: "Dec 2, 2026", status: "Approved", points: "+50 pts" },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <Camera className="w-6 h-6" style={{ color: "#FFD400" }} />
-            <h1 className="text-2xl font-extrabold text-white">Sewa Selfie</h1>
+    <PageLayout
+      title="Sewa Selfie Verification"
+      icon={<Camera className="w-5 h-5" />}
+      color="#F59E0B"
+      data={uploads}
+      onAddNew={() => alert("Upload Photo")}
+      renderCard={(item) => (
+        <div key={item.id} className="bg-[#121212] border border-[#27272A] rounded-2xl p-6 hover:border-[#F59E0B] transition-all">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-3 rounded-xl bg-[#F59E0B]/10">
+              <Camera className="w-6 h-6 text-[#F59E0B]" />
+            </div>
+            <span className={`px-3 py-1 rounded-full text-xs font-bold ${item.status === 'Approved' ? 'bg-[#10B981]/10 text-[#10B981]' : 'bg-[#F59E0B]/10 text-[#F59E0B]'}`}>{item.status}</span>
           </div>
+          <h3 className="text-lg font-bold text-white">{item.title}</h3>
+          <p className="text-sm text-[#A1A1AA] mb-1">{item.date}</p>
+          <p className="text-sm font-bold text-[#10B981]">{item.points}</p>
         </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#FFD400" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
-      </div>
-
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#FFD400]"
-        />
-      </div>
-
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#FFD400] transition-#FFD400s">
-    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-    <p className="text-[#71767b] text-sm mt-1">{item.desc}</p>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
-          </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
-      </div>
-    </div>
+      )}
+    />
   );
 }

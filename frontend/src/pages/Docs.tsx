@@ -1,36 +1,31 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { BookOpen, ArrowLeft, Download, Search } from "lucide-react";
+﻿import { PageLayout } from "../components/PageLayout";
+import { FileText, ArrowRight } from "lucide-react";
 
 export default function Docs() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
   const docs = [
     { id: 1, title: "Getting Started", desc: "How to register and verify your PLU account." },
     { id: 2, title: "Reporting Corruption", desc: "Step-by-step guide to submitting a secure report." },
     { id: 3, title: "Admin Guide", desc: "Managing members, events, and approvals." },
   ];
-  const filtered = docs.filter(d => d.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="p-4 max-w-4xl mx-auto min-h-screen">
-      <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate(-1)} className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336]"><ArrowLeft className="w-5 h-5 text-white" /></button>
-        <BookOpen className="w-6 h-6 text-[#1d9bf0]" />
-        <h1 className="text-2xl font-extrabold text-white">Documentation</h1>
-      </div>
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input type="text" placeholder="Search docs..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#1d9bf0]" />
-      </div>
-      <div className="space-y-4">
-        {filtered.map(doc => (
-          <div key={doc.id} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#1d9bf0] transition-colors">
-            <h3 className="text-lg font-bold text-white">{doc.title}</h3>
-            <p className="text-[#71767b] text-sm mt-1">{doc.desc}</p>
+    <PageLayout
+      title="Documentation"
+      icon={<FileText className="w-5 h-5" />}
+      color="#3B82F6"
+      data={docs}
+      renderCard={(item) => (
+        <div key={item.id} className="bg-[#121212] border border-[#27272A] rounded-2xl p-6 hover:border-[#3B82F6] transition-all group cursor-pointer">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-3 rounded-xl bg-[#3B82F6]/10">
+              <FileText className="w-6 h-6 text-[#3B82F6]" />
+            </div>
+            <ArrowRight className="w-5 h-5 text-[#71717A] group-hover:text-[#3B82F6] transition-colors" />
           </div>
-        ))}
-      </div>
-    </div>
+          <h3 className="text-lg font-bold text-white mb-1">{item.title}</h3>
+          <p className="text-[#A1A1AA] text-sm">{item.desc}</p>
+        </div>
+      )}
+    />
   );
 }
