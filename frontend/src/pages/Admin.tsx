@@ -98,6 +98,9 @@ export default function Admin() {
           <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Events
           </button>
+          <button onClick={() => navigate("/admin/approvals")} className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition">
+            Approvals
+          </button>
           <button onClick={() => navigate("/admin/alerts")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Alerts
           </button>
@@ -163,6 +166,9 @@ export default function Admin() {
           </button>
           <button onClick={() => navigate("/admin/events")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Events
+          </button>
+          <button onClick={() => navigate("/admin/approvals")} className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition">
+            Approvals
           </button>
           <button onClick={() => navigate("/admin/alerts")} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
             Manage Alerts

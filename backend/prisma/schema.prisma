@@ -8,58 +8,68 @@ datasource db {
 }
 
 model Member {
-  id              String    @id @default(cuid())
-  pcNumber        String    @unique
-  phone           String?   @unique
-  alternatePhone  String?
-  email           String?
-  name            String
-  pathway         String
-  location        String
-  region          String?
-  county          String?
-  subCounty       String?
-  parish          String?
-  village         String?
-  country         String?
-  regionState     String?
-  postalCode      String?
-  streetAddress   String?
-  originDistrict  String?
-  emergencyName   String?
-  emergencyPhone  String?
-  isDiaspora      Boolean   @default(false)
-  status          String    @default("ACTIVE")
-  role            String    @default("CADRE")
-  identityNumber  String?
-  age             Int?
-  sex             String?
-  photoPath              String?
+  id             String  @id @default(cuid())
+  pcNumber       String  @unique
+  phone          String? @unique
+  alternatePhone String?
+  email          String?
+  name           String
+  pathway        String
+  location       String
+  region         String?
+  county         String?
+  subCounty      String?
+  parish         String?
+  village        String?
+  country        String?
+  regionState    String?
+  postalCode     String?
+  streetAddress  String?
+  originDistrict String?
+  emergencyName  String?
+  emergencyPhone String?
+  isDiaspora     Boolean @default(false)
+  status         String  @default("ACTIVE")
+  role           String  @default("CADRE")
+  identityNumber String?
+  age            Int?
+  sex            String?
+  photoPath      String?
 
-  photoStatus            String   @default("PENDING")
+  photoStatus String @default("PENDING")
 
-  photoRejectionReason   String?
-  signaturePath   String?
-  pinHash         String
-  resetToken      String?
-  resetExpires    DateTime?
-  isReviewer      Boolean   @default(false)
-  isAdmin         Boolean   @default(false)
-  assistedBy      String?
-  mfaEnabled      Boolean   @default(false)
-  totpSecret      String?
-  mfaEnrolledAt   DateTime?
-  createdAt       DateTime  @default(now())
-  updatedAt      DateTime  @default(now()) @updatedAt
+  photoRejectionReason String?
+  signaturePath        String?
+  pinHash              String
+  resetToken           String?
+  resetExpires         DateTime?
+  isReviewer           Boolean   @default(false)
+  isAdmin              Boolean   @default(false)
+  assistedBy           String?
+  mfaEnabled           Boolean   @default(false)
+  totpSecret           String?
 
-  endorsements       Endorsement[]
-  reviewsReceived    ReviewDecision[]   @relation("memberReviews")
-  reviewsGiven       ReviewDecision[]   @relation("reviewerDecisions")
-  consents           Consent[]
-  correctionTickets  CorrectionTicket[]
-  pushSubscriptions  PushSubscription[]
-  sessions           Session[]
-  backupCodes        BackupCode[]
+  // Gamification
+  points        Int                @default(0)
+  referralCode  String?            @unique
+  referredById  String?
+  referredBy    Member?            @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals     Member[]           @relation("Referrals")
+  badges        MemberBadge[]
+  pointHistory  PointTransaction[]
+  mfaEnrolledAt DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @default(now()) @updatedAt
+
+  endorsements      Endorsement[]
+  reviewsReceived   ReviewDecision[]   @relation("memberReviews")
+  reviewsGiven      ReviewDecision[]   @relation("reviewerDecisions")
+  consents          Consent[]
+  correctionTickets CorrectionTicket[]
+  pushSubscriptions PushSubscription[]
+  sessions          Session[]
+  backupCodes       BackupCode[]
+  notifications     Notification[]
 
   @@index([status])
   @@index([identityNumber])
@@ -69,52 +79,52 @@ model Member {
 }
 
 model Session {
-  id           String   @id @default(cuid())
-  memberId     String
-  member       Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  deviceLabel  String   @default("Unknown device")
-  userAgent    String?
-  ipAddress    String?
-  lastSeenAt   DateTime @default(now())
-  createdAt    DateTime @default(now())
-  revokedAt    DateTime?
-  jti          String   @unique
+  id          String    @id @default(cuid())
+  memberId    String
+  member      Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  deviceLabel String    @default("Unknown device")
+  userAgent   String?
+  ipAddress   String?
+  lastSeenAt  DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  revokedAt   DateTime?
+  jti         String    @unique
 
   @@index([memberId])
   @@index([jti])
 }
 
 model BackupCode {
-  id         String   @id @default(cuid())
-  memberId   String
-  member     Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  codeHash   String
-  usedAt     DateTime?
-  createdAt  DateTime @default(now())
+  id        String    @id @default(cuid())
+  memberId  String
+  member    Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 
   @@index([memberId])
 }
 
 model Endorsement {
-  id              String    @id @default(cuid())
-  memberId        String?
-  member          Member?   @relation(fields: [memberId], references: [id])
-  firstName       String?
-  lastName        String?
-  ageGroup        String?
-  gender          String?
-  district        String?
-  region          String?
-  ninHash         String?
-  message         String?
-  source          String?
-  submissionId    String?
-  consentGiven    Boolean?
-  consentPublish  Boolean?
-  legacyId        String?
-  assistedBy      String?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @default(now()) @updatedAt
+  id             String   @id @default(cuid())
+  memberId       String?
+  member         Member?  @relation(fields: [memberId], references: [id])
+  firstName      String?
+  lastName       String?
+  ageGroup       String?
+  gender         String?
+  district       String?
+  region         String?
+  ninHash        String?
+  message        String?
+  source         String?
+  submissionId   String?
+  consentGiven   Boolean?
+  consentPublish Boolean?
+  legacyId       String?
+  assistedBy     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @default(now()) @updatedAt
 
   @@index([assistedBy])
 }
@@ -126,32 +136,30 @@ model AuditLog {
   targetPc  String?
   meta      String?
   createdAt DateTime @default(now())
+
   @@index([action])
   @@index([actorPc])
 }
 
 model PatrioticOfficer {
-  id              String    @id @default(cuid())
-  poNumber        String    @unique
-  name            String
-  role            String
-  location        String
-  status          String    @default("ACTIVE")
-  identityNumber  String?
-  photoPath       String?
-  dateOfBirth     DateTime?
-  maritalStatus   String?
-  occupation      String?
-  sex             String?
-  subCounty       String?
-  village         String?
-  county          String?
-  parish          String?
-  region          String?
-  linkedMemberId  String?
-
-  @@index([identityNumber])
-  @@index([region])
+  id             String    @id @default(cuid())
+  poNumber       String    @unique
+  name           String
+  role           String
+  location       String
+  status         String    @default("ACTIVE")
+  identityNumber String?
+  photoPath      String?
+  dateOfBirth    DateTime?
+  maritalStatus  String?
+  occupation     String?
+  sex            String?
+  subCounty      String?
+  village        String?
+  county         String?
+  parish         String?
+  region         String?
+  linkedMemberId String?
   level          String    @default("district")
   district       String?
   phone          String?
@@ -163,10 +171,11 @@ model PatrioticOfficer {
   displayOrder   Int       @default(0)
   updatedAt      DateTime  @default(now()) @updatedAt
 
+  @@index([identityNumber])
+  @@index([region])
   @@index([level])
   @@index([district])
   @@index([status])
-
 }
 
 model ReviewDecision {
@@ -178,68 +187,72 @@ model ReviewDecision {
   decision   String
   reason     String?
   createdAt  DateTime @default(now())
+
   @@index([memberId])
   @@index([reviewerId])
 }
 
 model CorruptionReport {
-  id                String    @id @default(cuid())
-  trackingCode      String    @unique
-  category          String
-  description       String
-  location          String
-  region            String?
-  reporterName      String?
-  reporterPhone     String?
-  reporterNin       String?
-  isAnonymous       Boolean   @default(false)
-  evidenceNote      String?
-  evidencePath      String?
-  status            String    @default("RECEIVED")
-  stage             String    @default("RECEIVED")
-  budgetReference   String?
-  courtCaseNumber   String?
-  courtName         String?
+  id                  String         @id @default(cuid())
+  trackingCode        String         @unique
+  category            String
+  description         String
+  location            String
+  region              String?
+  reporterName        String?
+  reporterPhone       String?
+  reporterNin         String?
+  isAnonymous         Boolean        @default(false)
+  evidenceNote        String?
+  evidencePath        String?
+  status              String         @default("RECEIVED")
+  stage               String         @default("RECEIVED")
+  budgetReference     String?
+  courtCaseNumber     String?
+  courtName           String?
   investigationAgency String?
-  investigator      String?
-  isPublicShamed    Boolean   @default(false)
-  legalDecision     String?
-  legalNotes        String?
-  prosecutionOffice String?
-  verdict           String?
-  verdictNotes      String?
-  createdAt         DateTime  @default(now())
-  updatedAt      DateTime  @default(now()) @updatedAt
-  evidence          CaseEvidence[]
+  investigator        String?
+  isPublicShamed      Boolean        @default(false)
+  legalDecision       String?
+  legalNotes          String?
+  prosecutionOffice   String?
+  verdict             String?
+  verdictNotes        String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @default(now()) @updatedAt
+  evidence            CaseEvidence[]
+
   @@index([status])
   @@index([stage])
   @@index([category])
 }
 
 model CaseEvidence {
-  id         String   @id @default(cuid())
+  id         String           @id @default(cuid())
   caseId     String
   case       CorruptionReport @relation(fields: [caseId], references: [id], onDelete: Cascade)
   type       String
   path       String
   filename   String
   size       Int
-  uploadedAt DateTime @default(now())
+  uploadedAt DateTime         @default(now())
+
   @@index([caseId])
   @@index([type])
 }
 
 model Event {
-  id          String   @id @default(cuid())
+  id          String      @id @default(cuid())
   title       String
   description String
   location    String
   startAt     DateTime
   endAt       DateTime?
   createdById String
-  createdAt   DateTime @default(now())
-  updatedAt      DateTime  @default(now()) @updatedAt
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @default(now()) @updatedAt
   rsvps       EventRSVP[]
+
   @@index([startAt])
 }
 
@@ -251,8 +264,9 @@ model EventRSVP {
   name      String
   phone     String
   createdAt DateTime @default(now())
-  @@index([eventId])
+
   @@unique([eventId, phone])
+  @@index([eventId])
 }
 
 model PushSubscription {
@@ -262,6 +276,7 @@ model PushSubscription {
   memberId  String
   member    Member   @relation(fields: [memberId], references: [id])
   createdAt DateTime @default(now())
+
   @@index([memberId])
 }
 
@@ -292,23 +307,26 @@ model IdempotencyRecord {
   statusCode   Int      @default(200)
   createdAt    DateTime @default(now())
   expiresAt    DateTime
+
   @@index([expiresAt])
 }
+
 model Notification {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   memberId  String
-  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  member    Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
   title     String
   body      String
-  severity  String   @default("info")
-  category  String   @default("announcement")
+  severity  String    @default("info")
+  category  String    @default("announcement")
   alertId   String?
   readAt    DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   @@index([memberId])
   @@index([readAt])
 }
+
 model BroadcastAlert {
   id             String   @id @default(cuid())
   title          String
@@ -322,4 +340,34 @@ model BroadcastAlert {
   createdAt      DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// ============================================================
+// Gamification models (added 2026-12-09)
+// ============================================================
+
+model MemberBadge {
+  id       String   @id @default(cuid())
+  memberId String
+  member   Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  badgeKey String
+  earnedAt DateTime @default(now())
+
+  @@unique([memberId, badgeKey])
+  @@index([memberId])
+  @@index([badgeKey])
+}
+
+model PointTransaction {
+  id        String   @id @default(cuid())
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  points    Int
+  reason    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([memberId])
+  @@index([createdAt])
+  @@index([reason])
 }

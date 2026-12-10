@@ -83,6 +83,7 @@ import casesRoutes from "./routes/cases.js";
 import { cleanupExpired } from "./lib/idempotency.js";
 import docsRoutes from "./routes/docs.js";
 import notificationsRoutes from "./routes/notifications.js";
+import pointsRoutes from "./routes/points.js";
 
 const app = express();
 
@@ -188,6 +189,7 @@ app.use("/api/dashboard/superadmin", superadminDash);
 app.use("/api/cases", casesRoutes);
 app.use("/api/notifications", notificationsRoutes);
 app.use("/api/docs", docsRoutes);
+app.use("/api/points", pointsRoutes);
 
 
 // Global error handler

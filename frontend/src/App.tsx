@@ -28,6 +28,7 @@ const Admin         = lazy(() => import("./pages/Admin"));
 const AdminOfficers = lazy(() => import("./pages/AdminOfficers"));
 const AdminEvents   = lazy(() => import("./pages/AdminEvents"));
 const AdminAlerts   = lazy(() => import("./pages/AdminAlerts"));
+const AdminApprovals = lazy(() => import("./pages/AdminApprovals"));
 const ReviewQueue   = lazy(() => import("./pages/staff/ReviewQueue"));
 const NotFound      = lazy(() => import("./pages/NotFound"));
 const Notifications = lazy(() => import("./pages/Notifications"));
@@ -99,6 +100,7 @@ export default function App() {
             <Route path="/admin/officers" element={<AdminOfficers />} />
             <Route path="/admin/events" element={<AdminEvents />} />
             <Route path="/admin/alerts" element={<AdminAlerts />} />
+            <Route path="/admin/approvals" element={<AdminApprovals />} />
             <Route path="/review" element={<ReviewQueue />} />
             <Route path="/notifications" element={<Notifications />} />
           </Route>

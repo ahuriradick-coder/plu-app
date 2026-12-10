@@ -82,7 +82,7 @@ router.post("/admin/broadcast", requireAuth, requireCapability("isAdmin"), async
     });
 
     // Fan out to matching members
-    const memberFilter: any = { status: "ACTIVE" };
+    const memberFilter = { status: "ACTIVE" };
     if (targetLevel === "region" && targetRegion) memberFilter.region = targetRegion;
     if (targetLevel === "district" && targetDistrict) memberFilter.location = targetDistrict;
 
