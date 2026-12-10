@@ -215,6 +215,45 @@ export default function Dashboard() {
 
       <main className="max-w-2xl mx-auto px-4 py-5 space-y-5 stagger">
 
+        {/* My Card Quick Access */}
+        <div className="card p-4 bg-gradient-to-r from-ink-900 to-ink-800 text-white border border-plu-yellow/30 flex items-center justify-between">
+          <div>
+            <p className="text-xs text-plu-yellow font-bold uppercase tracking-wider">My Membership</p>
+            <p className="text-sm text-white/80 mt-1">View your QR card, download PDF, or share</p>
+          </div>
+          <button onClick={() => navigate("/my-card")} className="px-4 py-2 bg-plu-yellow text-ink-900 font-bold text-sm rounded-lg hover:bg-yellow-300 whitespace-nowrap">
+            View Card
+          </button>
+        </div>
+
+        {/* My Points & Rewards */}
+        <div className="card p-3 flex items-center justify-between bg-gradient-to-r from-yellow-50 to-amber-50 border border-plu-yellow/40">
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-bold text-plu-yellow">★</span>
+            <div>
+              <p className="text-xs font-bold text-ink-900">My Points & Rewards</p>
+              <p className="text-[10px] text-ink-500">Earn points, unlock badges</p>
+            </div>
+          </div>
+          <button onClick={() => navigate("/me/points")} className="px-3 py-1.5 bg-plu-yellow text-ink-900 font-bold text-xs rounded-lg hover:bg-yellow-300">
+            View
+          </button>
+        </div>
+
+        {/* Training Center */}
+        <div className="card p-3 flex items-center justify-between bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200">
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-bold text-plu-yellow">★</span>
+            <div>
+              <p className="text-xs font-bold text-ink-900">Training Center</p>
+              <p className="text-[10px] text-ink-500">Learn party skills, earn certificates</p>
+            </div>
+          </div>
+          <button onClick={() => navigate("/training")} className="px-3 py-1.5 bg-blue-600 text-white font-bold text-xs rounded-lg hover:bg-blue-700">
+            Start
+          </button>
+        </div>
+
         {/*  1. HERO CARD  */}
         <section aria-label="Membership card" className="relative rounded-3xl overflow-hidden shadow-2xl animate-fade-up sweep-overlay">
           <div className="absolute inset-0 bg-gradient-to-br from-ink-900 via-ink-800 to-ink-900"></div>
