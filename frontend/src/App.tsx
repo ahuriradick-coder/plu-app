@@ -1,44 +1,48 @@
 ﻿import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
+import { useAuth } from "./lib/auth";
 
-
-// Lazy load pages
 const Splash = lazy(() => import("./pages/Splash"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Verify = lazy(() => import("./pages/Verify"));
+const MyCard = lazy(() => import("./pages/MyCard"));
 const Endorse = lazy(() => import("./pages/Endorse"));
 const Events = lazy(() => import("./pages/Events"));
-const MyCard = lazy(() => import("./pages/MyCard"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const Officers = lazy(() => import("./pages/Officers"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const CorruptionReport = lazy(() => import("./pages/corruption/Report"));
-const Officers = lazy(() => import("./pages/Officers"));
-const Notifications = lazy(() => import("./pages/Notifications"));
+const CorrReport = lazy(() => import("./pages/corruption/Report"));
+const CorrTrack = lazy(() => import("./pages/corruption/Track"));
+const CorrWall = lazy(() => import("./pages/corruption/Wall"));
 
-const Loading = () => <div className="min-h-screen flex items-center justify-center text-text bg-bg">Loading...</div>;
+function Protected({ children }: { children: React.ReactNode }) {
+  const token = useAuth((s: any) => s.token);
+  if (!token) return <Navigate to="/" replace />;
+  return <>{children}</>;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-bg text-muted">Loading...</div>}>
         <Routes>
           <Route path="/" element={<Splash />} />
           <Route path="/login" element={<Splash />} />
-          
-          {/* Protected Routes (Assume <Protected> wraps AppShell or AppShell handles it) */}
-          <Route element={<AppShell />}>
+          <Route element={<Protected><AppShell /></Protected>}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/verify" element={<Verify />} />
+            <Route path="/my-card" element={<MyCard />} />
             <Route path="/endorse" element={<Endorse />} />
             <Route path="/events" element={<Events />} />
-            <Route path="/my-card" element={<MyCard />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/officers" element={<Officers />} />
             <Route path="/notifications" element={<Notifications />} />
-            <Route path="/corruption/report" element={<CorruptionReport />} />
+            <Route path="/officers" element={<Officers />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/corruption/report" element={<CorrReport />} />
+            <Route path="/corruption/track" element={<CorrTrack />} />
+            <Route path="/corruption/wall" element={<CorrWall />} />
           </Route>
-          
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

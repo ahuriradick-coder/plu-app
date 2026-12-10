@@ -1,64 +1,16 @@
 ﻿@layer base {
   :root {
-    --plu-bg:              #FAFAF7;
-    --plu-surface:         #FFFFFF;
-    --plu-surface-alt:     #F4F4EF;
-    --plu-border:          #E5E5DD;
-
-    --plu-text:            #0A0A0A;
-    --plu-text-muted:      #57575A;
-    --plu-text-subtle:     #8A8A8E;
-
-    --plu-accent:          #E5B800;
-    --plu-accent-hover:    #C9A200;
-    --plu-accent-soft:     #FFF4B8;
-    --plu-accent-contrast: #0A0A0A;
-
-    --plu-success:         #0E8748;
-    --plu-warning:         #D97706;
-    --plu-error:           #DC2626;
-    --plu-info:            #2563EB;
-
-    --plu-yellow:          #FFD400;
-    --plu-black:           #000000;
+    --plu-bg: #FAFAF7; --plu-surface: #FFFFFF; --plu-surface-alt: #F4F4EF; --plu-border: #E5E5DD;
+    --plu-text: #0A0A0A; --plu-text-muted: #57575A; --plu-text-subtle: #8A8A8E;
+    --plu-accent: #E5B800; --plu-accent-hover: #C9A200; --plu-accent-soft: #FFF4B8; --plu-accent-contrast: #0A0A0A;
+    --plu-success: #0E8748; --plu-warning: #D97706; --plu-error: #DC2626; --plu-info: #2563EB;
+    --plu-yellow: #FFD400; --plu-black: #000000;
   }
-
   .dark {
-    --plu-bg:              #0A0A0A;
-    --plu-surface:         #161616;
-    --plu-surface-alt:     #1F1F1F;
-    --plu-border:          #2A2A2A;
-
-    --plu-text:            #FAFAFA;
-    --plu-text-muted:      #A0A0A0;
-    --plu-text-subtle:     #707070;
-
-    --plu-accent:          #FFD400;
-    --plu-accent-hover:    #FFE233;
-    --plu-accent-soft:     #3D3600;
-    --plu-accent-contrast: #0A0A0A;
-
-    --plu-success:         #34D399;
-    --plu-warning:         #FBBF24;
-    --plu-error:           #F87171;
-    --plu-info:            #60A5FA;
+    --plu-bg: #0A0A0A; --plu-surface: #161616; --plu-surface-alt: #1F1F1F; --plu-border: #2A2A2A;
+    --plu-text: #FAFAFA; --plu-text-muted: #A0A0A0; --plu-text-subtle: #707070;
+    --plu-accent: #FFD400; --plu-accent-hover: #FFE233; --plu-accent-soft: #3D3600; --plu-accent-contrast: #0A0A0A;
+    --plu-success: #34D399; --plu-warning: #FBBF24; --plu-error: #F87171; --plu-info: #60A5FA;
   }
-
-  html, body {
-    background-color: var(--plu-bg);
-    color: var(--plu-text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  *:focus-visible {
-    outline: 2px solid var(--plu-accent);
-    outline-offset: 2px;
-    border-radius: 6px;
-  }
-
-  ::selection {
-    background-color: var(--plu-accent);
-    color: var(--plu-accent-contrast);
-  }
+  html, body { background-color: var(--plu-bg); color: var(--plu-text); font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 }
