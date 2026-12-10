@@ -76,6 +76,7 @@ model Member {
   @@index([alternatePhone])
   @@index([region])
   @@index([role])
+  trainingCompletions TrainingCompletion[]
 }
 
 model Session {
@@ -370,4 +371,64 @@ model PointTransaction {
   @@index([memberId])
   @@index([createdAt])
   @@index([reason])
+}
+// ============================================================
+// Training Center models (added 2026-12-09)
+// ============================================================
+
+model TrainingModule {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  title       String
+  description String
+  icon        String   @default("📚")
+  level       String   @default("basic")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  lessons     TrainingLesson[]
+  completions TrainingCompletion[]
+  createdAt   DateTime @default(now())
+
+  @@index([order])
+}
+
+model TrainingLesson {
+  id          String   @id @default(cuid())
+  moduleId    String
+  module      TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title       String
+  content     String
+  videoUrl    String?
+  order       Int      @default(0)
+  questions   TrainingQuestion[]
+  createdAt   DateTime @default(now())
+
+  @@index([moduleId])
+}
+
+model TrainingQuestion {
+  id          String   @id @default(cuid())
+  lessonId    String
+  lesson      TrainingLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  question    String
+  options     Json
+  correctIdx  Int
+  order       Int      @default(0)
+}
+
+model TrainingCompletion {
+  id          String   @id @default(cuid())
+  memberId    String
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  moduleId    String
+  module      TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  score       Int
+  total       Int
+  passed      Boolean  @default(false)
+  certificateCode String? @unique
+  completedAt DateTime @default(now())
+
+  @@unique([memberId, moduleId])
+  @@index([memberId])
+  @@index([moduleId])
 }

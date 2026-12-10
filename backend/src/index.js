@@ -84,6 +84,7 @@ import { cleanupExpired } from "./lib/idempotency.js";
 import docsRoutes from "./routes/docs.js";
 import notificationsRoutes from "./routes/notifications.js";
 import pointsRoutes from "./routes/points.js";
+import trainingRoutes from "./routes/training.js";
 
 const app = express();
 
@@ -190,6 +191,7 @@ app.use("/api/cases", casesRoutes);
 app.use("/api/notifications", notificationsRoutes);
 app.use("/api/docs", docsRoutes);
 app.use("/api/points", pointsRoutes);
+app.use("/api/training", trainingRoutes);
 
 
 // Global error handler
