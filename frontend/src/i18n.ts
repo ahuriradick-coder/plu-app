@@ -1,11 +1,99 @@
 export const translations = {
-  en: { welcome: "Welcome", members: "Members", events: "Events", dashboard: "Dashboard", login: "Login", search: "Search" },
-  lg: { welcome: "Tukusanyukidde", members: "Bammemba", events: "Ebikujjuko", dashboard: "Ekifaananyi", login: "Yingira", search: "Noonya" },
-  sw: { welcome: "Karibu", members: "Wanachama", events: "Matukio", dashboard: "Dashibodi", login: "Ingia", search: "Tafuta" },
+  en: {
+    // Public / nav
+    welcome: "Welcome",
+    members: "Members",
+    events: "Events",
+    dashboard: "Dashboard",
+    login: "Login",
+    search: "Search",
+
+    // Splash / auth
+    "auth.identifierPlaceholder": "PC Number or Phone",
+    "auth.pinPlaceholder": "6-Digit PIN",
+    "auth.signIn": "Sign In",
+    "auth.createAccount": "Create Account",
+    "auth.forgotPin": "Forgot PIN?",
+    "auth.register": "Register",
+    "auth.privacy": "Privacy",
+    "auth.terms": "Terms",
+    "auth.support": "Support",
+    "auth.newToPlu": "New to PLU?",
+    "auth.secure": "Secure",
+    "auth.online": "Online",
+    "auth.version": "v3.0",
+    "auth.tagline": "Sign in to manage your membership, verify cadres, and stay connected with the movement.",
+    "auth.heroTitle": "Patriotic League of Uganda",
+    "auth.heroLine": "Welcome to",
+    "auth.installTitle": "Install PLU Mobi",
+    "auth.installDesc": "Add PLU Mobi to your home screen for one-tap access.",
+    "auth.installBtn": "Install App",
+    "auth.footerCopyright": "2026 Patriotic League of Uganda",
+  },
+  lg: {
+    welcome: "Tukusanyukidde",
+    members: "Bammemba",
+    events: "Ebikujjuko",
+    dashboard: "Ekifaananyi",
+    login: "Yingira",
+    search: "Noonya",
+    "auth.identifierPlaceholder": "Namba ya PC oba Essimu",
+    "auth.pinPlaceholder": "PIN ya Namba 6",
+    "auth.signIn": "Yingira",
+    "auth.createAccount": "Kola Akawunti",
+    "auth.forgotPin": "Weerabidde PIN?",
+    "auth.register": "Wewandiise",
+    "auth.privacy": "Ebyama",
+    "auth.terms": "Amateeka",
+    "auth.support": "Obuyambi",
+    "auth.newToPlu": "Muggya ku PLU?",
+    "auth.secure": "Mazima",
+    "auth.online": "Ku mutimbagano",
+    "auth.version": "v3.0",
+    "auth.tagline": "Yingira okukwasaa obu membala, okukakasa bakadde, era okusigala ku mbeera.",
+    "auth.heroTitle": "Ekibiina ky'Obwakabaka bwa Uganda",
+    "auth.heroLine": "Tukusanyukidde ku",
+    "auth.installTitle": "Teekamu PLU Mobi",
+    "auth.installDesc": "Yongera PLU Mobi ku lutimbe lw'awaka.",
+    "auth.installBtn": "Teekamu App",
+    "auth.footerCopyright": "2026 Ekibiina ky'Obwakabaka bwa Uganda",
+  },
+  sw: {
+    welcome: "Karibu",
+    members: "Wanachama",
+    events: "Matukio",
+    dashboard: "Dashibodi",
+    login: "Ingia",
+    search: "Tafuta",
+    "auth.identifierPlaceholder": "Namba ya PC au Simu",
+    "auth.pinPlaceholder": "PIN ya Namba 6",
+    "auth.signIn": "Ingia",
+    "auth.createAccount": "Fungua Akaunti",
+    "auth.forgotPin": "Umesahau PIN?",
+    "auth.register": "Jisajili",
+    "auth.privacy": "Faragha",
+    "auth.terms": "Masharti",
+    "auth.support": "Msaada",
+    "auth.newToPlu": "Mpya kwa PLU?",
+    "auth.secure": "Salama",
+    "auth.online": "Mtandaoni",
+    "auth.version": "v3.0",
+    "auth.tagline": "Ingia kudhibiti uanachama wako, thibitisha makada, na uendelee kuunganishwa na harakati.",
+    "auth.heroTitle": "Jumuiya ya Wazalendo ya Uganda",
+    "auth.heroLine": "Karibu",
+    "auth.installTitle": "Sakinisha PLU Mobi",
+    "auth.installDesc": "Ongeza PLU Mobi kwenye skrini yako ya nyumbani.",
+    "auth.installBtn": "Sakinisha App",
+    "auth.footerCopyright": "2026 Jumuiya ya Wazalendo ya Uganda",
+  },
 };
 export type Lang = keyof typeof translations;
 export function useT() {
   const lang = (localStorage.getItem("lang") as Lang) || "en";
-  return (key: keyof typeof translations.en) => translations[lang][key] || translations.en[key];
+  return (key: string): string => {
+    const dict = translations[lang] as Record<string, string>;
+    const enDict = translations.en as Record<string, string>;
+    return dict[key] ?? enDict[key] ?? key;
+  };
 }
 export function setLang(l: Lang) { localStorage.setItem("lang", l); location.reload(); }

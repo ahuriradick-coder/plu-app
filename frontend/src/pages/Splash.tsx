@@ -38,6 +38,14 @@ export default function Splash() {
  const [consent, setConsent] = useState(false);
 
  const [error, setError] = useState("");
+
+  // Auto-transition to login form after 6 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowLogin(true);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, []);
  const [fieldError, setFieldError] = useState<{ [k: string]: string }>({});
  const [success, setSuccess] = useState("");
  const [busy, setBusy] = useState(false);
