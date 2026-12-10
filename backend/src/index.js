@@ -73,7 +73,7 @@ if (isProd) {
 const saltRounds = Number(process.env.PIN_SALT_ROUNDS || 10);
 if (saltRounds < 12) {
  console.warn(
- `WARNING: PIN_SALT_ROUNDS=${saltRounds} is below OWASP 2024 recommendation (12). ` +
+  console.warn(WARNING: PIN_SALT_ROUNDS=${saltRounds} is below OWASP 2024 recommendation (12).  +
  `Existing PINs will be transparently upgraded on next login once you raise it.`
 );
 }
