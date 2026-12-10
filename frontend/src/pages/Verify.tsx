@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search, Loader2, CheckCircle, XCircle, User, Shield, MapPin } from "lucide-react";
 import { api } from "../lib/apiBase";
 
@@ -7,6 +8,15 @@ export default function Verify() {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [err, setErr] = useState("");
+  const [searchParams] = useSearchParams();
+  useEffect(function() {
+    const code = searchParams.get("code");
+    if (code && !query) {
+      setQuery(code.toUpperCase());
+      const form = document.querySelector("form");
+      if (form) setTimeout(function() { (form as HTMLFormElement).requestSubmit(); }, 100);
+    }
+  }, []);
 
   async function search(e: React.FormEvent) {
     e.preventDefault();

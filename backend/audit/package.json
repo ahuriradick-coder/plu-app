@@ -1,0 +1,12 @@
+{
+  "name": "plu-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "audit": "node audit-full.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}

@@ -10,6 +10,7 @@ import { STORAGE_KEY } from "./i18n/languages";
 
 // Lazy-loaded routes (code-split - loaded on demand)
 const Dashboard     = lazy(() => import("./pages/Dashboard"));
+const MyCard        = lazy(() => import("./pages/MyCard"));
 const Verify        = lazy(() => import("./pages/Verify"));
 const Endorse       = lazy(() => import("./pages/Endorse"));
 const Officers      = lazy(() => import("./pages/Officers"));
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/login" element={<Splash />} />
           <Route element={<Protected><Layout /></Protected>}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/my-card" element={<MyCard />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/endorse" element={<Endorse />} />
             <Route path="/officers" element={<Officers />} />

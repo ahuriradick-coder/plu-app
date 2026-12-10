@@ -1,0 +1,439 @@
+{
+  "timestamp": "2026-12-09T10:19:29.227Z",
+  "duration": 200016,
+  "publicPages": [
+    {
+      "name": "Splash",
+      "path": "/",
+      "finalUrl": "https://plu-app.pages.dev/",
+      "loadTime": 14635,
+      "pass": false,
+      "found": [
+        "Install PLU",
+        "Sign in"
+      ],
+      "missing": [
+        "Welcome"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Splash.png"
+    },
+    {
+      "name": "Login",
+      "path": "/login",
+      "finalUrl": "https://plu-app.pages.dev/login",
+      "loadTime": 3097,
+      "pass": false,
+      "found": [
+        "Sign in"
+      ],
+      "missing": [
+        "PC Number"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Login.png"
+    },
+    {
+      "name": "Verify",
+      "path": "/verify",
+      "finalUrl": "https://plu-app.pages.dev/verify",
+      "loadTime": 1426,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Membership Verification",
+        "PC Number"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Verify.png"
+    },
+    {
+      "name": "Endorse",
+      "path": "/endorse",
+      "finalUrl": "https://plu-app.pages.dev/endorse",
+      "loadTime": 1392,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Endorse",
+        "NIN",
+        "District"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Endorse.png"
+    },
+    {
+      "name": "Officers",
+      "path": "/officers",
+      "finalUrl": "https://plu-app.pages.dev/officers",
+      "loadTime": 1094,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Officers Register",
+        "National"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Officers.png"
+    },
+    {
+      "name": "Events",
+      "path": "/events",
+      "finalUrl": "https://plu-app.pages.dev/events",
+      "loadTime": 997,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Events",
+        "RSVP"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Events.png"
+    },
+    {
+      "name": "Report",
+      "path": "/corruption/report",
+      "finalUrl": "https://plu-app.pages.dev/corruption/report",
+      "loadTime": 931,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Report Corruption",
+        "Category"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Report.png"
+    },
+    {
+      "name": "Track",
+      "path": "/corruption/track",
+      "finalUrl": "https://plu-app.pages.dev/corruption/track",
+      "loadTime": 1335,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Track Your Report",
+        "tracking"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Track.png"
+    },
+    {
+      "name": "Wall",
+      "path": "/corruption/wall",
+      "finalUrl": "https://plu-app.pages.dev/corruption/wall",
+      "loadTime": 960,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Wall of Justice"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Wall.png"
+    },
+    {
+      "name": "Notifications",
+      "path": "/notifications",
+      "finalUrl": "https://plu-app.pages.dev/notifications",
+      "loadTime": 982,
+      "pass": false,
+      "found": [],
+      "missing": [
+        "Alerts"
+      ],
+      "errors": [],
+      "warnings": [],
+      "consoleMsgs": [
+        {
+          "type": "warn",
+          "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">"
+        },
+        {
+          "type": "info",
+          "text": "Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner."
+        }
+      ],
+      "screenshot": "audit-screenshots/Notifications.png"
+    }
+  ],
+  "apiEndpoints": [
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 482,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/officers?limit=3",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 1111,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/officers/export.csv",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 458,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/events",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 463,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/verify/PC-100019",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 460,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/verify/PO-10001",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 682,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/corruption/stats",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 1059,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/corruption/wall",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 445,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/corruption/track/TEST",
+      "method": "GET",
+      "status": 404,
+      "expected": 404,
+      "latency": 480,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/endorsements",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 655,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/endorsements/stats",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 934,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/stats",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 1062,
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "/stats/summary",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "latency": 646,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "authenticatedPages": [
+    {
+      "name": "Login",
+      "pass": true,
+      "finalUrl": "https://plu-app.pages.dev/admin"
+    },
+    {
+      "name": "Dashboard",
+      "path": "/dashboard",
+      "pass": false,
+      "finalUrl": "https://plu-app.pages.dev/dashboard",
+      "missing": [
+        "Quick Actions",
+        "Membership"
+      ],
+      "errors": []
+    },
+    {
+      "name": "Admin",
+      "path": "/admin",
+      "pass": false,
+      "finalUrl": "https://plu-app.pages.dev/admin",
+      "missing": [
+        "Admin",
+        "Manage"
+      ],
+      "errors": []
+    },
+    {
+      "name": "Admin Officers",
+      "path": "/admin/officers",
+      "pass": false,
+      "finalUrl": "https://plu-app.pages.dev/admin/officers",
+      "missing": [
+        "Manage Officers",
+        "Add Officer"
+      ],
+      "errors": []
+    },
+    {
+      "name": "Admin Events",
+      "path": "/admin/events",
+      "pass": false,
+      "finalUrl": "https://plu-app.pages.dev/admin/events",
+      "missing": [
+        "Manage Events",
+        "Create Event"
+      ],
+      "errors": []
+    },
+    {
+      "name": "Admin Alerts",
+      "path": "/admin/alerts",
+      "pass": false,
+      "finalUrl": "https://plu-app.pages.dev/admin/alerts",
+      "missing": [
+        "Manage Alerts",
+        "Broadcast"
+      ],
+      "errors": []
+    }
+  ]
+}
