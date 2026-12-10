@@ -3,9 +3,7 @@ import { api } from "../lib/api";
 
 export default function PublicStats() {
   const [s, setS] = useState<any>(null);
-  useEffect(() => {
-    api.get("/stats").then(r => setS(r.data)).catch(() => setS({}));
-  }, []);
+  useEffect(() => { api.get("/stats").then(r => setS(r.data)).catch(() => setS({})); }, []);
   if (!s) return <div className="p-8">Loading…</div>;
   const cards = [
     ["Members", s.members ?? 0],

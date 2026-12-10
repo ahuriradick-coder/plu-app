@@ -9,6 +9,7 @@ import Splash from "./pages/Splash";
 import LanguagePicker from "./pages/LanguagePicker";
 import { STORAGE_KEY } from "./i18n/languages";
 import PublicStats from "./pages/PublicStats";
+import AdminBulkImport from "./pages/AdminBulkImport";
 
 // Lazy-loaded routes (code-split - loaded on demand)
 const Dashboard     = lazy(() => import("./pages/Dashboard"));
@@ -69,7 +70,8 @@ export default function App() {
         <Toaster position="top-center" richColors />
         <InstallPrompt />
         <Routes>
-          <Route path="*" element={<Splash />} />
+          <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
+        <Route path="*" element={<Splash />} />
         </Routes>
       <CommandPalette />
       </BrowserRouter>
@@ -110,6 +112,7 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
           </Route>
           <Route path="/stats" element={<PublicStats />} />
+        <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
         <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
