@@ -93,39 +93,10 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="min-h-screen bg-ink-50 flex items-center justify-center">
-      {/* My Card Quick Access */}
-      <div className="card p-4 bg-gradient-to-r from-ink-900 to-ink-800 text-white border border-plu-yellow/30 flex items-center justify-between">
-        <div>
-          <p className="text-xs text-plu-yellow font-bold uppercase tracking-wider">My Membership</p>
-          <p className="text-sm text-white/80 mt-1">View your QR card, download PDF, or share</p>
-        </div>
-        <button
-          onClick={() => navigate("/my-card")}
-          className="px-4 py-2 bg-plu-yellow text-ink-900 font-bold text-sm rounded-lg hover:bg-yellow-300 transition whitespace-nowrap"
-        >
-          View Card
-        </button>
-      </div>
         <div className="text-center">
           <Loader2 className="w-10 h-10 text-plu-yellow animate-spin mx-auto mb-3" />
           <p className="text-sm text-ink-500 font-medium">Loading your profile...</p>
         </div>
-      {/* Privacy & Consent */}
-      <div className="card p-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">🛡️</span>
-          <div>
-            <p className="text-xs font-bold text-ink-900">Privacy & Consent</p>
-            <p className="text-[10px] text-ink-500">Control what data PLU can use</p>
-          </div>
-        </div>
-        <button
-          onClick={() => navigate("/privacy/consent")}
-          className="px-3 py-1.5 bg-ink-100 text-ink-900 font-bold text-xs rounded-lg hover:bg-ink-200 transition"
-        >
-          Manage
-        </button>
-      </div>
       </div>
     );
   }
