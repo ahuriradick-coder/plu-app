@@ -1,11 +1,11 @@
-﻿import { Link, useLocation, useNavigate } from "react-router-dom";
+﻿import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 import { 
   Home, ShieldCheck, ThumbsUp, Calendar, AlertTriangle, 
   Users, Bell, Settings, LogOut, ChevronRight, Menu, X
 } from "lucide-react";
 import { useState } from "react";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children }: { children?: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,7 +15,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { name: "Verify", path: "/verify", icon: ShieldCheck },
     { name: "Endorse", path: "/endorse", icon: ThumbsUp },
     { name: "Events", path: "/events", icon: Calendar },
-    { name: "Report", path: "/report", icon: AlertTriangle },
+    { name: "Report", path: "/corruption/report", icon: AlertTriangle },
     { name: "Officers", path: "/officers", icon: Users },
   ];
 
@@ -103,11 +103,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 lg:pl-[280px] pt-16 lg:pt-0">
         <div className="max-w-7xl mx-auto min-h-screen">
-          {children}
+          {children || <Outlet />}
         </div>
       </main>
 
     </div>
   );
 }
-
