@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+﻿import { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import InstallPrompt from "./components/InstallPrompt";
@@ -92,17 +92,6 @@ export default function App() {
     return <LanguagePicker onDone={() => setLangChosen(true)} />;
   }
 
-  const showSplash = !sessionStorage.getItem("plu_splash_seen");
-
-  if (showSplash) {
-    return (
-      <BrowserRouter>
-        <Toaster position="top-center" richColors />
-        <InstallPrompt />
-      <CommandPalette />
-      </BrowserRouter>
-    );
-  }
 
   return (
     <BrowserRouter>
