@@ -1,14 +1,40 @@
-﻿export function PageHeader({ icon, title, description, actions }: { icon?: React.ReactNode; title: string; description?: string; actions?: React.ReactNode }) {
+﻿import { Sparkles } from "lucide-react";
+
+export function PageHeader({
+  icon, title, description, actions,
+}: {
+  icon?: React.ReactNode;
+  title: string;
+  description?: string;
+  actions?: React.ReactNode;
+}) {
   return (
-    <div className="flex flex-col gap-4 mb-8 animate-page-in">
-      <div className="flex items-start gap-3">
-        {icon && <div className="p-2.5 rounded-control bg-accent/10 text-accent shrink-0">{icon}</div>}
-        <div className="flex-1 min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-text tracking-tight break-words">{title}</h1>
-          {description && <p className="text-muted mt-1 text-[15px]">{description}</p>}
+    <div className="mb-10 animate-page-in">
+      <div className="relative overflow-hidden rounded-2xl mb-6">
+        <div className="absolute inset-0 shimmer-bg" style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }} />
+        <div className="relative px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white">
+          <div className="flex items-start gap-4">
+            {icon && (
+              <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0 shadow-lg">
+                {icon}
+              </div>
+            )}
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-4 h-4 text-white/90" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">PLU Command</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-1">{title}</h1>
+              {description && <p className="text-white/90 text-[15px] max-w-xl leading-relaxed">{description}</p>}
+            </div>
+          </div>
+          {actions && (
+            <div className="flex flex-wrap gap-3 shrink-0">
+              {actions}
+            </div>
+          )}
         </div>
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
