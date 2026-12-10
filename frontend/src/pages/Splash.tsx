@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, ArrowRight, CheckCircle2, Lock, Phone, Eye, EyeOff } from "lucide-react";
+import { Shield, ArrowRight, Lock, Phone, Eye, EyeOff, CheckCircle2 } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -38,38 +38,47 @@ export default function Splash() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-black text-white font-sans">
       
-      {/* LEFT PANE: Branding (Hidden on Mobile) */}
-      <div className="hidden md:flex flex-col justify-between w-1/2 p-12 bg-gradient-to-br from-[#121212] to-black border-r border-[#27272A]">
-        <div>
-          <div className="flex items-center gap-3 mb-8">
+      {/* LEFT PANE: MUHOOZI BACKGROUND IMAGE */}
+      <div 
+        className="hidden md:flex flex-col justify-end w-1/2 p-12 relative overflow-hidden"
+        style={{
+          backgroundImage: 'url("/splash/mk-portrait.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 20%',
+        }}
+      >
+        {/* Dark gradient overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+        
+        <div className="relative z-10">
+          <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-[#FFD400] rounded-xl flex items-center justify-center">
               <Shield className="w-8 h-8 text-black" />
             </div>
-            <span className="text-2xl font-extrabold tracking-tight">PLU</span>
+            <span className="text-2xl font-extrabold tracking-tight text-white">PLU</span>
           </div>
-          <h1 className="text-5xl font-extrabold leading-tight mb-6">
+          <h1 className="text-5xl font-extrabold leading-tight mb-4 text-white">
             The digital home of the <br />
             <span className="text-[#FFD400]">Patriotic League.</span>
           </h1>
-          <p className="text-[#A1A1AA] text-lg max-w-md">
+          <p className="text-[#A1A1AA] text-lg max-w-md mb-8">
             Verify your membership, report corruption, endorse leaders, and track national progress securely.
           </p>
-        </div>
-        
-        <div className="space-y-4">
-          <div className="flex items-center gap-3 text-sm text-[#A1A1AA]">
-            <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
-            <span>Bank-grade security (OWASP Compliant)</span>
-          </div>
-          <div className="flex items-center gap-3 text-sm text-[#A1A1AA]">
-            <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
-            <span>DPPA 2019 Data Protection guaranteed</span>
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-sm text-white">
+              <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
+              <span>Bank-grade security (OWASP Compliant)</span>
+            </div>
+            <div className="flex items-center gap-3 text-sm text-white">
+              <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
+              <span>DPPA 2019 Data Protection guaranteed</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* RIGHT PANE: Auth Forms */}
-      <div className="flex-1 flex flex-col justify-center px-6 py-12 md:px-20">
+      {/* RIGHT PANE: AUTH FORMS */}
+      <div className="flex-1 flex flex-col justify-center px-6 py-12 md:px-20 bg-[#0A0A0A]">
         <div className="w-full max-w-md mx-auto">
           
           {/* Mobile Logo */}
@@ -77,7 +86,7 @@ export default function Splash() {
             <div className="w-10 h-10 bg-[#FFD400] rounded-xl flex items-center justify-center">
               <Shield className="w-6 h-6 text-black" />
             </div>
-            <span className="text-2xl font-extrabold tracking-tight">PLU</span>
+            <span className="text-2xl font-extrabold tracking-tight text-white">PLU</span>
           </div>
 
           {view === "login" ? (
