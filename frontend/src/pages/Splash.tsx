@@ -1,10 +1,9 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, LogIn, Eye, EyeOff, User, Lock, Mail, Phone, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { Shield, Eye, EyeOff, User, Lock, ArrowRight, AlertCircle } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
-  const [view, setView] = useState<"login" | "register">("login");
   const [identifier, setIdentifier] = useState("");
   const [pin, setPin] = useState("");
   const [showPin, setShowPin] = useState(false);
@@ -29,40 +28,25 @@ export default function Splash() {
     <div className="min-h-screen bg-black flex flex-col font-sans text-[#FFD400]">
       
       {/* Header */}
-      <header className="border-b border-[#27272A] bg-black">
+      <header className="border-b border-[#27272A] bg-black w-full">
         <div className="max-w-[600px] mx-auto px-4 py-4 flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#FFD400] rounded-lg flex items-center justify-center">
-            <Shield className="w-5 h-5 text-black" />
+          <div className="w-10 h-10 bg-[#FFD400] rounded-xl flex items-center justify-center">
+            <Shield className="w-6 h-6 text-black" />
           </div>
-          <span className="text-xl font-extrabold text-[#FFD400]">PLU MOBI</span>
+          <span className="text-2xl font-extrabold text-[#FFD400]">PLU MOBI</span>
         </div>
       </header>
 
-      {/* Main Container - Split View for Image + Form */}
-      <div className="flex-1 flex flex-col md:flex-row max-w-[1200px] mx-auto w-full">
-        
-        {/* LEFT: Background Image (Hidden on Mobile to save space, or shown top) */}
-        <div 
-          className="hidden md:block w-1/2 relative bg-black"
-          style={{
-            backgroundImage: 'url("/splash/mk-portrait.jpg")',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 20%',
-          }}
-        >
-          {/* Dark overlay to ensure text is readable if placed here, but we put text on the right */}
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
-
-        {/* RIGHT: The Form */}
-        <main className="w-full md:w-1/2 bg-black p-6 md:p-12 flex flex-col justify-center">
+      {/* Main Content - Centered Single Column */}
+      <main className="flex-1 flex flex-col justify-center items-center px-4 py-12 w-full">
+        <div className="w-full max-w-[450px]">
           
-          <div className="mb-8">
-            <h1 className="text-3xl font-extrabold text-[#FFD400] mb-3 tracking-tight leading-tight">
-              Welcome to Patriotic League of Uganda
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-extrabold text-[#FFD400] mb-2 tracking-tight">
+              Welcome Back
             </h1>
             <p className="text-[15px] text-[#FFD400]/70 font-medium">
-              Sign in to manage your membership, verify cadres, and stay connected with the movement.
+              Sign in to access your Command Center.
             </p>
           </div>
 
@@ -89,7 +73,7 @@ export default function Splash() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="e.g. PC-001 or +256700123456"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#27272A] bg-black text-[#FFD400] placeholder-[#FFD400]/30 focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all font-medium"
+                  className="w-full pl-12 pr-4 py-4 rounded-xl border border-[#27272A] bg-[#121212] text-[#FFD400] placeholder-[#FFD400]/30 focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all font-medium"
                   disabled={busy}
                   required
                 />
@@ -112,7 +96,7 @@ export default function Splash() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
                   placeholder="••••••"
-                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#27272A] bg-black text-[#FFD400] placeholder-[#FFD400]/30 focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all font-mono tracking-widest"
+                  className="w-full pl-12 pr-12 py-4 rounded-xl border border-[#27272A] bg-[#121212] text-[#FFD400] placeholder-[#FFD400]/30 focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all font-mono tracking-widest text-lg"
                   disabled={busy}
                   required
                 />
@@ -141,13 +125,13 @@ export default function Splash() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full h-14 rounded-xl bg-[#FFD400] text-black font-extrabold text-lg hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(255,212,0,0.3)]"
+              className="w-full h-14 rounded-xl bg-[#FFD400] text-black font-extrabold text-lg hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {busy ? "Signing in..." : "Sign In"}
               {!busy && <ArrowRight className="w-5 h-5" />}
             </button>
 
-            {/* Register Toggle */}
+            {/* Register Link */}
             <div className="text-center pt-6 mt-6 border-t border-[#27272A]">
               <span className="text-[15px] text-[#FFD400]/70">
                 New to PLU?{" "}
@@ -161,12 +145,12 @@ export default function Splash() {
               </button>
             </div>
           </form>
-        </main>
-      </div>
+        </div>
+      </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#27272A] bg-black">
-        <div className="max-w-[1200px] mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <footer className="border-t border-[#27272A] bg-black w-full">
+        <div className="max-w-[600px] mx-auto px-4 py-6 flex flex-col items-center gap-2">
           <div className="flex gap-4 text-[13px] font-bold text-[#FFD400]/60">
             <a href="/privacy" className="hover:text-[#FFD400]">Privacy</a>
             <a href="/terms" className="hover:text-[#FFD400]">Terms</a>
