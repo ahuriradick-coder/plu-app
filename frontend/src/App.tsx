@@ -112,8 +112,7 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
           </Route>
           <Route path="/stats" element={<PublicStats />} />
-        <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
-        <Route path="*" element={<NotFound />} />
+                <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
