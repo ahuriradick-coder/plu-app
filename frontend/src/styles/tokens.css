@@ -1,53 +1,62 @@
 ﻿@layer base {
   :root {
-    /* ---- Airbnb-inspired surfaces ---- */
-    --plu-bg:              #FFFFFF;
+    /* ---- Rough white / warm paper surfaces ---- */
+    --plu-bg:              #FAF7F0;
     --plu-surface:         #FFFFFF;
-    --plu-surface-alt:     #F7F7F7;
-    --plu-border:          #DDDDDD;
-    --plu-border-subtle:   #EBEBEB;
+    --plu-surface-alt:     #F5F0E5;
+    --plu-border:          #E8E1D2;
+    --plu-border-subtle:   #F0EBE0;
 
     /* ---- Text ---- */
-    --plu-text:            #222222;
-    --plu-text-muted:      #717171;
-    --plu-text-subtle:     #8A8A8A;
+    --plu-text:            #1A1A1A;
+    --plu-text-muted:      #6B6560;
+    --plu-text-subtle:     #999188;
 
-    /* ---- Airbnb coral accent ---- */
-    --plu-accent:          #FF385C;
-    --plu-accent-hover:    #E31C5F;
-    --plu-accent-soft:     #FFE8ED;
-    --plu-accent-contrast: #FFFFFF;
+    /* ---- Rich yellow primary accent ---- */
+    --plu-accent:          #FFC800;
+    --plu-accent-hover:    #E5B300;
+    --plu-accent-soft:     #FFF6CC;
+    --plu-accent-contrast: #1A1A1A;
+
+    /* ---- Pure red for danger / critical actions ---- */
+    --plu-danger:          #FF0033;
+    --plu-danger-hover:    #E6002E;
+    --plu-danger-soft:     #FFE5EB;
 
     /* ---- Semantic ---- */
     --plu-success:         #008A05;
     --plu-warning:         #C13515;
-    --plu-error:           #C13515;
+    --plu-error:           #FF0033;
     --plu-info:            #007A87;
 
-    /* ---- Brand identity (for logos only) ---- */
+    /* ---- Brand identity ---- */
     --plu-yellow:          #FFD400;
     --plu-black:           #000000;
   }
 
   .dark {
-    --plu-bg:              #161616;
-    --plu-surface:         #1F1F1F;
-    --plu-surface-alt:     #252525;
-    --plu-border:          #3A3A3A;
-    --plu-border-subtle:   #2A2A2A;
+    --plu-bg:              #161513;
+    --plu-surface:         #211F1B;
+    --plu-surface-alt:     #2A2721;
+    --plu-border:          #3A352D;
+    --plu-border-subtle:   #2A2721;
 
-    --plu-text:            #FFFFFF;
-    --plu-text-muted:      #B0B0B0;
-    --plu-text-subtle:     #8A8A8A;
+    --plu-text:            #FAFAFA;
+    --plu-text-muted:      #B8B0A5;
+    --plu-text-subtle:     #8A857D;
 
-    --plu-accent:          #FF5A75;
-    --plu-accent-hover:    #FF8A9C;
-    --plu-accent-soft:     #3D1520;
-    --plu-accent-contrast: #FFFFFF;
+    --plu-accent:          #FFD400;
+    --plu-accent-hover:    #FFE233;
+    --plu-accent-soft:     #3D3600;
+    --plu-accent-contrast: #1A1A1A;
+
+    --plu-danger:          #FF385C;
+    --plu-danger-hover:    #FF5A75;
+    --plu-danger-soft:     #3D0F1A;
 
     --plu-success:         #4ADE80;
     --plu-warning:         #FBBF24;
-    --plu-error:           #F87171;
+    --plu-error:           #FF385C;
     --plu-info:            #38BDF8;
   }
 
@@ -56,7 +65,6 @@
     color: var(--plu-text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   *:focus-visible {
@@ -72,27 +80,25 @@
 }
 
 /* ============================================================
-   BEAUTIFUL GRADIENTS — for dashboard accents
+   GRADIENTS — rich yellow warm palette
    ============================================================ */
 @layer base {
   :root {
-    --plu-grad-peach:   linear-gradient(135deg, #FFF1E8 0%, #FFE4D4 100%);
-    --plu-grad-coral:   linear-gradient(135deg, #FFE8ED 0%, #FFD4DC 100%);
-    --plu-grad-sky:     linear-gradient(135deg, #E8F4FD 0%, #D4E9F9 100%);
-    --plu-grad-mint:    linear-gradient(135deg, #E8F8EE 0%, #D4EEDD 100%);
-    --plu-grad-amber:   linear-gradient(135deg, #FFF4E0 0%, #FFE8C4 100%);
-    --plu-grad-lilac:   linear-gradient(135deg, #F0EBFF 0%, #E2D9FF 100%);
-    --plu-grad-rose:    linear-gradient(135deg, #FFEBF0 0%, #FFD6DF 100%);
-    --plu-grad-membership: linear-gradient(135deg, #2D1B69 0%, #FF385C 100%);
+    --plu-grad-yellow-soft:  linear-gradient(135deg, #FFF6CC 0%, #FFED99 100%);
+    --plu-grad-yellow-rich:  linear-gradient(135deg, #FFC800 0%, #FFD933 100%);
+    --plu-grad-red-soft:     linear-gradient(135deg, #FFE5EB 0%, #FFC9D4 100%);
+    --plu-grad-red-rich:     linear-gradient(135deg, #FF0033 0%, #FF385C 100%);
+    --plu-grad-hero:         linear-gradient(135deg, #FFC800 0%, #FF8A00 50%, #FF0033 100%);
+    --plu-grad-membership:   linear-gradient(135deg, #1A1A1A 0%, #3D3D3D 50%, #FFC800 100%);
+    --plu-grad-warm:         linear-gradient(135deg, #FAF7F0 0%, #F5EFE0 100%);
   }
   .dark {
-    --plu-grad-peach:   linear-gradient(135deg, #2D1A10 0%, #3D2515 100%);
-    --plu-grad-coral:   linear-gradient(135deg, #2D1520 0%, #3D1A28 100%);
-    --plu-grad-sky:     linear-gradient(135deg, #0F1F2D 0%, #152A3D 100%);
-    --plu-grad-mint:    linear-gradient(135deg, #0F2D1A 0%, #153D25 100%);
-    --plu-grad-amber:   linear-gradient(135deg, #2D2010 0%, #3D2A15 100%);
-    --plu-grad-lilac:   linear-gradient(135deg, #1A153D 0%, #251A52 100%);
-    --plu-grad-rose:    linear-gradient(135deg, #2D1520 0%, #3D1A28 100%);
-    --plu-grad-membership: linear-gradient(135deg, #1A0F45 0%, #FF385C 100%);
+    --plu-grad-yellow-soft:  linear-gradient(135deg, #3D3600 0%, #2D2800 100%);
+    --plu-grad-yellow-rich:  linear-gradient(135deg, #FFD400 0%, #FFE233 100%);
+    --plu-grad-red-soft:     linear-gradient(135deg, #3D0F1A 0%, #2D0812 100%);
+    --plu-grad-red-rich:     linear-gradient(135deg, #FF385C 0%, #FF5A75 100%);
+    --plu-grad-hero:         linear-gradient(135deg, #FFD400 0%, #FF8A00 50%, #FF385C 100%);
+    --plu-grad-membership:   linear-gradient(135deg, #161513 0%, #2A2721 50%, #FFD400 100%);
+    --plu-grad-warm:         linear-gradient(135deg, #161513 0%, #211F1B 100%);
   }
 }
