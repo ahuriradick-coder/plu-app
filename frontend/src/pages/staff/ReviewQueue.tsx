@@ -1,8 +1,12 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { api } from "../../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../lib/auth";
-import { ArrowLeft, CheckCircle2, XCircle, AlertCircle, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { Card, CardBody } from "../../components/ui/Card";
+import { Badge } from "../../components/ui/Badge";
+import { Button } from "../../components/ui/Button";
 
 interface QueueItem {
   id: string;
@@ -77,48 +81,54 @@ export default function ReviewQueue() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-50 pb-24">
-      <header className="bg-ink-900 sticky top-0 z-30 shadow-2xl border-b border-white/5">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate("/dashboard")} className="p-2 rounded-full bg-white/5 text-white hover:bg-white/10 active:scale-95 transition">
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <div>
-            <p className="text-[10px] font-black text-plu-yellow tracking-[0.2em] uppercase">Review Queue</p>
-            <p className="text-[10px] text-white/40 font-medium">{items.length} photo{items.length !== 1 ? "s" : ""} pending</p>
-          </div>
+    <>
+      <PageHeader
+        title="Review Queue"
+        description={`${items.length} photo${items.length !== 1 ? "s" : ""} pending review`}
+        actions={
+          <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
+            <ArrowLeft className="w-4 h-4" /> Back
+          </Button>
+        }
+      />
+
+      {loading && (
+        <div className="text-center py-12">
+          <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-xs text-subtle font-bold uppercase tracking-widest">Loading queue</p>
         </div>
-      </header>
+      )}
 
-      <main className="max-w-2xl mx-auto px-4 py-5 space-y-4">
-        {loading && (
-          <div className="text-center py-12">
-            <div className="w-10 h-10 border-4 border-plu-yellow border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-xs text-ink-400 font-bold uppercase tracking-widest">Loading queue</p>
-          </div>
-        )}
-
-        {error && (
-          <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm font-bold text-rose-900">{error}</p>
-              <button onClick={load} className="text-xs text-rose-700 underline mt-1">Try again</button>
+      {error && (
+        <Card className="border-error/30 bg-error/5">
+          <CardBody>
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-error shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-bold text-error">{error}</p>
+                <button onClick={load} className="text-xs text-error underline mt-1">Try again</button>
+              </div>
             </div>
-          </div>
-        )}
+          </CardBody>
+        </Card>
+      )}
 
-        {!loading && !error && items.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-2xl shadow-lg border border-ink-100">
-            <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto mb-3" />
-            <p className="text-lg font-black text-ink-900 mb-1">All caught up</p>
-            <p className="text-sm text-ink-400">No photos waiting for review</p>
-          </div>
-        )}
+      {!loading && !error && items.length === 0 && (
+        <Card>
+          <CardBody>
+            <div className="text-center py-12">
+              <CheckCircle2 className="w-16 h-16 text-success mx-auto mb-3" />
+              <p className="text-lg font-black text-text mb-1">All caught up</p>
+              <p className="text-sm text-muted">No photos waiting for review</p>
+            </div>
+          </CardBody>
+        </Card>
+      )}
 
+      <div className="space-y-4">
         {items.map(item => (
-          <div key={item.id} className="bg-white rounded-2xl shadow-lg overflow-hidden border border-ink-100 animate-fade-up">
-            <div className="aspect-[4/3] bg-ink-900 relative">
+          <Card key={item.id} className="overflow-hidden">
+            <div className="aspect-[4/3] bg-brand-black relative">
               <img
                 src={item.photoPath}
                 alt={item.name}
@@ -126,13 +136,13 @@ export default function ReviewQueue() {
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
             </div>
-            <div className="p-4">
-              <div className="flex items-center justify-between mb-2">
+            <CardBody>
+              <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="text-sm font-black text-ink-900">{item.name}</p>
-                  <p className="text-[11px] text-ink-400">{item.pcNumber} · submitted {new Date(item.createdAt).toLocaleDateString()}</p>
+                  <p className="text-sm font-black text-text">{item.name}</p>
+                  <p className="text-[11px] text-subtle">{item.pcNumber} &middot; submitted {new Date(item.createdAt).toLocaleDateString()}</p>
                 </div>
-                <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-black uppercase">{item.status}</span>
+                <Badge tone="warning">{item.status}</Badge>
               </div>
 
               {rejecting === item.id ? (
@@ -141,30 +151,32 @@ export default function ReviewQueue() {
                     value={reason}
                     onChange={e => setReason(e.target.value)}
                     placeholder="Reason for rejection (shown to the member)"
-                    className="w-full px-3 py-2 border border-rose-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+                    className="w-full px-3 py-2 bg-surface border border-error/30 rounded-control text-sm text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-error"
                     rows={2}
                   />
                   <div className="flex gap-2">
-                    <button onClick={() => { setRejecting(null); setReason(""); }} className="flex-1 py-2.5 bg-ink-100 text-ink-700 font-bold rounded-xl text-sm">Cancel</button>
-                    <button onClick={() => reject(item.id)} disabled={busy === item.id} className="flex-1 py-2.5 bg-rose-600 text-white font-bold rounded-xl text-sm disabled:opacity-50">
-                      {busy === item.id ? "Rejecting”¦" : "Confirm reject"}
-                    </button>
+                    <Button variant="secondary" className="flex-1" onClick={() => { setRejecting(null); setReason(""); }}>
+                      Cancel
+                    </Button>
+                    <Button variant="danger" className="flex-1" onClick={() => reject(item.id)} disabled={busy === item.id} loading={busy === item.id}>
+                      Confirm reject
+                    </Button>
                   </div>
                 </div>
               ) : (
                 <div className="flex gap-2">
-                  <button onClick={() => setRejecting(item.id)} className="flex-1 py-2.5 bg-rose-50 text-rose-700 font-bold rounded-xl text-sm flex items-center justify-center gap-1.5 hover:bg-rose-100 transition">
-                    <XCircle className="w-4 h-4" /> Reject
-                  </button>
-                  <button onClick={() => approve(item.id)} disabled={busy === item.id} className="flex-1 py-2.5 bg-emerald-600 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-1.5 hover:bg-emerald-700 transition disabled:opacity-50">
-                    <CheckCircle2 className="w-4 h-4" /> {busy === item.id ? "Approving”¦" : "Approve"}
-                  </button>
+                  <Button variant="secondary" className="flex-1" onClick={() => setRejecting(item.id)}>
+                    <XCircle className="w-4 h-4 text-error" /> Reject
+                  </Button>
+                  <Button className="flex-1" onClick={() => approve(item.id)} disabled={busy === item.id} loading={busy === item.id}>
+                    <CheckCircle2 className="w-4 h-4" /> Approve
+                  </Button>
                 </div>
               )}
-            </div>
-          </div>
+            </CardBody>
+          </Card>
         ))}
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
