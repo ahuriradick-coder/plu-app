@@ -3,71 +3,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --plu-yellow: #FFD400;
-    --plu-black: #000000;
-    --plu-white: #FFFFFF;
-  }
-
-  /* MAIN APP BACKGROUND: PLU YELLOW */
-  html, body {
-    background-color: var(--plu-yellow);
-    color: var(--plu-black);
-    font-family: 'Inter', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    color: var(--plu-black);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-  }
-}
-
-@layer components {
-  /* WHITE CARDS ON YELLOW BACKGROUND */
-  .plu-card {
-    background-color: var(--plu-white);
-    color: var(--plu-black);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  /* BLACK BUTTONS FOR CONTRAST */
-  .plu-btn-primary {
-    background-color: var(--plu-black);
-    color: var(--plu-yellow);
-    font-weight: 700;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    transition: all 0.2s;
-  }
-  .plu-btn-primary:hover {
-    background-color: #1A1A1A;
-    transform: scale(1.02);
-  }
-
-  /* WHITE INPUTS */
-  .plu-input {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    background-color: var(--plu-white);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 0.5rem;
-    color: var(--plu-black);
-    font-size: 1rem;
-  }
-  .plu-input:focus {
-    border-color: var(--plu-black);
-    outline: none;
-    box-shadow: 0 0 0 2px var(--plu-black);
-  }
-}
-
+/*
+  index.css — deliberately minimal.
+  All colours / spacing / radii come from src/styles/tokens.css
+  Do NOT add `html, body { background-color: ... }` here —
+  tokens.css already handles it via `html, body { background-color: var(--plu-bg); }`.
+*/
