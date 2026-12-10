@@ -86,6 +86,7 @@ import notificationsRoutes from "./routes/notifications.js";
 import pointsRoutes from "./routes/points.js";
 import trainingRoutes from "./routes/training.js";
 import searchRoutes from "./routes/search.js";
+import { startPointsWorker } from "./workers/pointsWorker.js";
 
 const app = express();
 
@@ -197,6 +198,8 @@ app.use("/api/search", searchRoutes);
 
 
 // Global error handler
+startPointsWorker();
+
 app.use((err, _req, res, _next) => {
  if (err?.name === "ZodError") {
  return res.status(400).json({ error: "Validation failed", details: err.issues });

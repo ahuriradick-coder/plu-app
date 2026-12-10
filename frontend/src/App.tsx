@@ -10,6 +10,8 @@ import LanguagePicker from "./pages/LanguagePicker";
 import { STORAGE_KEY } from "./i18n/languages";
 import PublicStats from "./pages/PublicStats";
 import AdminBulkImport from "./pages/AdminBulkImport";
+import Docs from "./pages/Docs";
+import FAQ from "./pages/FAQ";
 
 // Lazy-loaded routes (code-split - loaded on demand)
 const Dashboard     = lazy(() => import("./pages/Dashboard"));
@@ -71,6 +73,8 @@ export default function App() {
         <InstallPrompt />
         <Routes>
           <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
+        <Route path="/docs" element={<Docs />} />
+        <Route path="/faq" element={<FAQ />} />
         <Route path="*" element={<Splash />} />
         </Routes>
       <CommandPalette />
@@ -112,7 +116,9 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
           </Route>
           <Route path="/stats" element={<PublicStats />} />
-                <Route path="*" element={<NotFound />} />
+                <Route path="/docs" element={<Docs />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
