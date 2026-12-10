@@ -1,74 +1,101 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Share2, ArrowLeft, Plus, Download, Search } from "lucide-react";
+﻿import { Gift, Users, Share2, Copy, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Card, CardBody } from "../components/ui/Card";
+import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
 
 export default function Referral() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
+  const [copied, setCopied] = useState(false);
+  const link = "https://plu-app.pages.dev/register?ref=PC-100019";
 
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  function copy() {
+    navigator.clipboard?.writeText(link);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  const referrals = [
+    { id: 1, name: "Sarah N.",  status: "Active",     date: "Dec 8, 2026" },
+    { id: 2, name: "Peter O.",  status: "Pending",    date: "Dec 6, 2026" },
+    { id: 3, name: "John K.",   status: "Active",     date: "Dec 3, 2026" },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <Share2 className="w-6 h-6" style={{ color: "#ff7a00" }} />
-            <h1 className="text-2xl font-extrabold text-white">Referrals</h1>
-          </div>
-        </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#ff7a00" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
+    <div className="animate-page-in">
+      <PageHeader
+        icon={<Gift className="w-5 h-5" />}
+        title="Referral Program"
+        description="Invite others and earn rewards when they join."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <Card className="card-lift animate-stagger-1">
+          <CardBody>
+            <p className="text-xs uppercase font-bold text-subtle mb-1">Total Referrals</p>
+            <p className="text-3xl font-extrabold text-text tabular-nums">{referrals.length}</p>
+          </CardBody>
+        </Card>
+        <Card className="card-lift animate-stagger-2">
+          <CardBody>
+            <p className="text-xs uppercase font-bold text-subtle mb-1">Active</p>
+            <p className="text-3xl font-extrabold text-success tabular-nums">
+              {referrals.filter(r => r.status === "Active").length}
+            </p>
+          </CardBody>
+        </Card>
+        <Card className="card-lift animate-stagger-3">
+          <CardBody>
+            <p className="text-xs uppercase font-bold text-subtle mb-1">Pending</p>
+            <p className="text-3xl font-extrabold text-warning tabular-nums">
+              {referrals.filter(r => r.status === "Pending").length}
+            </p>
+          </CardBody>
+        </Card>
       </div>
 
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#ff7a00]"
-        />
-      </div>
-
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#ff7a00] transition-#ff7a00s">
-    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-    <p className="text-[#71767b] text-sm mt-1">{item.desc}</p>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
+      <Card className="mb-6">
+        <CardBody>
+          <h2 className="text-sm font-bold text-text mb-3 flex items-center gap-2">
+            <Share2 className="w-4 h-4 text-accent" /> Your Referral Link
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              value={link}
+              readOnly
+              className="flex-1 h-11 px-3 bg-surface-alt border border-border rounded-control font-mono text-sm text-text"
+            />
+            <Button onClick={copy} className="btn-press">
+              {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copied ? "Copied!" : "Copy"}
+            </Button>
           </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
-      </div>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardBody>
+          <h2 className="text-sm font-bold text-text mb-4 flex items-center gap-2">
+            <Users className="w-4 h-4 text-accent" /> Your Referrals
+          </h2>
+          <div className="space-y-2">
+            {referrals.map(r => (
+              <div key={r.id} className="flex items-center justify-between p-3 rounded-control bg-surface-alt border border-border">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-accent/10 text-accent flex items-center justify-center font-bold text-sm">
+                    {r.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-bold text-text text-sm">{r.name}</p>
+                    <p className="text-xs text-muted">{r.date}</p>
+                  </div>
+                </div>
+                <Badge tone={r.status === "Active" ? "success" : "warning"}>{r.status}</Badge>
+              </div>
+            ))}
+          </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

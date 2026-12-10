@@ -1,74 +1,47 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ShieldAlert, ArrowLeft, Plus, Download, Search } from "lucide-react";
+﻿import { AlertCircle, FileText, Shield } from "lucide-react";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Card, CardBody } from "../components/ui/Card";
+import { Button } from "../components/ui/Button";
 
 export default function Report() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
-
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  const reports = [
+    { id: 1, type: "General Concern",   date: "Dec 8, 2026", status: "Under Review" },
+    { id: 2, type: "Membership Issue",  date: "Dec 2, 2026", status: "Resolved" },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-6 h-6" style={{ color: "#f4212e" }} />
-            <h1 className="text-2xl font-extrabold text-white">Corruption Report</h1>
-          </div>
-        </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#f4212e" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
-      </div>
+    <div className="animate-page-in">
+      <PageHeader
+        icon={<AlertCircle className="w-5 h-5" />}
+        title="Report an Issue"
+        description="Submit a report or track an existing one."
+        actions={
+          <Button onClick={() => window.location.href = "/corruption/report"} className="btn-press">
+            <Shield className="w-4 h-4" /> Corruption Report
+          </Button>
+        }
+      />
 
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#f4212e]"
-        />
-      </div>
-
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#f4212e] transition-#f4212es">
-    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-    <p className="text-[#71767b] text-sm mt-1">{item.desc}</p>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
+      <Card>
+        <CardBody>
+          <h2 className="text-sm font-bold text-text mb-4 flex items-center gap-2">
+            <FileText className="w-4 h-4 text-accent" /> Your Reports
+          </h2>
+          <div className="space-y-2">
+            {reports.map(r => (
+              <div key={r.id} className="flex items-center justify-between p-3 rounded-control bg-surface-alt border border-border">
+                <div>
+                  <p className="font-bold text-text text-sm">{r.type}</p>
+                  <p className="text-xs text-muted">{r.date}</p>
+                </div>
+                <span className={"text-xs font-bold " + (r.status === "Resolved" ? "text-success" : "text-warning")}>
+                  {r.status}
+                </span>
+              </div>
+            ))}
           </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
-      </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

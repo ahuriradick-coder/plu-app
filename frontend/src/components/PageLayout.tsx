@@ -6,7 +6,7 @@ import { Button } from "./ui/Button";
 interface PageLayoutProps {
   title: string;
   icon: React.ReactNode;
-  color: string;  // kept for API compatibility — used as an accent tint only
+  color: string;
   data: any[];
   renderCard: (item: any, index: number) => React.ReactNode;
   onAddNew?: () => void;
@@ -24,37 +24,49 @@ export function PageLayout({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-page-in">
 
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-control bg-surface border border-border hover:bg-surface-alt transition-colors shrink-0"
+            className="p-2.5 rounded-control bg-surface border border-border hover:bg-surface-alt transition-colors shrink-0"
             aria-label="Go back"
           >
             <ArrowLeft className="w-5 h-5 text-text" />
           </button>
-          <div className="flex items-center gap-3 min-w-0">
+
+          <div className="flex items-start gap-3 min-w-0">
             <div
-              className="p-2 rounded-control shrink-0"
-              style={{ backgroundColor: `${color}15`, color: color }}
+              className="p-2.5 rounded-control shrink-0 ring-1"
+              style={{
+                backgroundColor: `${color}15`,
+                color: color,
+                borderColor: `${color}30`,
+              }}
             >
               {icon}
             </div>
-            <h1 className="text-2xl font-extrabold text-text truncate">{title}</h1>
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-text tracking-tight truncate">
+                {title}
+              </h1>
+              <p className="text-sm text-muted mt-0.5">
+                {filteredData.length} {filteredData.length === 1 ? "item" : "items"}
+              </p>
+            </div>
           </div>
         </div>
 
         <div className="flex gap-2 shrink-0">
           {onExport && (
-            <Button variant="secondary" size="sm" onClick={onExport}>
+            <Button variant="secondary" size="sm" onClick={onExport} className="btn-press">
               <Download className="w-4 h-4" /> Export
             </Button>
           )}
           {onAddNew && (
-            <Button size="sm" onClick={onAddNew}>
+            <Button size="sm" onClick={onAddNew} className="btn-press">
               <Plus className="w-4 h-4" /> Add New
             </Button>
           )}

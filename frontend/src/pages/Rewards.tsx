@@ -1,76 +1,87 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Gift, ArrowLeft, Plus, Download, Search } from "lucide-react";
+﻿import { Award, Gift, Trophy, Star } from "lucide-react";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Card, CardBody } from "../components/ui/Card";
+import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
 
 export default function Rewards() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, label: 'Donation from John', amount: 'UGX 50,000', date: 'Today' }, { id: 2, label: 'Payout to Jane', amount: 'UGX 20,000', date: 'Yesterday' }, { id: 3, label: 'Donation from Mike', amount: 'UGX 100,000', date: '2 days ago' }];
+  const balance = 2500;
+  const history = [
+    { id: 1, label: "Community Cleanup",  points: "+50",  date: "Dec 8, 2026", type: "earned" },
+    { id: 2, label: "Voter Education",    points: "+100", date: "Dec 5, 2026", type: "earned" },
+    { id: 3, label: "Redeemed Gift Card", points: "-500", date: "Dec 1, 2026", type: "spent" },
+    { id: 4, label: "Weekly Bonus",       points: "+25",  date: "Nov 28, 2026", type: "earned" },
+  ];
 
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  const items = [
+    { id: 1, name: "PLU T-Shirt",    cost: 800,  icon: Gift },
+    { id: 2, name: "Event Ticket",   cost: 1200, icon: Star },
+    { id: 3, name: "Leadership Pin", cost: 500,  icon: Trophy },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <Gift className="w-6 h-6" style={{ color: "#FFD400" }} />
-            <h1 className="text-2xl font-extrabold text-white">Rewards</h1>
-          </div>
-        </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#FFD400" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
-      </div>
+    <div className="animate-page-in">
+      <PageHeader
+        icon={<Award className="w-5 h-5" />}
+        title="Rewards"
+        description="Earn points through participation, redeem for real rewards."
+      />
 
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#FFD400]"
-        />
-      </div>
+      <Card className="mb-6 bg-gradient-to-br from-accent/5 to-surface border-accent/30">
+        <CardBody>
+          <p className="text-xs uppercase font-bold text-accent tracking-wider mb-1">Available Balance</p>
+          <p className="text-4xl font-extrabold text-text tabular-nums mb-4">{balance.toLocaleString()} <span className="text-lg text-muted">pts</span></p>
+          <Badge tone="success">+175 this month</Badge>
+        </CardBody>
+      </Card>
 
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#FFD400] transition-#FFD400s flex items-center justify-between">
-    <div>
-      <h3 className="text-lg font-bold text-white">{item.label}</h3>
-      <p className="text-[#71767b] text-sm">{item.date}</p>
-    </div>
-    <span className="text-xl font-bold text-[#FFD400]">{item.amount}</span>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
-          </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardBody>
+            <h2 className="text-sm font-bold text-text mb-4 flex items-center gap-2">
+              <Gift className="w-4 h-4 text-accent" /> Redeem Points
+            </h2>
+            <div className="space-y-2">
+              {items.map(it => (
+                <div key={it.id} className="flex items-center justify-between p-3 rounded-control bg-surface-alt border border-border">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded bg-accent/10">
+                      <it.icon className="w-4 h-4 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-text text-sm">{it.name}</p>
+                      <p className="text-xs text-muted">{it.cost} pts</p>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="secondary" disabled={balance < it.cost}>
+                    Redeem
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardBody>
+            <h2 className="text-sm font-bold text-text mb-4 flex items-center gap-2">
+              <Award className="w-4 h-4 text-accent" /> Recent Activity
+            </h2>
+            <div className="space-y-2">
+              {history.map(h => (
+                <div key={h.id} className="flex items-center justify-between p-3 rounded-control border border-border">
+                  <div>
+                    <p className="font-bold text-text text-sm">{h.label}</p>
+                    <p className="text-xs text-muted">{h.date}</p>
+                  </div>
+                  <span className={"font-bold text-sm tabular-nums " + (h.type === "earned" ? "text-success" : "text-error")}>
+                    {h.points}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </CardBody>
+        </Card>
       </div>
     </div>
   );
