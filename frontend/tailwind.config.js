@@ -1,18 +1,25 @@
 ﻿/** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        plu: { yellow: "#FFFF01", red: "#D4141C", ink: "#0B0B0B", paper: "#E9E4DA", gold: "#D4AF37" },
-        ink: { 50: "#F7F7F8", 100: "#EEEFF1", 200: "#D5D7DC", 300: "#B0B4BC", 400: "#7C8290", 500: "#565D6B", 600: "#3D434E", 700: "#2A2F38", 800: "#181B20", 900: "#0B0B0B" },
+        brand: {
+          50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+          400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+          800: '#1e40af', 900: '#1e3a8a',
+        },
       },
-      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
-      boxShadow: { card: "0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)" }
-    }
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: { 'app': '480px' },
+      animation: {
+        'fade-in': 'fade-in 0.3s ease-out',
+        'slide-up': 'slide-up 0.4s ease-out',
+      },
+    },
   },
   plugins: [],
 };

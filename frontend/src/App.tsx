@@ -31,6 +31,7 @@ import LiveVideo from "./pages/LiveVideo";
 import Passkey from "./pages/Passkey";
 import Report from "./pages/Report";
 import Layout from "./components/Layout";
+import { AppShell } from "./components/AppShell";
 import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
 import LanguagePicker from "./pages/LanguagePicker";
@@ -98,38 +99,6 @@ export default function App() {
       <BrowserRouter>
         <Toaster position="top-center" richColors />
         <InstallPrompt />
-        <Routes>
-          <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
-        <Route path="/docs" element={<Docs />} />
-        <Route path="/faq" element={<FAQ />} />
-                <Route path="/canvassing" element={<Canvassing />} />
-                <Route path="/rewards" element={<Rewards />} />
-                <Route path="/stories" element={<Stories />} />
-                <Route path="/field-ops" element={<FieldOps />} />
-                <Route path="/bios" element={<PublicBios />} />
-                <Route path="/press" element={<PressGallery />} />
-                <Route path="/donations" element={<Donations />} />
-                <Route path="/polls" element={<Polls />} />
-                <Route path="/manifesto" element={<Manifesto />} />
-                <Route path="/phone-bank" element={<PhoneBank />} />
-                <Route path="/social" element={<Social />} />
-                <Route path="/admin/photos" element={<AdminPhotos />} />
-                <Route path="/elections" element={<Elections />} />
-                <Route path="/admin/content-studio" element={<ContentStudio />} />
-        <Route path="/policy-voting" element={<PolicyVoting />} />
-        <Route path="/admin/points" element={<AdminPointsAward />} />
-        <Route path="/e-ballot" element={<EBallot />} />
-        <Route path="/delegates" element={<Delegates />} />
-        <Route path="/sewa-selfie" element={<SewaSelfie />} />
-        <Route path="/referral" element={<Referral />} />
-        <Route path="/coi" element={<ConflictOfInterest />} />
-        <Route path="/admin/retention" element={<RetentionDashboard />} />
-        <Route path="/leaderboard" element={<LeaderboardShare />} />
-        <Route path="/nominations" element={<Nominations />} />
-        <Route path="/live-video" element={<LiveVideo />} />
-        <Route path="/passkey" element={<Passkey />} />
-<Route path="*" element={<Splash />} />
-        </Routes>
       <CommandPalette />
       </BrowserRouter>
     );
@@ -143,7 +112,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Splash />} />
           <Route path="/login" element={<Splash />} />
-          <Route element={<Protected><Layout /></Protected>}>
+          <Route element={<Protected><AppShell /></Protected>}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/my-card" element={<MyCard />} />
             <Route path="/privacy/consent" element={<Consent />} />
