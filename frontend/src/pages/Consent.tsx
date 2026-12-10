@@ -59,7 +59,7 @@ export default function Consent() {
     setError("");
     setSuccess("");
     try {
-      const payload = {};
+      const payload: { [k: string]: boolean } = {};
       for (const [k, v] of Object.entries(consents)) {
         payload[k] = v.granted;
       }

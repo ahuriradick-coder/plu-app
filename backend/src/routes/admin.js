@@ -10,6 +10,7 @@
 
 import { Router } from "express";
 import prisma from "../lib/prisma.js";
+import { awardPoints } from "../lib/points.js";
 import { requireAuth, requireCapability } from "../middleware/auth.js";
 import { writeAudit } from "../lib/audit.js";
 
@@ -410,4 +411,22 @@ router.get("/export", async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+// POST /api/admin/points/award - admin manually awards points to a member
+router.post("/points/award", async (req, res) => {
+  try {
+    const { memberId, points, reason } = req.body || {};
+    if (!memberId || !points || isNaN(Number(points))) {
+      return res.status(400).json({ error: "memberId and points required" });
+    }
+    if (Math.abs(Number(points)) > 1000) {
+      return res.status(400).json({ error: "Cannot award more than 1000 points at once" });
+    }
+    const result = await awardPoints(memberId, Number(points), reason || "admin_award");
+    if (!result) return res.status(404).json({ error: "Member not found" });
+    res.json({ ok: true, member: result });
+  } catch (err) {
+    console.error("[admin/points/award]", err);
+    res.status(500).json({ error: "Failed to award points" });
+  }
+});
 export default router;

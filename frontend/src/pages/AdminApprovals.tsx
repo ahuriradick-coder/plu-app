@@ -70,6 +70,9 @@ export default function AdminApprovals() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [actionId, setActionId] = useState<string | null>(null);
+  const [awardOpen, setAwardOpen] = useState(false);
+  const [awardForm, setAwardForm] = useState({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+  const [awardSaving, setAwardSaving] = useState(false);
 
   useEffect(function() { loadAll(); }, []);
 
@@ -182,15 +185,99 @@ export default function AdminApprovals() {
   const filteredPending = pending.filter(m => {
     if (!search) return true;
     const q = search.toLowerCase();
-    return (m.name + m.pcNumber + (m.phone || "") + (m.region || "") + (m.location || "")).toLowerCase().includes(q);
+  async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (m.name + m.pcNumber + (m.phone || "") + (m.region || "") + (m.location || "")).toLowerCase().includes(q);
   });
 
   const filteredOfficers = officers.filter(o => {
     if (!search) return true;
     const q = search.toLowerCase();
-    return (o.name + o.poNumber + o.role + (o.region || "") + (o.district || "")).toLowerCase().includes(q);
+  async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (o.name + o.poNumber + o.role + (o.region || "") + (o.district || "")).toLowerCase().includes(q);
   });
 
+async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
   return (
     <div className="min-h-screen bg-ink-50 pb-24">
       <div className="bg-ink-900 h-16 flex items-center px-4">
@@ -202,6 +289,9 @@ export default function AdminApprovals() {
       <main className="max-w-4xl mx-auto px-4 py-5 space-y-4">
         <div>
           <h1 className="text-2xl font-black text-ink-900">Approvals</h1>
+          <button onClick={function() { setAwardOpen(true); }} className="px-3 py-2 bg-plu-yellow text-ink-900 font-bold text-xs rounded-lg hover:bg-yellow-300">
+            🏆 Award Points
+          </button>
           <p className="text-sm text-ink-500 mt-1">Approve new members and manage officer PO numbers</p>
         </div>
 
@@ -260,7 +350,35 @@ export default function AdminApprovals() {
                 </div>
               )}
               {filteredPending.map(function(m) {
-                return (
+              async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (
                   <div key={m.id} className="p-4 hover:bg-ink-50/50">
                     <div className="flex items-start justify-between gap-3 flex-wrap">
                       <div className="flex-1 min-w-0">
@@ -312,7 +430,35 @@ export default function AdminApprovals() {
               )}
               {filteredOfficers.map(function(o) {
                 const statusColor = o.status === "ACTIVE" ? "bg-emerald-100 text-emerald-700" : o.status === "RETIRED" ? "bg-ink-200 text-ink-500" : "bg-amber-100 text-amber-700";
-                return (
+              async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (
                   <div key={o.id} className="p-4 hover:bg-ink-50/50">
                     <div className="flex items-start justify-between gap-3 flex-wrap">
                       <div className="flex-1 min-w-0">
@@ -364,9 +510,65 @@ export default function AdminApprovals() {
               {audit.filter(function(a) {
                 if (!search) return true;
                 const q = search.toLowerCase();
-                return (a.action + (a.actorPc || "") + (a.targetPc || "")).toLowerCase().includes(q);
+              async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (a.action + (a.actorPc || "") + (a.targetPc || "")).toLowerCase().includes(q);
               }).map(function(a) {
-                return (
+              async function submitAward(e: React.FormEvent) {
+    e.preventDefault();
+    if (!awardForm.memberId) { notify.error("Select a member"); return; }
+    setAwardSaving(true);
+    try {
+      const r = await fetch(api("/admin/points/award"), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memberId: awardForm.memberId,
+          points: Number(awardForm.points),
+          reason: awardForm.reason,
+        }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(function() { return {}; });
+        throw new Error(err.error || "Failed");
+      }
+      const d = await r.json();
+      notify.success(awardForm.memberName + " now has " + d.member.points + " points");
+      setAwardOpen(false);
+      setAwardForm({ memberId: "", memberName: "", points: 10, reason: "admin_award" });
+    } catch (err: any) {
+      notify.error(err.message || "Award failed");
+    } finally {
+      setAwardSaving(false);
+    }
+  }
+  return (
                   <div key={a.id} className="p-3 hover:bg-ink-50/50">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1">
@@ -383,6 +585,67 @@ export default function AdminApprovals() {
             </div>
           )}
         </div>
+      {awardOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={function() { setAwardOpen(false); }}>
+          <form onSubmit={submitAward} onClick={function(e) { e.stopPropagation(); }} className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">🏆 Award Points</h2>
+              <button type="button" onClick={function() { setAwardOpen(false); }} className="p-1 text-ink-500">✕</button>
+            </div>
+
+            {awardForm.memberName && (
+              <div className="bg-ink-50 rounded-lg p-2 text-sm">
+                Awarding <strong>{awardForm.memberName}</strong>
+              </div>
+            )}
+
+            <div>
+              <label className="text-xs font-bold text-ink-700">Points (1-1000)</label>
+              <input
+                type="number"
+                min={1}
+                max={1000}
+                value={awardForm.points}
+                onChange={function(e) { setAwardForm({ ...awardForm, points: Number(e.target.value) }); }}
+                className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg"
+                required
+              />
+              <div className="flex gap-2 mt-2">
+                {[5, 10, 25, 50, 100].map(function(v) {
+                  return (
+                    <button key={v} type="button" onClick={function() { setAwardForm({ ...awardForm, points: v }); }} className={"flex-1 py-1 text-xs font-bold rounded " + (awardForm.points === v ? "bg-plu-yellow text-ink-900" : "bg-ink-100 text-ink-700")}>
+                      {v}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-ink-700">Reason</label>
+              <select
+                value={awardForm.reason}
+                onChange={function(e) { setAwardForm({ ...awardForm, reason: e.target.value }); }}
+                className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg"
+              >
+                <option value="admin_award">Manual award</option>
+                <option value="event_attended">Attended event</option>
+                <option value="community_service">Community service</option>
+                <option value="recruitment">Recruited a member</option>
+                <option value="training_module">Completed training</option>
+                <option value="special_recognition">Special recognition</option>
+              </select>
+            </div>
+
+            <div className="flex gap-2 pt-2">
+              <button type="button" onClick={function() { setAwardOpen(false); }} className="flex-1 py-2.5 border border-ink-200 rounded-xl text-sm font-bold" disabled={awardSaving}>Cancel</button>
+              <button type="submit" disabled={awardSaving} className="flex-1 py-2.5 bg-plu-yellow text-ink-900 rounded-xl text-sm font-bold disabled:opacity-50">
+                {awardSaving ? "Awarding..." : "Award " + awardForm.points + " pts"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
       </main>
     </div>
   );
