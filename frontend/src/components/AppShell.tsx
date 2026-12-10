@@ -1,203 +1,113 @@
-﻿import { useState, useEffect } from "react";
-import { Outlet, useLocation, useNavigate, Link } from "react-router-dom";
-import DarkModeToggle from "./DarkModeToggle";
-import { FAB } from "./FAB";
-import {
-  Home, Search, Bell, Mail, Bookmark, User, MoreHorizontal,
-  BarChart3, Calendar, Users, FileText, Vote, BookOpen,
-  HelpCircle, Menu, Plus, LogOut, Settings
+﻿import { Link, useLocation, useNavigate } from "react-router-dom";
+import { 
+  Home, ShieldCheck, ThumbsUp, Calendar, AlertTriangle, 
+  Users, Bell, Settings, LogOut, ChevronRight, Menu, X
 } from "lucide-react";
+import { useState } from "react";
 
-const NAV_ITEMS = [
-  { path: "/dashboard",         label: "Home",     icon: Home },
-  { path: "/stats",             label: "Explore",  icon: Search },
-  { path: "/notifications",     label: "Alerts",   icon: Bell },
-  { path: "/corruption/report", label: "Report",   icon: FileText },
-  { path: "/my-card",           label: "Profile",  icon: User },
-];
-
-const SIDEBAR_ITEMS = [
-  { path: "/dashboard",         label: "Home",       icon: Home },
-  { path: "/stats",             label: "Explore",    icon: Search },
-  { path: "/notifications",     label: "Notifications", icon: Bell },
-  { path: "/corruption/report", label: "Report",     icon: FileText },
-  { path: "/corruption/track",  label: "Track",      icon: Bookmark },
-  { path: "/events",            label: "Events",     icon: Calendar },
-  { path: "/officers",          label: "Officers",   icon: Users },
-  { path: "/elections",         label: "Elections",  icon: Vote },
-  { path: "/docs",              label: "Docs",       icon: BookOpen },
-  { path: "/faq",               label: "FAQ",        icon: HelpCircle },
-  { path: "/my-card",           label: "Profile",    icon: User },
-];
-
-export function AppShell() {
+export function AppShell({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const isAuth = !!localStorage.getItem("token");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => { setDrawerOpen(false); }, [location.pathname]);
+  const navItems = [
+    { name: "Dashboard", path: "/dashboard", icon: Home },
+    { name: "Verify", path: "/verify", icon: ShieldCheck },
+    { name: "Endorse", path: "/endorse", icon: ThumbsUp },
+    { name: "Events", path: "/events", icon: Calendar },
+    { name: "Report", path: "/report", icon: AlertTriangle },
+    { name: "Officers", path: "/officers", icon: Users },
+  ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-white/85 dark:bg-black/85 backdrop-blur-xl border-b border-[#eff3f4] dark:border-[#2f3336]">
-        <div className="flex items-center justify-between h-14 px-4">
-          <button
-            className="p-2 -ml-2 text-[#0f1419] dark:text-[#e7e9ea] rounded-full hover:bg-black/5 dark:hover:bg-white/5"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Menu"
-          >
-            <Menu className="w-6 h-6" strokeWidth={1.75} />
-          </button>
-          <Link to="/" className="text-xl font-bold text-[#0f1419] dark:text-[#e7e9ea]">
-            PLU
-          </Link>
-          <div className="flex items-center gap-1">
-            <DarkModeToggle />
+    <div className="min-h-screen bg-black text-white flex">
+      
+      {/* DESKTOP SIDEBAR */}
+      <aside className="hidden lg:flex flex-col w-[280px] border-r border-[#27272A] sticky top-0 h-screen p-6 bg-[#0A0A0A]">
+        <div className="flex items-center gap-3 mb-10 pl-2 cursor-pointer" onClick={() => navigate("/dashboard")}>
+          <div className="w-10 h-10 bg-[#FFD400] rounded-xl flex items-center justify-center">
+            <ShieldCheck className="w-6 h-6 text-black" />
           </div>
+          <span className="text-2xl font-extrabold tracking-tight text-white">PLU</span>
         </div>
-      </header>
 
-      {/* Desktop layout */}
-      <div className="flex max-w-[1265px] mx-auto min-h-screen">
-        {/* Left sidebar (X style) */}
-        <aside className="hidden lg:flex lg:flex-col w-[275px] sticky top-0 h-screen px-3 py-2 border-r border-[#eff3f4] dark:border-[#2f3336]">
-          {/* Logo */}
-          <Link to="/" className="px-3 py-3 mb-2">
-            <span className="text-2xl font-bold text-[#0f1419] dark:text-[#e7e9ea]">PLU</span>
-          </Link>
-
-          {/* Nav items */}
-          {SIDEBAR_ITEMS.map((item) => {
-            const active = location.pathname === item.path;
-            const Icon = item.icon;
+        <nav className="flex-1 space-y-1">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
             return (
               <Link
-                key={item.path}
+                key={item.name}
                 to={item.path}
-                className={`x-nav-item ${active ? "active" : ""}`}
+                className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${
+                  isActive 
+                    ? "bg-[#FFD400]/10 text-[#FFD400] font-bold" 
+                    : "text-[#A1A1AA] hover:bg-[#1E1E1E] hover:text-white font-medium"
+                }`}
               >
-                <Icon className="w-7 h-7" strokeWidth={active ? 2.5 : 1.75} />
-                <span>{item.label}</span>
+                <item.icon className={`w-5 h-5 ${isActive ? "text-[#FFD400]" : ""}`} />
+                <span className="text-[15px]">{item.name}</span>
+                {isActive && <ChevronRight className="w-4 h-4 ml-auto text-[#FFD400]" />}
               </Link>
             );
           })}
+        </nav>
 
-          {/* Post button */}
-          <button
-            onClick={() => navigate("/corruption/report")}
-            className="btn btn-primary mt-4 w-full"
-            style={{ height: "52px", fontSize: "17px", fontWeight: "700" }}
-          >
-            Post
+        <div className="mt-auto space-y-2 pt-6 border-t border-[#27272A]">
+          <Link to="/notifications" className="flex items-center gap-4 px-4 py-3 rounded-xl text-[#A1A1AA] hover:bg-[#1E1E1E] transition-all">
+            <Bell className="w-5 h-5" />
+            <span className="text-[15px]">Notifications</span>
+          </Link>
+          <Link to="/admin" className="flex items-center gap-4 px-4 py-3 rounded-xl text-[#A1A1AA] hover:bg-[#1E1E1E] transition-all">
+            <Settings className="w-5 h-5" />
+            <span className="text-[15px]">Admin Panel</span>
+          </Link>
+          <button onClick={() => navigate("/")} className="w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[#EF4444] hover:bg-[#EF4444]/10 transition-all">
+            <LogOut className="w-5 h-5" />
+            <span className="text-[15px]">Sign Out</span>
           </button>
+        </div>
+      </aside>
 
-          {/* Profile at bottom */}
-          <div className="mt-auto mb-3">
-            <button
-              onClick={() => navigate(isAuth ? "/my-card" : "/login")}
-              className="flex items-center gap-3 p-3 rounded-full hover:bg-black/5 dark:hover:bg-white/5 w-full"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#1d9bf0] flex items-center justify-center text-white font-bold">
-                {isAuth ? "P" : "?"}
-              </div>
-              <div className="flex-1 text-left">
-                <div className="text-[15px] font-bold text-[#0f1419] dark:text-[#e7e9ea]">
-                  {isAuth ? "PLU Member" : "Sign In"}
-                </div>
-                <div className="text-[13px] text-[#71767b]">
-                  {isAuth ? "@member" : "Click to login"}
-                </div>
-              </div>
-              <MoreHorizontal className="w-5 h-5 text-[#71767b]" />
-            </button>
+      {/* MOBILE HEADER & MENU */}
+      <div className="lg:hidden fixed top-0 w-full z-50 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#27272A] px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-[#FFD400] rounded-lg flex items-center justify-center">
+            <ShieldCheck className="w-5 h-5 text-black" />
           </div>
-        </aside>
-
-        {/* Main content */}
-        <main className="flex-1 min-w-0 pb-20 lg:pb-0 border-r border-[#eff3f4] dark:border-[#2f3336]">
-          <div className="page-wrap">
-            <Outlet />
-          </div>
-        </main>
+          <span className="text-xl font-extrabold text-white">PLU</span>
+        </div>
+        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-white">
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Mobile drawer */}
-      {drawerOpen && (
-        <div className="lg:hidden fixed inset-0 z-40">
-          <div
-            className="absolute inset-0 bg-black/40"
-            onClick={() => setDrawerOpen(false)}
-          />
-          <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white dark:bg-black shadow-2xl p-3 overflow-y-auto">
-            <div className="px-3 py-3 mb-2 text-xl font-bold text-[#0f1419] dark:text-[#e7e9ea]">
-              PLU
-            </div>
-            {SIDEBAR_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`x-nav-item ${active ? "active" : ""}`}
-                >
-                  <Icon className="w-6 h-6" strokeWidth={active ? 2.5 : 1.75} />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-            <button
-              onClick={() => navigate("/corruption/report")}
-              className="btn btn-primary mt-4 w-full"
-              style={{ height: "52px" }}
-            >
-              Post
-            </button>
-          </div>
+      {/* MOBILE DRAWER */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-0 z-40 bg-black/95 pt-20 px-6 animate-in fade-in">
+          <nav className="space-y-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-4 px-4 py-4 rounded-xl text-[#A1A1AA] hover:bg-[#1E1E1E] hover:text-white font-medium"
+              >
+                <item.icon className="w-6 h-6" />
+                <span className="text-lg">{item.name}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       )}
 
-      {/* Mobile bottom nav (X style) */}
-      <nav className="lg:hidden x-bottom-nav">
-        <div className="grid grid-cols-5 max-w-md mx-auto">
-          {NAV_ITEMS.map((item) => {
-            const active = location.pathname === item.path;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.path}
-                onClick={() => navigate(item.path)}
-                className={`x-bottom-nav-item ${active ? "active" : ""}`}
-                aria-label={item.label}
-              >
-                <Icon className="w-6 h-6" strokeWidth={active ? 2.5 : 1.75} />
-              </button>
-            );
-          })}
+      {/* MAIN CONTENT AREA */}
+      <main className="flex-1 lg:pl-[280px] pt-16 lg:pt-0">
+        <div className="max-w-7xl mx-auto min-h-screen">
+          {children}
         </div>
-      </nav>
+      </main>
 
-      {/* FAB */}
-      <FAB />
-      {/* Footer with compliance links */}
-      <footer className="lg:ml-[275px] border-t border-[#eff3f4] dark:border-[#2f3336] px-4 py-6 mt-8">
-        <div className="flex flex-wrap items-center justify-center gap-4 text-[13px] text-[#71767b]">
-          <Link to="/privacy/consent" className="hover:underline">Privacy</Link>
-          <span>·</span>
-          <Link to="/docs" className="hover:underline">Docs</Link>
-          <span>·</span>
-          <Link to="/faq" className="hover:underline">FAQ</Link>
-          <span>·</span>
-          <a href="mailto:support@plu.ug" className="hover:underline">Support</a>
-        </div>
-        <p className="text-center text-[12px] text-[#71767b] mt-3">
-          © 2026 Patriotic League of Uganda
-        </p>
-      </footer>
-
-    
     </div>
   );
 }
+
