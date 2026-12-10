@@ -116,8 +116,8 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
           </Route>
           <Route path="/stats" element={<PublicStats />} />
-                } />
-        } />
+                <Route path="/docs" element={<Docs />} />
+        <Route path="/faq" element={<FAQ />} />
         <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
