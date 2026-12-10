@@ -590,3 +590,43 @@ html.dark #root {
 html.dark .bg-white:not([class*="text-"]) { color: #0f1419; }
 html.dark .bg-gray-50:not([class*="text-"]) { color: #0f1419; }
 html.dark .bg-gray-100:not([class*="text-"]) { color: #0f1419; }
+
+/* ============================================================
+   HIGH CONTRAST WCAG AAA: DARK BLACK BG + YELLOW TEXT
+   ============================================================ */
+html.dark, html.dark body, html.dark #root {
+  background-color: #000000 !important;
+  color: #FFD400 !important;
+}
+
+/* Force all standard text and headings to yellow in dark mode */
+html.dark p, 
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+html.dark label, 
+html.dark span:not(.no-yellow), 
+html.dark div:not(.no-yellow) {
+  color: #FFD400;
+}
+
+/* Inputs: Dark black bg, yellow text, gray placeholder */
+html.dark input, 
+html.dark textarea, 
+html.dark select {
+  background-color: #000000 !important;
+  color: #FFD400 !important;
+  border-color: #333333 !important;
+}
+
+html.dark input::placeholder, 
+html.dark textarea::placeholder {
+  color: #666666 !important;
+}
+
+/* Fix region buttons (Central, Eastern, etc) */
+html.dark .bg-gray-50,
+html.dark .bg-gray-100,
+html.dark .bg-white {
+  background-color: #16181c !important;
+  color: #FFD400 !important;
+  border: 1px solid #333333 !important;
+}
