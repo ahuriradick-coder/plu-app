@@ -28,12 +28,22 @@ export default {
         },
       },
       borderRadius: {
-        card:    '0.75rem',
+        card:    '0.875rem',
         control: '0.5rem',
       },
       maxWidth: {
         page:  '80rem',
         prose: '65ch',
+      },
+      keyframes: {
+        fadeIn:   { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        slideUp:  { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+        scaleIn:  { '0%': { opacity: '0', transform: 'scale(0.96)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+      },
+      animation: {
+        'fade-in':  'fadeIn 300ms ease-out both',
+        'slide-up': 'slideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) both',
+        'scale-in': 'scaleIn 250ms cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

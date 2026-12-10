@@ -1,8 +1,5 @@
 ﻿export function PageHeader({
-  icon,
-  title,
-  description,
-  actions,
+  icon, title, description, actions,
 }: {
   icon?: React.ReactNode;
   title: string;
@@ -13,7 +10,7 @@
     <div className="flex flex-col gap-4 mb-8 animate-slide-up">
       <div className="flex items-start gap-3">
         {icon && (
-          <div className="p-2.5 rounded-control bg-accent/10 text-accent ring-1 ring-accent/20 shrink-0 animate-scale-in">
+          <div className="p-2.5 rounded-control bg-accent/10 text-accent ring-1 ring-accent/20 shrink-0">
             {icon}
           </div>
         )}
