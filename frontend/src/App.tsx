@@ -8,6 +8,7 @@ import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
 import LanguagePicker from "./pages/LanguagePicker";
 import { STORAGE_KEY } from "./i18n/languages";
+import PublicStats from "./pages/PublicStats";
 
 // Lazy-loaded routes (code-split - loaded on demand)
 const Dashboard     = lazy(() => import("./pages/Dashboard"));
@@ -108,7 +109,8 @@ export default function App() {
             <Route path="/review" element={<ReviewQueue />} />
             <Route path="/notifications" element={<Notifications />} />
           </Route>
-          <Route path="*" element={<NotFound />} />
+          <Route path="/stats" element={<PublicStats />} />
+        <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
