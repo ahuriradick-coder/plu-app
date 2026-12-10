@@ -6,8 +6,13 @@ import { writeAudit } from "../lib/audit.js";
 import { deleteUpload } from "../lib/uploads.js";
 import fs from "fs";
 import path from "path";
-
+import multer from "multer";
+import { parse } from "csv-parse/sync";
+import { stringify } from "csv-stringify/sync";
 const router = Router();
+
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
+
 
 const profileUpdateSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -545,3 +550,84 @@ router.get("/me/card.pdf", requireAuth, async (req, res, next) => {
 });
 
 export default router;
+
+// === F1: Bulk member import + export ===
+router.get("/bulk-template", (_req, res) => {
+  const csv = "name,phone,email,district,role\nJohn Doe,0700000000,john@example.com,Kampala,MEMBER\n";
+  res.setHeader("Content-Type", "text/csv");
+  res.setHeader("Content-Disposition", "attachment; filename=member-import-template.csv");
+  res.send(csv);
+});
+
+router.post("/bulk-import/preview", requireAuth, requireRole("ADMIN"), upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+    const rows = parse(req.file.buffer.toString("utf8"), { columns: true, skip_empty_lines: true, trim: true });
+    const preview = { newRows: [], duplicates: [], invalid: [] };
+    for (const [i, row] of rows.entries()) {
+      const { name, phone, email, district, role } = row;
+      const rowNo = i + 2;
+      if (!name || !phone) {
+        preview.invalid.push({ row: rowNo, data: row, reason: "Missing name or phone" });
+        continue;
+      }
+      const existing = await prisma.member.findFirst({ where: { phone } });
+      if (existing) {
+        preview.duplicates.push({ row: rowNo, data: row, existingId: existing.id, existingName: existing.name });
+      } else {
+        preview.newRows.push({ row: rowNo, data: row });
+      }
+    }
+    res.json({ total: rows.length, willCreate: preview.newRows.length, duplicateCount: preview.duplicates.length, invalidCount: preview.invalid.length, preview });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+router.post("/bulk-import", requireAuth, requireRole("ADMIN"), upload.single("file"), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+    const merge = req.body.merge === "true";
+    const rows = parse(req.file.buffer.toString("utf8"), { columns: true, skip_empty_lines: true, trim: true });
+    const results = { created: 0, updated: 0, skipped: 0, errors: [] };
+    for (const [i, row] of rows.entries()) {
+      const { name, phone, email, district, role } = row;
+      const rowNo = i + 2;
+      if (!name || !phone) { results.errors.push({ row: rowNo, error: "Missing name or phone" }); results.skipped++; continue; }
+      const existing = await prisma.member.findFirst({ where: { phone } });
+      if (existing) {
+        if (merge) {
+          await prisma.member.update({
+            where: { id: existing.id },
+            data: { name: name || existing.name, email: email || existing.email, district: district || existing.district, role: role || existing.role },
+          });
+          results.updated++;
+        } else { results.skipped++; }
+        continue;
+      }
+      await prisma.member.create({
+        data: { name, phone, email: email || null, district: district || null, role: role || "MEMBER", status: "PENDING", memberNo: `PC-${Date.now()}-${i}` },
+      });
+      results.created++;
+    }
+    res.json(results);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+router.get("/export", requireAuth, requireRole("ADMIN"), async (req, res) => {
+  try {
+    const { district, role, status } = req.query;
+    const where = {};
+    if (district) where.district = district;
+    if (role) where.role = role;
+    if (status) where.status = status;
+    const members = await prisma.member.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      select: { memberNo: true, name: true, phone: true, email: true, district: true, role: true, status: true, points: true, createdAt: true },
+    });
+    const csv = stringify(members, { header: true, columns: ["memberNo","name","phone","email","district","role","status","points","createdAt"] });
+    res.setHeader("Content-Type", "text/csv");
+    res.setHeader("Content-Disposition", `attachment; filename=members-export-${Date.now()}.csv`);
+    res.send(csv);
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+// === end F1 ===
