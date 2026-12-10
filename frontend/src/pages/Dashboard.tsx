@@ -110,6 +110,22 @@ export default function Dashboard() {
           <Loader2 className="w-10 h-10 text-plu-yellow animate-spin mx-auto mb-3" />
           <p className="text-sm text-ink-500 font-medium">Loading your profile...</p>
         </div>
+      {/* Privacy & Consent */}
+      <div className="card p-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">🛡️</span>
+          <div>
+            <p className="text-xs font-bold text-ink-900">Privacy & Consent</p>
+            <p className="text-[10px] text-ink-500">Control what data PLU can use</p>
+          </div>
+        </div>
+        <button
+          onClick={() => navigate("/privacy/consent")}
+          className="px-3 py-1.5 bg-ink-100 text-ink-900 font-bold text-xs rounded-lg hover:bg-ink-200 transition"
+        >
+          Manage
+        </button>
+      </div>
       </div>
     );
   }
