@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, ArrowRight, Lock, Phone, Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { Shield, ArrowRight, Lock, Phone, Eye, EyeOff, CheckCircle2, Users, MapPin, Activity, AlertCircle } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -12,35 +12,63 @@ export default function Splash() {
   const [name, setName] = useState("");
   const [region, setRegion] = useState("Central");
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+
+    // Basic Validation
+    if (phone.length < 10) {
+      setError("Please enter a valid phone number or PC number.");
+      return;
+    }
+    if (pin.length !== 6) {
+      setError("PIN must be exactly 6 digits.");
+      return;
+    }
+
     setIsLoading(true);
+    // Simulate API Call
     setTimeout(() => {
       setIsLoading(false);
       navigate("/dashboard");
-    }, 1000);
+    }, 1500);
   };
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    if (step < 3) {
-      setStep(step + 1);
+    setError("");
+
+    if (step === 1) {
+      if (name.length < 3) { setError("Please enter your full name."); return; }
+      if (phone.length < 10) { setError("Please enter a valid phone number."); return; }
+      setStep(2);
       return;
     }
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      navigate("/dashboard");
-    }, 1000);
+
+    if (step === 2) {
+      if (pin.length !== 6) { setError("PIN must be exactly 6 digits."); return; }
+      setStep(3);
+      return;
+    }
+
+    if (step === 3) {
+      setIsLoading(true);
+      // Simulate API Registration
+      setTimeout(() => {
+        setIsLoading(false);
+        navigate("/dashboard");
+      }, 1500);
+    }
   };
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-black text-white font-sans">
       
-      {/* LEFT PANE: MUHOOZI BACKGROUND IMAGE */}
+      {/* LEFT PANE: MUHOOZI BACKGROUND IMAGE + LIVE STATS */}
       <div 
-        className="hidden md:flex flex-col justify-end w-1/2 p-12 relative overflow-hidden"
+        className="hidden md:flex flex-col justify-between w-1/2 p-12 relative overflow-hidden"
         style={{
           backgroundImage: 'url("/splash/mk-portrait.jpg")',
           backgroundSize: 'cover',
@@ -51,7 +79,7 @@ export default function Splash() {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
         
         <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-12 bg-[#FFD400] rounded-xl flex items-center justify-center">
               <Shield className="w-8 h-8 text-black" />
             </div>
@@ -61,17 +89,32 @@ export default function Splash() {
             The digital home of the <br />
             <span className="text-[#FFD400]">Patriotic League.</span>
           </h1>
-          <p className="text-[#A1A1AA] text-lg max-w-md mb-8">
+          <p className="text-[#A1A1AA] text-lg max-w-md">
             Verify your membership, report corruption, endorse leaders, and track national progress securely.
           </p>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3 text-sm text-white">
-              <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
-              <span>Bank-grade security (OWASP Compliant)</span>
+        </div>
+
+        {/* LIVE STATS PANEL ON TOP OF IMAGE */}
+        <div className="relative z-10 bg-black/60 backdrop-blur-md border border-[#27272A] p-6 rounded-2xl">
+          <p className="text-[#FFD400] font-bold text-xs tracking-wider uppercase mb-4">Live National Overview</p>
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <div className="flex items-center gap-1 mb-1 text-[#A1A1AA]">
+                <Users className="w-4 h-4" /> <span className="text-xs">Cadres</span>
+              </div>
+              <p className="text-2xl font-extrabold text-white">124K+</p>
             </div>
-            <div className="flex items-center gap-3 text-sm text-white">
-              <CheckCircle2 className="w-5 h-5 text-[#FFD400]" />
-              <span>DPPA 2019 Data Protection guaranteed</span>
+            <div>
+              <div className="flex items-center gap-1 mb-1 text-[#A1A1AA]">
+                <MapPin className="w-4 h-4" /> <span className="text-xs">Regions</span>
+              </div>
+              <p className="text-2xl font-extrabold text-white">42/45</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-1 mb-1 text-[#A1A1AA]">
+                <Activity className="w-4 h-4" /> <span className="text-xs">Verified</span>
+              </div>
+              <p className="text-2xl font-extrabold text-[#10B981]">98K</p>
             </div>
           </div>
         </div>
@@ -81,12 +124,19 @@ export default function Splash() {
       <div className="flex-1 flex flex-col justify-center px-6 py-12 md:px-20 bg-[#0A0A0A]">
         <div className="w-full max-w-md mx-auto">
           
-          {/* Mobile Logo */}
-          <div className="flex md:hidden items-center justify-center gap-3 mb-10">
-            <div className="w-10 h-10 bg-[#FFD400] rounded-xl flex items-center justify-center">
-              <Shield className="w-6 h-6 text-black" />
+          {/* Mobile Logo & Stats */}
+          <div className="flex md:hidden flex-col items-center gap-4 mb-8">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-[#FFD400] rounded-xl flex items-center justify-center">
+                <Shield className="w-6 h-6 text-black" />
+              </div>
+              <span className="text-2xl font-extrabold tracking-tight text-white">PLU</span>
             </div>
-            <span className="text-2xl font-extrabold tracking-tight text-white">PLU</span>
+            <div className="flex gap-4 text-xs font-bold text-[#A1A1AA] bg-[#121212] px-4 py-2 rounded-full border border-[#27272A]">
+              <span className="text-[#FFD400]">124K Cadres</span>
+              <span>·</span>
+              <span className="text-[#10B981]">98K Verified</span>
+            </div>
           </div>
 
           {view === "login" ? (
@@ -94,6 +144,14 @@ export default function Splash() {
               <h2 className="text-3xl font-extrabold mb-2">Welcome back</h2>
               <p className="text-[#A1A1AA] mb-8">Sign in to access your Command Center.</p>
               
+              {/* Error Message */}
+              {error && (
+                <div className="mb-5 p-4 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" />
+                  <span className="text-sm text-[#EF4444] font-medium">{error}</span>
+                </div>
+              )}
+
               <form onSubmit={handleLogin} className="space-y-5">
                 <div>
                   <label className="block text-sm font-bold text-[#A1A1AA] mb-2">Phone or PC Number</label>
@@ -136,7 +194,7 @@ export default function Splash() {
                 <button 
                   type="submit" 
                   disabled={isLoading}
-                  className="w-full py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? "Authenticating..." : "Sign In"}
                   {!isLoading && <ArrowRight className="w-5 h-5" />}
@@ -146,7 +204,7 @@ export default function Splash() {
               <div className="mt-8 text-center">
                 <p className="text-[#A1A1AA] text-sm">
                   Don't have an account?{" "}
-                  <button onClick={() => { setView("register"); setStep(1); }} className="text-[#FFD400] font-bold hover:underline">
+                  <button onClick={() => { setView("register"); setStep(1); setError(""); }} className="text-[#FFD400] font-bold hover:underline">
                     Register Now
                   </button>
                 </p>
@@ -159,6 +217,14 @@ export default function Splash() {
                 <span className="text-sm font-bold text-[#FFD400] bg-[#FFD400]/10 px-3 py-1 rounded-full">Step {step} of 3</span>
               </div>
               <p className="text-[#A1A1AA] mb-8">Join the Patriotic League of Uganda.</p>
+
+              {/* Error Message */}
+              {error && (
+                <div className="mb-5 p-4 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-start gap-3">
+                  <AlertCircle className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" />
+                  <span className="text-sm text-[#EF4444] font-medium">{error}</span>
+                </div>
+              )}
               
               <form onSubmit={handleRegister} className="space-y-5">
                 
@@ -189,7 +255,7 @@ export default function Splash() {
                         />
                       </div>
                     </div>
-                    <button type="submit" className="w-full py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] transition-all flex justify-center items-center gap-2">
+                    <button type="submit" className="w-full py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex justify-center items-center gap-2">
                       Continue <ArrowRight className="w-5 h-5" />
                     </button>
                   </div>
@@ -223,10 +289,10 @@ export default function Splash() {
                       />
                     </div>
                     <div className="flex gap-3">
-                      <button type="button" onClick={() => setStep(1)} className="w-1/3 py-4 bg-[#121212] border border-[#27272A] text-white font-bold rounded-xl hover:bg-[#1E1E1E] transition-all">
+                      <button type="button" onClick={() => { setStep(1); setError(""); }} className="w-1/3 py-4 bg-[#121212] border border-[#27272A] text-white font-bold rounded-xl hover:bg-[#1E1E1E] active:scale-[0.98] transition-all">
                         Back
                       </button>
-                      <button type="submit" className="w-2/3 py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] transition-all flex justify-center items-center gap-2">
+                      <button type="submit" className="w-2/3 py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex justify-center items-center gap-2">
                         Continue <ArrowRight className="w-5 h-5" />
                       </button>
                     </div>
@@ -237,9 +303,9 @@ export default function Splash() {
                   <div className="space-y-5 animate-in fade-in">
                     <div className="p-4 bg-[#121212] border border-[#27272A] rounded-xl">
                       <h3 className="font-bold text-white mb-2">Confirm Your Details</h3>
-                      <p className="text-sm text-[#A1A1AA]">Name: <span className="text-white">{name}</span></p>
-                      <p className="text-sm text-[#A1A1AA]">Phone: <span className="text-white">{phone}</span></p>
-                      <p className="text-sm text-[#A1A1AA]">Region: <span className="text-white">{region}</span></p>
+                      <p className="text-sm text-[#A1A1AA]">Name: <span className="text-white font-medium">{name}</span></p>
+                      <p className="text-sm text-[#A1A1AA]">Phone: <span className="text-white font-medium">{phone}</span></p>
+                      <p className="text-sm text-[#A1A1AA]">Region: <span className="text-white font-medium">{region}</span></p>
                     </div>
                     <div className="flex items-start gap-3">
                       <input type="checkbox" required className="mt-1 w-5 h-5 accent-[#FFD400]" />
@@ -248,10 +314,10 @@ export default function Splash() {
                       </label>
                     </div>
                     <div className="flex gap-3">
-                      <button type="button" onClick={() => setStep(2)} className="w-1/3 py-4 bg-[#121212] border border-[#27272A] text-white font-bold rounded-xl hover:bg-[#1E1E1E] transition-all">
+                      <button type="button" onClick={() => { setStep(2); setError(""); }} className="w-1/3 py-4 bg-[#121212] border border-[#27272A] text-white font-bold rounded-xl hover:bg-[#1E1E1E] active:scale-[0.98] transition-all">
                         Back
                       </button>
-                      <button type="submit" disabled={isLoading} className="w-2/3 py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] transition-all flex justify-center items-center gap-2 disabled:opacity-50">
+                      <button type="submit" disabled={isLoading} className="w-2/3 py-4 bg-[#FFD400] text-black font-extrabold rounded-xl hover:bg-[#E6BF00] active:scale-[0.98] transition-all flex justify-center items-center gap-2 disabled:opacity-50">
                         {isLoading ? "Creating..." : "Create Account"}
                       </button>
                     </div>
@@ -262,7 +328,7 @@ export default function Splash() {
               <div className="mt-8 text-center">
                 <p className="text-[#A1A1AA] text-sm">
                   Already have an account?{" "}
-                  <button onClick={() => setView("login")} className="text-[#FFD400] font-bold hover:underline">
+                  <button onClick={() => { setView("login"); setError(""); }} className="text-[#FFD400] font-bold hover:underline">
                     Sign In
                   </button>
                 </p>
