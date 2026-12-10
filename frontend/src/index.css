@@ -2,631 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================
-   X (TWITTER) DESIGN SYSTEM
-   Based on x.com/twitter design tokens
-   ============================================================ */
-
-:root {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  
-  /* Light mode colors (X's actual palette) */
-  --x-bg: #ffffff;
-  --x-bg-secondary: #f7f9f9;
-  --x-text: #0f1419;
-  --x-text-secondary: #536471;
-  --x-border: #eff3f4;
-  --x-hover: rgba(0, 0, 0, 0.03);
-  --x-blue: #1d9bf0;
-  --x-blue-hover: #1a8cd8;
-  --x-red: #f4212e;
-  --x-green: #00ba7c;
-  --x-yellow: #ffd400;
-}
-
-.dark {
-  /* X dark mode (pure black, not gray) */
-  --x-bg: #000000;
-  --x-bg-secondary: #16181c;
-  --x-text: #e7e9ea;
-  --x-text-secondary: #71767b;
-  --x-border: #2f3336;
-  --x-hover: rgba(255, 255, 255, 0.03);
-  --x-blue: #1d9bf0;
-  --x-blue-hover: #1a8cd8;
-}
-
-/* ============================================================
-   BASE
-   ============================================================ */
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  background: var(--x-bg);
-  color: var(--x-text);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: normal;
-  overscroll-behavior-y: none;
-}
-
-/* ============================================================
-   TYPOGRAPHY — X scale (exact)
-   ============================================================ */
-h1 {
-  font-size: 31px;
-  font-weight: 800;
-  line-height: 36px;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 28px;
-  letter-spacing: -0.01em;
-}
-
-h3 {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 24px;
-}
-
-h4 {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 20px;
-}
-
-p {
-  font-size: 15px;
-  line-height: 20px;
-}
-
-/* X uses specific text styles */
-.x-text-primary { 
-  color: var(--x-text); 
-  font-size: 15px;
-  line-height: 20px;
-}
-
-.x-text-secondary { 
-  color: var(--x-text-secondary); 
-  font-size: 15px;
-  line-height: 20px;
-}
-
-.x-text-muted { 
-  color: var(--x-text-secondary); 
-  font-size: 13px;
-  line-height: 16px;
-}
-
-.x-text-bold {
-  font-weight: 700;
-}
-
-.x-text-heavy {
-  font-weight: 800;
-}
-
-/* ============================================================
-   LAYOUT — X feed structure
-   ============================================================ */
-.x-layout {
-  display: flex;
-  max-width: 1265px;
-  margin: 0 auto;
-  min-height: 100vh;
-}
-
-.x-sidebar {
-  width: 275px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 0 12px;
-  border-right: 1px solid var(--x-border);
-  display: flex;
-  flex-direction: column;
-}
-
-.x-main {
-  flex: 1;
-  max-width: 600px;
-  border-right: 1px solid var(--x-border);
-  min-height: 100vh;
-}
-
-.x-right-panel {
-  width: 350px;
-  padding: 12px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-}
-
-/* Mobile */
-@media (max-width: 1024px) {
-  .x-sidebar { display: none; }
-  .x-right-panel { display: none; }
-  .x-main { border-right: none; }
-}
-
-/* ============================================================
-   CARDS — X style (no shadows, just border)
-   ============================================================ */
-.card {
-  background: var(--x-bg);
-  border: 1px solid var(--x-border);
-  border-radius: 16px;
-  padding: 16px;
-  transition: background 0.2s ease;
-}
-
-.card:hover {
-  background: var(--x-hover);
-}
-
-.dark .card {
-  background: var(--x-bg);
-  border-color: var(--x-border);
-}
-
-/* Tweet/post style card */
-.x-post {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--x-border);
-  transition: background 0.2s ease;
-  cursor: pointer;
-}
-
-.x-post:hover {
-  background: var(--x-hover);
-}
-
-/* ============================================================
-   BUTTONS — X pill style
-   ============================================================ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 20px;
-  border-radius: 9999px;
-  padding: 0 16px;
-  height: 36px;
-  transition: background 0.2s ease;
-  cursor: pointer;
-  border: none;
-  font-family: var(--font-sans);
-  white-space: nowrap;
-}
-
-.btn:active {
-  opacity: 0.8;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Primary (X blue) */
-.btn-primary {
-  background: var(--x-blue);
-  color: #ffffff;
-}
-
-.btn-primary:hover {
-  background: var(--x-blue-hover);
-}
-
-.dark .btn-primary {
-  background: #eff3f4;
-  color: #0f1419;
-}
-
-.dark .btn-primary:hover {
-  background: #d7dbdc;
-}
-
-/* Outline button */
-.btn-outline {
-  background: transparent;
-  color: var(--x-text);
-  border: 1px solid var(--x-border);
-}
-
-.btn-outline:hover {
-  background: var(--x-hover);
-}
-
-/* Ghost button */
-.btn-ghost {
-  background: transparent;
-  color: var(--x-text);
-}
-
-.btn-ghost:hover {
-  background: var(--x-hover);
-}
-
-/* Post button (X's black/white) */
-.btn-post {
-  background: var(--x-text);
-  color: var(--x-bg);
-  border-radius: 9999px;
-  padding: 0 16px;
-  height: 36px;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.dark .btn-post {
-  background: #eff3f4;
-  color: #0f1419;
-}
-
-/* ============================================================
-   INPUTS — X style
-   ============================================================ */
-.input {
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: 4px;
-  border: 1px solid var(--x-border);
-  background: transparent;
-  color: var(--x-text);
-  font-size: 15px;
-  font-family: var(--font-sans);
-  line-height: 20px;
-  transition: border-color 0.2s ease;
-}
-
-.input:focus {
-  outline: none;
-  border-color: var(--x-blue);
-  box-shadow: 0 0 0 1px var(--x-blue);
-}
-
-.input::placeholder {
-  color: var(--x-text-secondary);
-}
-
-/* Search input (X style — rounded pill) */
-.input-search {
-  width: 100%;
-  padding: 8px 16px 8px 40px;
-  border-radius: 9999px;
-  border: none;
-  background: var(--x-bg-secondary);
-  color: var(--x-text);
-  font-size: 15px;
-  font-family: var(--font-sans);
-}
-
-.input-search:focus {
-  outline: none;
-  background: var(--x-bg);
-  border: 1px solid var(--x-blue);
-  box-shadow: 0 0 0 1px var(--x-blue);
-}
-
-/* ============================================================
-   NAVIGATION — X style
-   ============================================================ */
-.x-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 12px;
-  border-radius: 9999px;
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--x-text);
-  text-decoration: none;
-  transition: background 0.2s ease;
-  margin-bottom: 4px;
-}
-
-.x-nav-item:hover {
-  background: var(--x-hover);
-}
-
-.x-nav-item.active {
-  font-weight: 700;
-}
-
-.x-nav-item.active svg {
-  stroke-width: 2.5;
-}
-
-.x-nav-item svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 1.75;
-}
-
-/* Bottom nav (mobile, X style) */
-.x-bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 30;
-  background: var(--x-bg);
-  border-top: 1px solid var(--x-border);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.x-bottom-nav-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 0;
-  color: var(--x-text-secondary);
-  transition: color 0.2s ease;
-  position: relative;
-}
-
-.x-bottom-nav-item.active {
-  color: var(--x-text);
-}
-
-.x-bottom-nav-item.active::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--x-blue);
-}
-
-.x-bottom-nav-item svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 1.75;
-}
-
-.x-bottom-nav-item.active svg {
-  stroke-width: 2.5;
-}
-
-/* ============================================================
-   BADGES — X style
-   ============================================================ */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-}
-
-.badge-blue {
-  background: rgba(29, 155, 240, 0.1);
-  color: var(--x-blue);
-}
-
-.badge-green {
-  background: rgba(0, 186, 124, 0.1);
-  color: var(--x-green);
-}
-
-.badge-red {
-  background: rgba(244, 33, 46, 0.1);
-  color: var(--x-red);
-}
-
-.badge-yellow {
-  background: rgba(255, 212, 0, 0.1);
-  color: var(--x-yellow);
-}
-
-/* Verified badge (X style) */
-.badge-verified {
-  width: 20px;
-  height: 20px;
-  color: var(--x-blue);
-}
-
-/* ============================================================
-   AVATARS — X style
-   ============================================================ */
-.avatar {
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--x-bg-secondary);
-}
-
-.avatar-sm { width: 32px; height: 32px; }
-.avatar-md { width: 40px; height: 40px; }
-.avatar-lg { width: 48px; height: 48px; }
-.avatar-xl { width: 64px; height: 64px; }
-
-/* ============================================================
-   DIVIDERS — X style
-   ============================================================ */
-.x-divider {
-  height: 1px;
-  background: var(--x-border);
-  border: none;
-  margin: 0;
-}
-
-/* ============================================================
-   ICONS — Lucide sizing
-   ============================================================ */
-.lucide {
-  flex-shrink: 0;
-}
-
-/* ============================================================
-   HOVER / ACTIVE STATES
-   ============================================================ */
-.x-hover:hover {
-  background: var(--x-hover);
-}
-
-.x-hover-blue:hover {
-  background: rgba(29, 155, 240, 0.1);
-}
-
-.x-hover-red:hover {
-  background: rgba(244, 33, 46, 0.1);
-}
-
-.x-hover-green:hover {
-  background: rgba(0, 186, 124, 0.1);
-}
-
-/* ============================================================
-   ANIMATIONS — X subtle
-   ============================================================ */
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in { animation: fade-in 0.2s ease-out; }
-.animate-slide-up { animation: slide-up 0.25s ease-out; }
-
-/* ============================================================
-   SKELETON LOADERS — X shimmer
-   ============================================================ */
-@keyframes shimmer {
-  0% { background-position: -1000px 0; }
-  100% { background-position: 1000px 0; }
-}
-
-.skeleton {
-  background: linear-gradient(90deg, 
-    var(--x-border) 0%, 
-    var(--x-bg-secondary) 50%, 
-    var(--x-border) 100%);
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite linear;
-  border-radius: 8px;
-}
-
-/* ============================================================
-   FOCUS RINGS — X style
-   ============================================================ */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--x-blue);
-  outline-offset: 2px;
-}
-
-/* ============================================================
-   PAGE WRAPPER — X main column
-   ============================================================ */
-.page-wrap {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-@media (max-width: 640px) {
-  .page-wrap {
-    max-width: 100%;
+@layer base {
+  :root {
+    /* PLU Brand Colors */
+    --plu-yellow: #FFD400;
+    --plu-black: #000000;
+    --plu-surface: #121212;
+    --plu-surface-elevated: #1E1E1E;
+    
+    /* Typography Colors */
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1AA;
+    --text-tertiary: #71717A;
+    
+    /* Borders & States */
+    --border-subtle: #27272A;
+    --border-strong: #3F3F46;
+    --focus-ring: #FFD400;
+    
+    /* Status Colors */
+    --status-success: #10B981;
+    --status-error: #EF4444;
+    --status-warning: #F59E0B;
+  }
+
+  html {
+    background-color: var(--plu-black);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--plu-black);
+    min-height: 100vh;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  h1 { font-size: 2.5rem; line-height: 1.2; }
+  h2 { font-size: 2rem; line-height: 1.25; }
+  h3 { font-size: 1.5rem; line-height: 1.3; }
+
+  /* Premium Focus States */
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--plu-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
   }
 }
 
-/* ============================================================
-   HIDE SCROLLBARS
-   ============================================================ */
-.hide-scrollbar::-webkit-scrollbar { display: none; }
-.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@layer components {
+  /* Premium Card Style */
+  .plu-card {
+    background-color: var(--plu-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.2s ease-in-out;
+  }
+  .plu-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
 
-/* ============================================================
-   Safe dark-mode base — no !important, no class overrides.
-   ============================================================ */
-html.dark {
-  background: #000000;
-  color-scheme: dark;
-}
+  /* Primary Button */
+  .plu-btn-primary {
+    background-color: var(--plu-yellow);
+    color: var(--plu-black);
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .plu-btn-primary:hover {
+    background-color: #E6BF00;
+    transform: scale(1.02);
+  }
 
-html.dark body {
-  background: #000000;
-}
+  /* Secondary Button */
+  .plu-btn-secondary {
+    background-color: transparent;
+    color: var(--plu-yellow);
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--plu-yellow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .plu-btn-secondary:hover {
+    background-color: rgba(255, 212, 0, 0.1);
+  }
 
-html.dark #root {
-  background: #000000;
-  min-height: 100vh;
-}
-
-/* Safety net: light bg + no text class -> dark text */
-html.dark .bg-white:not([class*="text-"]) { color: #0f1419; }
-html.dark .bg-gray-50:not([class*="text-"]) { color: #0f1419; }
-html.dark .bg-gray-100:not([class*="text-"]) { color: #0f1419; }
-
-/* ============================================================
-   HIGH CONTRAST WCAG AAA: DARK BLACK BG + YELLOW TEXT
-   ============================================================ */
-html.dark, html.dark body, html.dark #root {
-  background-color: #000000 !important;
-  color: #FFD400 !important;
-}
-
-/* Force all standard text and headings to yellow in dark mode */
-html.dark p, 
-html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
-html.dark label, 
-html.dark span:not(.no-yellow), 
-html.dark div:not(.no-yellow) {
-  color: #FFD400;
-}
-
-/* Inputs: Dark black bg, yellow text, gray placeholder */
-html.dark input, 
-html.dark textarea, 
-html.dark select {
-  background-color: #000000 !important;
-  color: #FFD400 !important;
-  border-color: #333333 !important;
-}
-
-html.dark input::placeholder, 
-html.dark textarea::placeholder {
-  color: #666666 !important;
-}
-
-/* Fix region buttons (Central, Eastern, etc) */
-html.dark .bg-gray-50,
-html.dark .bg-gray-100,
-html.dark .bg-white {
-  background-color: #16181c !important;
-  color: #FFD400 !important;
-  border: 1px solid #333333 !important;
+  /* Input Field */
+  .plu-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--plu-black);
+    border: 1px solid var(--border-strong);
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  .plu-input:focus {
+    border-color: var(--plu-yellow);
+    outline: none;
+  }
+  .plu-input::placeholder {
+    color: var(--text-tertiary);
+  }
 }
