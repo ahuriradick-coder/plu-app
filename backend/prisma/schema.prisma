@@ -506,3 +506,33 @@ model SocialPost {
   authorId  String
   createdAt DateTime @default(now())
 }
+
+
+
+
+
+
+
+
+
+model Nomination {
+  id          String   @id @default(cuid())
+  nomineeId   String
+  position    String
+  nominatorId String
+  createdAt   DateTime @default(now())
+}
+
+model ConflictDeclaration {
+  id           String   @id @default(cuid())
+  memberId     String
+  description  String
+  createdAt    DateTime @default(now())
+}
+
+model RetentionPolicy {
+  id          String   @id @default(cuid())
+  model       String
+  retentionDays Int
+  createdAt   DateTime @default(now())
+}

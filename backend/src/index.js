@@ -1,5 +1,12 @@
 ﻿import path from "path";
 import express from "express";
+import sewaSelfieRoutes from "./routes/sewaSelfie.js";
+import delegatesRoutes from "./routes/delegates.js";
+import leaderboardRoutes from "./routes/leaderboard.js";
+import retentionRoutes from "./routes/retention.js";
+import eballotRoutes from "./routes/eballot.js";
+import coiRoutes from "./routes/coi.js";
+import contentStudioRoutes from "./routes/contentStudio.js";
 import rewardsRoutes from "./routes/rewards.js";
 import electionsRoutes from "./routes/elections.js";
 import referralsRoutes from "./routes/referrals.js";
@@ -125,6 +132,13 @@ app.use("/api/polls", pollsRoutes);
 app.use("/api/referrals", referralsRoutes);
 app.use("/api/elections", electionsRoutes);
 app.use("/api/rewards", rewardsRoutes);
+app.use("/api/contentStudio", contentStudioRoutes);
+app.use("/api/coi", coiRoutes);
+app.use("/api/eballot", eballotRoutes);
+app.use("/api/retention", retentionRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
+app.use("/api/delegates", delegatesRoutes);
+app.use("/api/sewaSelfie", sewaSelfieRoutes);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 

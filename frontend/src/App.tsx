@@ -16,6 +16,17 @@ import PhoneBank from "./pages/PhoneBank";
 import Social from "./pages/Social";
 import AdminPhotos from "./pages/AdminPhotos";
 import Elections from "./pages/Elections";
+import ContentStudio from "./pages/ContentStudio";
+import PolicyVoting from "./pages/PolicyVoting";
+import AdminPointsAward from "./pages/AdminPointsAward";
+import EBallot from "./pages/EBallot";
+import Delegates from "./pages/Delegates";
+import SewaSelfie from "./pages/SewaSelfie";
+import Referral from "./pages/Referral";
+import ConflictOfInterest from "./pages/ConflictOfInterest";
+import RetentionDashboard from "./pages/RetentionDashboard";
+import LeaderboardShare from "./pages/LeaderboardShare";
+import Nominations from "./pages/Nominations";
 import Layout from "./components/Layout";
 import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
@@ -101,7 +112,18 @@ export default function App() {
                 <Route path="/social" element={<Social />} />
                 <Route path="/admin/photos" element={<AdminPhotos />} />
                 <Route path="/elections" element={<Elections />} />
-        <Route path="*" element={<Splash />} />
+                <Route path="/admin/content-studio" element={<ContentStudio />} />
+        <Route path="/policy-voting" element={<PolicyVoting />} />
+        <Route path="/admin/points" element={<AdminPointsAward />} />
+        <Route path="/e-ballot" element={<EBallot />} />
+        <Route path="/delegates" element={<Delegates />} />
+        <Route path="/sewa-selfie" element={<SewaSelfie />} />
+        <Route path="/referral" element={<Referral />} />
+        <Route path="/coi" element={<ConflictOfInterest />} />
+        <Route path="/admin/retention" element={<RetentionDashboard />} />
+        <Route path="/leaderboard" element={<LeaderboardShare />} />
+        <Route path="/nominations" element={<Nominations />} />
+<Route path="*" element={<Splash />} />
         </Routes>
       <CommandPalette />
       </BrowserRouter>
@@ -157,7 +179,18 @@ export default function App() {
                 <Route path="/social" element={<Social />} />
                 <Route path="/admin/photos" element={<AdminPhotos />} />
                 <Route path="/elections" element={<Elections />} />
-        <Route path="*" element={<NotFound />} />
+                <Route path="/admin/content-studio" element={<ContentStudio />} />
+        <Route path="/policy-voting" element={<PolicyVoting />} />
+        <Route path="/admin/points" element={<AdminPointsAward />} />
+        <Route path="/e-ballot" element={<EBallot />} />
+        <Route path="/delegates" element={<Delegates />} />
+        <Route path="/sewa-selfie" element={<SewaSelfie />} />
+        <Route path="/referral" element={<Referral />} />
+        <Route path="/coi" element={<ConflictOfInterest />} />
+        <Route path="/admin/retention" element={<RetentionDashboard />} />
+        <Route path="/leaderboard" element={<LeaderboardShare />} />
+        <Route path="/nominations" element={<Nominations />} />
+<Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

@@ -15,18 +15,12 @@ router.get("/", requireAuth, requirePermission("review"), async (_req, res) => {
 });
 
 router.post("/:id/approve", requireAuth, requirePermission("review"), async (req, res) => {
-  const m = await prisma.member.update({
-    where: { id: req.params.id },
-    data: { photoApproved: true },
-  });
+  const m = await prisma.member.update({ where: { id: req.params.id }, data: { photoApproved: true } });
   res.json({ ok: true, member: { id: m.id, photoApproved: true } });
 });
 
 router.post("/:id/reject", requireAuth, requirePermission("review"), async (req, res) => {
-  const m = await prisma.member.update({
-    where: { id: req.params.id },
-    data: { photoUrl: null, photoApproved: false },
-  });
+  const m = await prisma.member.update({ where: { id: req.params.id }, data: { photoUrl: null, photoApproved: false } });
   res.json({ ok: true, member: { id: m.id, photoUrl: null } });
 });
 
