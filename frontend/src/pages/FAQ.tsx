@@ -1,73 +1,37 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { HelpCircle, ArrowLeft, Plus, Download, Search } from "lucide-react";
+import { HelpCircle, ArrowLeft, ChevronDown } from "lucide-react";
 
 export default function FAQ() {
   const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
-
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  const [openId, setOpenId] = useState<number | null>(null);
+  const faqs = [
+    { id: 1, q: "How do I get my PC number?", a: "Your PC number is generated automatically upon registration and verification." },
+    { id: 2, q: "Is my data safe?", a: "Yes. We use strict encryption and comply with the Uganda DPPA 2019 data protection act." },
+    { id: 3, q: "Can I report anonymously?", a: "Yes, our corruption reporting tool allows fully anonymous submissions." },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-6 h-6" style={{ color: "#7856ff" }} />
-            <h1 className="text-2xl font-extrabold text-white">FAQ</h1>
+    <div className="p-4 max-w-4xl mx-auto min-h-screen">
+      <div className="flex items-center gap-3 mb-6">
+        <button onClick={() => navigate(-1)} className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336]"><ArrowLeft className="w-5 h-5 text-white" /></button>
+        <HelpCircle className="w-6 h-6 text-[#7856ff]" />
+        <h1 className="text-2xl font-extrabold text-white">FAQ</h1>
+      </div>
+      <div className="space-y-4">
+        {faqs.map(faq => (
+          <div key={faq.id} className="bg-[#16181c] border border-[#333333] rounded-xl overflow-hidden">
+            <button onClick={() => setOpenId(openId === faq.id ? null : faq.id)} className="w-full flex items-center justify-between p-5 text-left hover:bg-[#2f3336] transition-colors">
+              <span className="font-bold text-white">{faq.q}</span>
+              <ChevronDown className={`w-5 h-5 text-[#71767b] transition-transform ${openId === faq.id ? 'rotate-180' : ''}`} />
+            </button>
+            {openId === faq.id && (
+              <div className="p-5 pt-0 text-[#d7dbdc] text-sm border-t border-[#333333]">
+                {faq.a}
+              </div>
+            )}
           </div>
-        </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#7856ff" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
-      </div>
-
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#7856ff]"
-        />
-      </div>
-
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#7856ff] transition-#7856ffs">
-    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-    <p className="text-[#71767b] text-sm mt-1">{item.desc}</p>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
-          </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
+        ))}
       </div>
     </div>
   );
