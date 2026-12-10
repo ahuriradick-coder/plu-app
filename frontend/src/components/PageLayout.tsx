@@ -1,6 +1,7 @@
 ﻿import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Plus, Download, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, Plus, Download, Search } from "lucide-react";
 import React, { useState } from "react";
+import { PageHeader } from "./ui/PageHeader";
 import { Button } from "./ui/Button";
 
 interface PageLayoutProps {
@@ -25,48 +26,32 @@ export function PageLayout({
 
   return (
     <div className="animate-page-in pb-10">
-
-      {/* ====== GRADIENT HERO HEADER ====== */}
-      <div className="relative mb-8 rounded-2xl overflow-hidden">
-        <div className="absolute inset-0 shimmer-bg" style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }} />
-        <div className="relative px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-white">
-          
-          <div className="flex items-start gap-4 flex-1 min-w-0">
-            <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0 shadow-lg hidden sm:block">
-              {icon}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-white/90" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">PLU Command</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-1">{title}</h1>
-              <p className="text-[14px] text-white/90 font-medium">
-                {filteredData.length} {filteredData.length === 1 ? "item" : "items"} available
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <button onClick={() => navigate(-1)} className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm">
+      {/* Use the SAME PageHeader as Dashboard */}
+      <PageHeader
+        title={title}
+        description={`${filteredData.length} items available`}
+        icon={icon}
+        actions={
+          <>
+            <Button variant="secondary" size="md" onClick={() => navigate(-1)}>
               <ArrowLeft className="w-4 h-4" /> Back
-            </button>
+            </Button>
             {onExport && (
-              <button onClick={onExport} className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm">
+              <Button variant="secondary" size="md" onClick={onExport}>
                 <Download className="w-4 h-4" /> Export
-              </button>
+              </Button>
             )}
             {onAddNew && (
-              <button onClick={onAddNew} className="bg-[#FF0033] text-white font-bold px-4 py-2.5 rounded-xl hover:bg-[#E6002E] active:scale-95 transition-all shadow-lg flex items-center gap-2 text-sm">
+              <Button variant="danger" size="md" onClick={onAddNew}>
                 <Plus className="w-4 h-4" /> Add New
-              </button>
+              </Button>
             )}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
-      {/* ====== SEARCH BAR ====== */}
-      <div className="mb-6">
+      {/* SEARCH BAR */}
+      <div className="mb-8">
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-subtle pointer-events-none" />
           <input
@@ -79,7 +64,7 @@ export function PageLayout({
         </div>
       </div>
 
-      {/* ====== DATA GRID ====== */}
+      {/* DATA GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredData.length > 0 ? (
           filteredData.map((item, index) => renderCard(item, index))
