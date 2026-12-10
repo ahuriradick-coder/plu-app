@@ -1,74 +1,35 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Calendar, ArrowLeft, Plus, Download, Search } from "lucide-react";
+﻿import { PageLayout } from "../components/PageLayout";
+import { Calendar, MapPin } from "lucide-react";
 
 export default function Events() {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const items = [{ id: 1, title: 'Kampala Rally', location: 'Central', date: 'Dec 15, 2026' }, { id: 2, title: 'Gulu Meeting', location: 'Northern', date: 'Dec 18, 2026' }, { id: 3, title: 'Mbarara Drive', location: 'Western', date: 'Dec 20, 2026' }];
-
-  const filteredItems = items.filter((item: any) => 
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
+  const events = [
+    { id: 1, title: "Kampala National Rally", location: "Kololo Grounds", date: "Dec 15, 2026", time: "10:00 AM" },
+    { id: 2, title: "Gulu Regional Meeting", location: "Gulu City Hall", date: "Dec 18, 2026", time: "2:00 PM" },
+    { id: 3, title: "Mbarara Cadre Drive", location: "Mbarara Town", date: "Dec 20, 2026", time: "9:00 AM" },
+  ];
 
   return (
-    <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <button 
-            onClick={() => navigate(-1)} 
-            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-5 h-5 text-white" />
-          </button>
-          <div className="flex items-center gap-2">
-            <Calendar className="w-6 h-6" style={{ color: "#ff7a00" }} />
-            <h1 className="text-2xl font-extrabold text-white">Events</h1>
+    <PageLayout
+      title="Events"
+      icon={<Calendar className="w-5 h-5" />}
+      color="#F59E0B"
+      data={events}
+      onAddNew={() => alert("Create Event")}
+      renderCard={(item) => (
+        <div key={item.id} className="bg-[#121212] border border-[#27272A] rounded-2xl p-6 hover:border-[#F59E0B] transition-all">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-3 rounded-xl bg-[#F59E0B]/10">
+              <Calendar className="w-6 h-6 text-[#F59E0B]" />
+            </div>
+            <span className="text-xs font-bold bg-[#1E1E1E] text-[#A1A1AA] px-2 py-1 rounded">{item.date}</span>
           </div>
-        </div>
-        
-        <div className="flex gap-2">
-          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
-            <Download className="w-4 h-4" /> Export
-          </button>
-          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#ff7a00" }}>
-            <Plus className="w-4 h-4" /> Add New
-          </button>
-        </div>
-      </div>
-
-      <div className="relative mb-6">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
-        <input
-          type="text"
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#ff7a00]"
-        />
-      </div>
-
-      {/* MAIN DATA RENDERER */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {filteredItems.length > 0 ? (
-          filteredItems.map((item: any, i) => (
-  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#ff7a00] transition-#ff7a00s">
-    <h3 className="text-lg font-bold text-white">{item.title}</h3>
-    <p className="text-[#71767b] text-sm">{item.location} · {item.date}</p>
-  </div>
-))
-        ) : (
-          <div className="col-span-full text-center py-12 text-[#71767b]">
-            No records found matching your search.
+          <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+          <div className="flex items-center gap-2 text-sm text-[#A1A1AA] mb-1">
+            <MapPin className="w-4 h-4" /> {item.location}
           </div>
-        )}
-      </div>
-      
-      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
-        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
-        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
-      </div>
-    </div>
+          <p className="text-sm text-[#71717A]">{item.time}</p>
+        </div>
+      )}
+    />
   );
 }
