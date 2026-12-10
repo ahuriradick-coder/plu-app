@@ -7,7 +7,7 @@ export default function AdminAlerts() {
   const [search, setSearch] = useState("");
   const items = [{ id: 1, user: 'PLU Official', text: 'Welcome to the new platform!', time: '2h' }, { id: 2, user: 'Admin', text: 'System maintenance scheduled for tonight.', time: '4h' }, { id: 3, user: 'John Doe', text: 'Just registered for the elections.', time: '6h' }];
 
-  const filteredItems = items.filter(item => 
+  const filteredItems = items.filter((item: any) => 
     (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
   );
 
@@ -47,15 +47,15 @@ export default function AdminAlerts() {
           placeholder="Search records..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#f4212e]"
         />
       </div>
 
       {/* MAIN DATA GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {.length > 0 ? (
+        {filteredItems.length > 0 ? (
           filteredItems.map((item, i) => (
-             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[] transition-colors">
+             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#f4212e] transition-colors">
                 <pre className="text-white text-sm whitespace-pre-wrap font-sans">
                   {JSON.stringify(item, null, 2)}
                 </pre>

@@ -7,7 +7,7 @@ export default function SewaSelfie() {
   const [search, setSearch] = useState("");
   const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
 
-  const filteredItems = items.filter(item => 
+  const filteredItems = items.filter((item: any) => 
     (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
   );
 
@@ -47,15 +47,15 @@ export default function SewaSelfie() {
           placeholder="Search records..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[#FFD400]"
         />
       </div>
 
       {/* MAIN DATA GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {.length > 0 ? (
+        {filteredItems.length > 0 ? (
           filteredItems.map((item, i) => (
-             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[] transition-colors">
+             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#FFD400] transition-colors">
                 <pre className="text-white text-sm whitespace-pre-wrap font-sans">
                   {JSON.stringify(item, null, 2)}
                 </pre>
