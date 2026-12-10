@@ -101,8 +101,6 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.set("trust proxy", 1);
 
 // Security headers (CSP off for now SPA needs to be re-verified before we enable it)
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use(
  helmet({
@@ -126,8 +124,6 @@ app.use(
  })
 );
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use(
  cors({
@@ -145,8 +141,6 @@ app.use(
 );
 
 // Increased from 100kb to 10mb to support base64 signature uploads
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use(express.json({ limit: "10mb" }));
 
@@ -167,8 +161,6 @@ const limiter = rateLimit({
  standardHeaders: true,
  legacyHeaders: false,
 });
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api", limiter);
 
@@ -180,124 +172,64 @@ app.get("/api/health", (_req, res) =>
  })
 );
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/auth", authRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/members", memberRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/verify", verifyRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/endorsements", endorsementRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/officers", officerRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/audit", auditRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/admin", adminRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/review", reviewRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/corruption", corruptionRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/events", eventsRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/push", pushRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/reporting", reportingRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/privacy", privacyRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/stats", statsRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/me", meRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/member", memberDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/officer", officerDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/admin", adminDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/reviewer", reviewerDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/legal", legalDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/investigation", investigationDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/prosecution", prosecutionDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/court", courtDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/dashboard/superadmin", superadminDash);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/cases", casesRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/notifications", notificationsRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/docs", docsRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/points", pointsRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/training", trainingRoutes);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 app.use("/api/search", searchRoutes);
 
@@ -305,8 +237,6 @@ app.use("/api/search", searchRoutes);
 // Global error handler
 startPointsWorker();
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 
 
 // ---- Serve built frontend (SPA) ----
