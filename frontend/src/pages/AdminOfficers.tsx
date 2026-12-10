@@ -1,9 +1,14 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../lib/apiBase";
 import { useAuth } from "../lib/auth";
 import { notify } from "../lib/notify";
 import { ArrowLeft, Plus, Pencil, Trash2, X, Search } from "lucide-react";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Card, CardBody } from "../components/ui/Card";
+import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Input";
 
 interface Officer {
   id: string;
@@ -144,176 +149,176 @@ export default function AdminOfficers() {
     return true;
   });
 
+  const statusTone = (s: string) => {
+    if (s === "ACTIVE")  return "success" as const;
+    if (s === "RETIRED") return "neutral" as const;
+    return "warning" as const;
+  };
+
   return (
-    <div className="min-h-screen bg-ink-50 pb-24">
-      <div className="bg-ink-900 h-16 flex items-center px-4">
-        <button onClick={() => navigate("/admin")} className="flex items-center gap-2 text-white">
-          <ArrowLeft className="w-5 h-5" /> Back to Admin
-        </button>
-      </div>
-
-      <main className="max-w-6xl mx-auto px-4 py-5 space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <h1 className="text-2xl font-black text-ink-900">Manage Officers</h1>
-          <button onClick={openAdd} className="flex items-center gap-2 px-4 py-2 bg-plu-yellow text-ink-900 font-bold rounded-xl hover:bg-yellow-300 transition">
-            <Plus className="w-4 h-4" /> Add Officer
-          </button>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-lg p-4 border border-ink-100 space-y-3">
-          <div className="relative">
-            <Search className="absolute left-3 top-3 w-4 h-4 text-ink-400" />
-            <input
-              placeholder="Search by name, PO number, role, district..."
-              className="w-full pl-10 pr-3 py-2 border border-ink-200 rounded-xl text-sm"
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-            />
+    <>
+      <PageHeader
+        title="Manage Officers"
+        description="Assign, edit, and retire national and regional officers."
+        actions={
+          <div className="flex gap-2">
+            <Button variant="ghost" size="sm" onClick={() => navigate("/admin")}>
+              <ArrowLeft className="w-4 h-4" /> Back
+            </Button>
+            <Button size="sm" onClick={openAdd}>
+              <Plus className="w-4 h-4" /> Add Officer
+            </Button>
           </div>
-          <div className="flex gap-2 flex-wrap">
-            <button onClick={() => setLevelFilter("all")} className={"px-3 py-1.5 rounded-full text-xs font-bold " + (levelFilter === "all" ? "bg-plu-yellow text-ink-900" : "bg-ink-100 text-ink-600")}>All</button>
-            {LEVELS.map(lv => (
-              <button key={lv} onClick={() => setLevelFilter(lv)} className={"px-3 py-1.5 rounded-full text-xs font-bold capitalize " + (levelFilter === lv ? "bg-plu-yellow text-ink-900" : "bg-ink-100 text-ink-600")}>{lv}</button>
-            ))}
-          </div>
+        }
+      />
+
+      <Card className="mb-4"><CardBody className="space-y-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle pointer-events-none" />
+          <input
+            placeholder="Search by name, PO number, role, district..."
+            className="w-full h-11 pl-10 pr-3 bg-surface border border-border rounded-control text-sm text-text placeholder:text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
         </div>
+        <div className="flex gap-2 flex-wrap">
+          <button onClick={() => setLevelFilter("all")} className={"px-3 py-1.5 rounded-full text-xs font-bold " + (levelFilter === "all" ? "bg-accent text-white" : "bg-surface-alt text-muted")}>All</button>
+          {LEVELS.map(lv => (
+            <button key={lv} onClick={() => setLevelFilter(lv)} className={"px-3 py-1.5 rounded-full text-xs font-bold capitalize " + (levelFilter === lv ? "bg-accent text-white" : "bg-surface-alt text-muted")}>{lv}</button>
+          ))}
+        </div>
+      </CardBody></Card>
 
-        {loading && <div className="text-center py-8 text-ink-500">Loading...</div>}
-        {error && <div className="bg-rose-50 text-rose-700 p-4 rounded-xl">{error}</div>}
+      {loading && <div className="text-center py-8 text-muted">Loading...</div>}
+      {error && <div className="bg-error/10 text-error p-4 rounded-card">{error}</div>}
 
-        {!loading && !error && (
-          <div className="bg-white rounded-2xl shadow-lg border border-ink-100 overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-ink-50 text-ink-700">
-                <tr>
-                  <th className="text-left p-3 font-bold">PO #</th>
-                  <th className="text-left p-3 font-bold">Name</th>
-                  <th className="text-left p-3 font-bold">Role</th>
-                  <th className="text-left p-3 font-bold">Level</th>
-                  <th className="text-left p-3 font-bold">District</th>
-                  <th className="text-left p-3 font-bold">Status</th>
-                  <th className="text-right p-3 font-bold">Actions</th>
+      {!loading && !error && (
+        <Card className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-surface-alt text-muted">
+              <tr>
+                <th className="text-left p-3 font-bold">PO #</th>
+                <th className="text-left p-3 font-bold">Name</th>
+                <th className="text-left p-3 font-bold">Role</th>
+                <th className="text-left p-3 font-bold">Level</th>
+                <th className="text-left p-3 font-bold">District</th>
+                <th className="text-left p-3 font-bold">Status</th>
+                <th className="text-right p-3 font-bold">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map(o => (
+                <tr key={o.id} className="border-t border-border hover:bg-surface-alt/50">
+                  <td className="p-3 font-mono text-xs text-text">{o.poNumber}</td>
+                  <td className="p-3 font-bold text-text">{o.name}</td>
+                  <td className="p-3 text-muted">{o.role}</td>
+                  <td className="p-3 capitalize text-muted">{o.level}</td>
+                  <td className="p-3 text-muted">{o.district || "-"}</td>
+                  <td className="p-3"><Badge tone={statusTone(o.status)}>{o.status}</Badge></td>
+                  <td className="p-3 text-right">
+                    <button onClick={() => openEdit(o)} className="p-1.5 text-muted hover:bg-surface-alt rounded-lg" title="Edit">
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button onClick={() => retire(o)} className="p-1.5 text-error hover:bg-error/10 rounded-lg" title="Retire">
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {filtered.map(o => (
-                  <tr key={o.id} className="border-t border-ink-100 hover:bg-ink-50/50">
-                    <td className="p-3 font-mono text-xs">{o.poNumber}</td>
-                    <td className="p-3 font-bold">{o.name}</td>
-                    <td className="p-3 text-ink-600">{o.role}</td>
-                    <td className="p-3 capitalize text-ink-600">{o.level}</td>
-                    <td className="p-3 text-ink-600">{o.district || "-"}</td>
-                    <td className="p-3">
-                      <span className={"px-2 py-0.5 rounded-full text-xs font-bold " + (o.status === "ACTIVE" ? "bg-emerald-100 text-emerald-700" : o.status === "RETIRED" ? "bg-ink-100 text-ink-500" : "bg-amber-100 text-amber-700")}>
-                        {o.status}
-                      </span>
-                    </td>
-                    <td className="p-3 text-right">
-                      <button onClick={() => openEdit(o)} className="p-1.5 text-ink-600 hover:bg-ink-100 rounded-lg" title="Edit">
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                      <button onClick={() => retire(o)} className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Retire">
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-                {filtered.length === 0 && (
-                  <tr>
-                    <td colSpan={7} className="p-6 text-center text-ink-400">No officers found</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </main>
+              ))}
+              {filtered.length === 0 && (
+                <tr><td colSpan={7} className="p-6 text-center text-subtle">No officers found</td></tr>
+              )}
+            </tbody>
+          </table>
+        </Card>
+      )}
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto" onClick={() => setModalOpen(false)}>
-          <form onSubmit={save} onClick={e => e.stopPropagation()} className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full my-8 p-5 space-y-3">
+          <form onSubmit={save} onClick={e => e.stopPropagation()} className="bg-surface rounded-2xl shadow-2xl max-w-2xl w-full my-8 p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">{editing ? "Edit Officer" : "Add Officer"}</h2>
-              <button type="button" onClick={() => setModalOpen(false)} className="p-1"><X className="w-5 h-5" /></button>
+              <h2 className="text-lg font-bold text-text">{editing ? "Edit Officer" : "Add Officer"}</h2>
+              <button type="button" onClick={() => setModalOpen(false)} className="p-1 text-muted"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">PO Number *</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.poNumber} onChange={e => setForm({ ...form, poNumber: e.target.value })} required placeholder="PLU-NAT-007" />
+                <span className="text-xs font-bold text-muted">PO Number *</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.poNumber} onChange={e => setForm({ ...form, poNumber: e.target.value })} required placeholder="PLU-NAT-007" />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Name *</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
+                <span className="text-xs font-bold text-muted">Name *</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Role *</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} required placeholder="National Chairperson" />
+                <span className="text-xs font-bold text-muted">Role *</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} required placeholder="National Chairperson" />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Level *</span>
-                <select className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg capitalize" value={form.level} onChange={e => setForm({ ...form, level: e.target.value })}>
+                <span className="text-xs font-bold text-muted">Level *</span>
+                <select className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text capitalize focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.level} onChange={e => setForm({ ...form, level: e.target.value })}>
                   {LEVELS.map(lv => <option key={lv} value={lv}>{lv}</option>)}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Region</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.region} onChange={e => setForm({ ...form, region: e.target.value })} placeholder="Central" />
+                <span className="text-xs font-bold text-muted">Region</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.region} onChange={e => setForm({ ...form, region: e.target.value })} placeholder="Central" />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">District</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.district} onChange={e => setForm({ ...form, district: e.target.value })} placeholder="Kampala" />
+                <span className="text-xs font-bold text-muted">District</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.district} onChange={e => setForm({ ...form, district: e.target.value })} placeholder="Kampala" />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Location</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} />
+                <span className="text-xs font-bold text-muted">Location</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Status</span>
-                <select className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
+                <span className="text-xs font-bold text-muted">Status</span>
+                <select className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
                   {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Phone</span>
-                <input className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+256..." />
+                <span className="text-xs font-bold text-muted">Phone</span>
+                <input className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} placeholder="+256..." />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Email</span>
-                <input type="email" className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+                <span className="text-xs font-bold text-muted">Email</span>
+                <input type="email" className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Appointed At</span>
-                <input type="date" className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.appointedAt} onChange={e => setForm({ ...form, appointedAt: e.target.value })} />
+                <span className="text-xs font-bold text-muted">Appointed At</span>
+                <input type="date" className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.appointedAt} onChange={e => setForm({ ...form, appointedAt: e.target.value })} />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Term Ends</span>
-                <input type="date" className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.termEndsAt} onChange={e => setForm({ ...form, termEndsAt: e.target.value })} />
+                <span className="text-xs font-bold text-muted">Term Ends</span>
+                <input type="date" className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.termEndsAt} onChange={e => setForm({ ...form, termEndsAt: e.target.value })} />
               </label>
               <label className="block">
-                <span className="text-xs font-bold text-ink-600">Display Order</span>
-                <input type="number" className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" value={form.displayOrder} onChange={e => setForm({ ...form, displayOrder: Number(e.target.value) })} />
+                <span className="text-xs font-bold text-muted">Display Order</span>
+                <input type="number" className="w-full h-11 mt-1 px-3 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" value={form.displayOrder} onChange={e => setForm({ ...form, displayOrder: Number(e.target.value) })} />
               </label>
               <label className="flex items-center gap-2 mt-6">
-                <input type="checkbox" checked={form.publicContact} onChange={e => setForm({ ...form, publicContact: e.target.checked })} className="w-4 h-4" />
-                <span className="text-sm font-bold text-ink-700">Show phone/email publicly</span>
+                <input type="checkbox" checked={form.publicContact} onChange={e => setForm({ ...form, publicContact: e.target.checked })} className="w-4 h-4 accent-accent" />
+                <span className="text-sm font-bold text-text">Show phone/email publicly</span>
               </label>
             </div>
 
             <label className="block">
-              <span className="text-xs font-bold text-ink-600">Bio</span>
-              <textarea className="w-full mt-1 px-3 py-2 border border-ink-200 rounded-lg" rows={3} value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} placeholder="Brief description of responsibilities..." />
+              <span className="text-xs font-bold text-muted">Bio</span>
+              <textarea className="w-full mt-1 px-3 py-2 bg-surface border border-border rounded-control text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" rows={3} value={form.bio} onChange={e => setForm({ ...form, bio: e.target.value })} placeholder="Brief description of responsibilities..." />
             </label>
 
             <div className="flex gap-2 justify-end pt-2">
-              <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 border border-ink-200 rounded-xl text-sm font-bold" disabled={saving}>Cancel</button>
-              <button type="submit" disabled={saving} className="px-4 py-2 bg-plu-yellow text-ink-900 rounded-xl text-sm font-bold disabled:opacity-50">
+              <Button type="button" variant="secondary" onClick={() => setModalOpen(false)} disabled={saving}>Cancel</Button>
+              <Button type="submit" disabled={saving} loading={saving}>
                 {saving ? "Saving..." : (editing ? "Save Changes" : "Add Officer")}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -1,28 +1,46 @@
 ﻿import { useState, useEffect } from "react";
 import { api } from "../lib/api";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Card, CardBody } from "../components/ui/Card";
+import { Button } from "../components/ui/Button";
+
 export default function AdminPhotos() {
   const [pending, setPending] = useState<any[]>([]);
+
   const load = async () => {
     try { const { data } = await api.get("/photos"); setPending(data.pending || []); } catch (e) { console.error(e); }
   };
+
   useEffect(() => { load(); }, []);
+
   const act = async (id: string, action: string) => { await api.post(`/photos/${id}/${action}`); load(); };
+
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Photo Approval Queue ({pending.length})</h1>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <>
+      <PageHeader
+        title={`Photo Approval Queue (${pending.length})`}
+        description="Approve or reject submitted member photos."
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {pending.map((m: any) => (
-          <div key={m.id} className="border rounded p-2">
-            <img src={m.photoUrl} alt={m.fullName} className="w-full h-40 object-cover rounded" />
-            <p className="mt-2 font-semibold text-sm">{m.fullName}</p>
-            <p className="text-xs text-gray-500">{m.pcNo}</p>
-            <div className="flex gap-2 mt-2">
-              <button onClick={() => act(m.id, "approve")} className="flex-1 bg-green-600 text-white px-2 py-1 rounded text-xs">Approve</button>
-              <button onClick={() => act(m.id, "reject")} className="flex-1 bg-red-600 text-white px-2 py-1 rounded text-xs">Reject</button>
-            </div>
-          </div>
+          <Card key={m.id}>
+            <CardBody>
+              <img src={m.photoUrl} alt={m.fullName} className="w-full h-40 object-cover rounded-control mb-3" />
+              <p className="font-semibold text-sm text-text">{m.fullName}</p>
+              <p className="text-xs text-subtle mb-3">{m.pcNo}</p>
+              <div className="flex gap-2">
+                <Button size="sm" className="flex-1" onClick={() => act(m.id, "approve")}>Approve</Button>
+                <Button size="sm" variant="danger" className="flex-1" onClick={() => act(m.id, "reject")}>Reject</Button>
+              </div>
+            </CardBody>
+          </Card>
         ))}
       </div>
-    </div>
+
+      {pending.length === 0 && (
+        <div className="text-center py-12 text-muted">No photos awaiting approval.</div>
+      )}
+    </>
   );
 }
