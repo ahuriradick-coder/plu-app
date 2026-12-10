@@ -1,68 +1,40 @@
-﻿import { useState } from "react";
-import { Home } from "lucide-react";
+﻿import { Home, Shield, Users, Award } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { PageHeader } from "../components/ui/PageHeader";
 import { Card, CardBody } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
-import { Input } from "../components/ui/Input";
 
 export default function Landing() {
-  const [search, setSearch] = useState("");
-  const items = [
-    { id: 1, title: "General Information",       desc: "This section contains standard PLU data." },
-    { id: 2, title: "Operational Guidelines",    desc: "Follow these steps to complete the action." },
-    { id: 3, title: "Compliance Note",           desc: "Ensure all fields are filled correctly." },
+  const navigate = useNavigate();
+  const features = [
+    { icon: Shield, title: "Verify Members",       desc: "Instantly verify any cadre or officer via PC/PO number.", path: "/verify" },
+    { icon: Users,  title: "Officers Directory",   desc: "Browse the national, regional and district leadership.",  path: "/officers" },
+    { icon: Award,  title: "Endorse Leaders",      desc: "Support the candidates who will shape the movement.",      path: "/endorse" },
   ];
 
-  const filteredItems = items.filter((item: any) =>
-    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
-  );
-
   return (
-    <>
-      <PageHeader
-        title="Welcome"
-        description="Public information and guidance."
-        actions={
-          <>
-            <Button variant="secondary" size="sm">
-              <Home className="w-4 h-4" /> Home
-            </Button>
-          </>
-        }
-      />
+    <div className="animate-page-in max-w-4xl mx-auto">
+      <PageHeader icon={<Home className="w-5 h-5" />} title="Welcome to PLU Mobi" description="The digital home of the Patriotic League of Uganda." />
 
-      <div className="space-y-6">
-        <Input
-          placeholder="Search records..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label="Search"
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredItems.length > 0 ? (
-            filteredItems.map((item: any, i) => (
-              <Card key={i} className="hover:border-accent transition-colors">
-                <CardBody>
-                  <h3 className="text-lg font-bold text-text">{item.title}</h3>
-                  <p className="text-muted text-sm mt-1">{item.desc}</p>
-                </CardBody>
-              </Card>
-            ))
-          ) : (
-            <div className="col-span-full text-center py-12 text-muted">
-              No records found matching your search.
-            </div>
-          )}
-        </div>
-
-        <Card>
-          <CardBody>
-            <h2 className="text-lg font-bold text-text mb-2">System Status</h2>
-            <p className="text-muted">All systems operational. Last sync: Just now.</p>
-          </CardBody>
-        </Card>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        {features.map((f, i) => (
+          <Card key={f.title} className={`animate-stagger-${i + 1} cursor-pointer group`} onClick={() => navigate(f.path)}>
+            <CardBody>
+              <div className="p-3 rounded-control bg-brand-yellow/20 text-black w-fit mb-4 group-hover:scale-105 transition-transform">
+                <f.icon className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-text mb-2">{f.title}</h3>
+              <p className="text-sm text-muted">{f.desc}</p>
+            </CardBody>
+          </Card>
+        ))}
       </div>
-    </>
+
+      <Card><CardBody className="text-center py-8">
+        <h2 className="text-xl font-extrabold text-text mb-2">Ready to join the movement?</h2>
+        <p className="text-sm text-muted mb-4">Sign in to access your command center.</p>
+        <Button onClick={() => navigate("/")}>Sign In</Button>
+      </CardBody></Card>
+    </div>
   );
 }
