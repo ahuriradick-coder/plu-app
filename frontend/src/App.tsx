@@ -1,4 +1,4 @@
-﻿import { useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import InstallPrompt from "./components/InstallPrompt";
@@ -109,6 +109,65 @@ export default function App() {
       <Toaster position="top-center" richColors />
       <InstallPrompt />
       <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Splash />} />
+          <Route path="/login" element={<Splash />} />
+          <Route element={<Protected><AppShell /></Protected>}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/my-card" element={<MyCard />} />
+            <Route path="/privacy/consent" element={<Consent />} />
+            <Route path="/verify" element={<Verify />} />
+            <Route path="/endorse" element={<Endorse />} />
+            <Route path="/officers" element={<Officers />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/corruption/report" element={<CorrReport />} />
+            <Route path="/corruption/track" element={<CorrTrack />} />
+            <Route path="/corruption/wall" element={<CorrWall />} />
+            <Route path="/staff/legal" element={<Legal />} />
+            <Route path="/staff/investigation" element={<Investigation />} />
+            <Route path="/staff/prosecution" element={<Prosecution />} />
+            <Route path="/staff/court" element={<Court />} />
+            <Route path="/staff/superadmin" element={<Superadmin />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/officers" element={<AdminOfficers />} />
+            <Route path="/admin/events" element={<AdminEvents />} />
+            <Route path="/admin/alerts" element={<AdminAlerts />} />
+            <Route path="/admin/approvals" element={<AdminApprovals />} />
+            <Route path="/admin/analytics" element={<AdminAnalytics />} />
+            <Route path="/review" element={<ReviewQueue />} />
+            <Route path="/notifications" element={<Notifications />} />
+          </Route>
+          <Route path="/stats" element={<PublicStats />} />
+                <Route path="/docs" element={<Docs />} />
+        <Route path="/faq" element={<FAQ />} />
+                <Route path="/canvassing" element={<Canvassing />} />
+                <Route path="/rewards" element={<Rewards />} />
+                <Route path="/stories" element={<Stories />} />
+                <Route path="/field-ops" element={<FieldOps />} />
+                <Route path="/bios" element={<PublicBios />} />
+                <Route path="/press" element={<PressGallery />} />
+                <Route path="/donations" element={<Donations />} />
+                <Route path="/polls" element={<Polls />} />
+                <Route path="/manifesto" element={<Manifesto />} />
+                <Route path="/phone-bank" element={<PhoneBank />} />
+                <Route path="/social" element={<Social />} />
+                <Route path="/admin/photos" element={<AdminPhotos />} />
+                <Route path="/elections" element={<Elections />} />
+                <Route path="/admin/content-studio" element={<ContentStudio />} />
+        <Route path="/policy-voting" element={<PolicyVoting />} />
+        <Route path="/admin/points" element={<AdminPointsAward />} />
+        <Route path="/e-ballot" element={<EBallot />} />
+        <Route path="/delegates" element={<Delegates />} />
+        <Route path="/sewa-selfie" element={<SewaSelfie />} />
+        <Route path="/referral" element={<Referral />} />
+        <Route path="/coi" element={<ConflictOfInterest />} />
+        <Route path="/admin/retention" element={<RetentionDashboard />} />
+        <Route path="/leaderboard" element={<LeaderboardShare />} />
+        <Route path="/nominations" element={<Nominations />} />
+        <Route path="/live-video" element={<LiveVideo />} />
+        <Route path="/passkey" element={<Passkey />} />
+<Route path="*" element={<NotFound />} />
+        </Routes>
       </Suspense>
     </BrowserRouter>
   );
