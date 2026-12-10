@@ -1,4 +1,4 @@
-﻿import { useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import InstallPrompt from "./components/InstallPrompt";
@@ -84,13 +84,7 @@ function Protected({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  const [langChosen, setLangChosen] = useState<boolean>(
-    () => !!localStorage.getItem(STORAGE_KEY)
-  );
-
-  if (!langChosen) {
-    return <LanguagePicker onDone={() => setLangChosen(true)} />;
-  }
+  
 
 
   return (
