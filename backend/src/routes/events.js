@@ -1,5 +1,6 @@
 import { Router } from "express";
 import prisma from "../lib/prisma.js";
+import { awardPoints, POINT_VALUES } from "../lib/points.js";
 import { requireAuth, requireCapability } from "../middleware/auth.js";
 
 const router = Router();
@@ -80,6 +81,11 @@ router.post("/:id/rsvp", async (req, res) => {
     const rsvp = await prisma.eventRSVP.create({
       data: { eventId: req.params.id, name: name.trim(), phone: phone.trim() },
     });
+    // Award points if phone matches a member
+    try {
+      const member = await prisma.member.findUnique({ where: { phone: phone.trim() } });
+      if (member) await awardPoints(member.id, POINT_VALUES.event_rsvp, "event_rsvp", { eventId: req.params.id });
+    } catch (err) {}
     res.status(201).json({ ok: true, rsvpId: rsvp.id });
   } catch (e) {
     if (e.code === "P2002") return res.status(409).json({ error: "This phone has already RSVP'd" });

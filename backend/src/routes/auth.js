@@ -1,10 +1,11 @@
-﻿import { Router } from "express";
+import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import { authenticator } from "otplib";
 import QRCode from "qrcode";
 import prisma from "../lib/prisma.js";
+import { awardPoints, processReferral, generateReferralCode, POINT_VALUES } from "../lib/points.js";
 import { idempotent } from "../lib/idempotency.js";
 import { writeAudit } from "../lib/audit.js";
 import { sendEmail } from "../lib/mailer.js";
@@ -133,6 +134,16 @@ router.post("/register", idempotent, authLimiter, uploadPhoto, async (req, res, 
     if (!member) return res.status(500).json({ error: "Could not allocate a PC number." });
     await writeAudit({ action: "REGISTER", actorPc: member.pcNumber, targetPc: member.pcNumber, meta: { pathway: data.pathway } });
     const { token, expiresIn } = signToken(member, { rememberMe: false });
+    // Generate referral code + award welcome points
+try {
+      const refCode = generateReferralCode(member.pcNumber);
+      await prisma.member.update({ where: { id: member.id }, data: { referralCode: refCode } });
+      await awardPoints(member.id, POINT_VALUES.joined, "joined");
+      if (req.body.referralCode) {
+        await processReferral(req.body.referralCode, member.id);
+      }
+    } catch (err) { console.error("[register points]", err); }
+
     const { pinHash: _ph, resetToken: _rt, resetExpires: _re, totpSecret: _ts, ...safe } = member;
     res.status(201).json({ token, expiresIn, member: safe });
   } catch (err) { next(err); }
@@ -167,6 +178,16 @@ router.post("/login", authLimiter, async (req, res, next) => {
       },
     });
     await writeAudit({ action: "LOGIN", actorPc: member.pcNumber, targetPc: member.pcNumber, meta: { rememberMe: !!rememberMe } });
+    // Generate referral code + award welcome points
+try {
+      const refCode = generateReferralCode(member.pcNumber);
+      await prisma.member.update({ where: { id: member.id }, data: { referralCode: refCode } });
+      await awardPoints(member.id, POINT_VALUES.joined, "joined");
+      if (req.body.referralCode) {
+        await processReferral(req.body.referralCode, member.id);
+      }
+    } catch (err) { console.error("[register points]", err); }
+
     const { pinHash: _ph, resetToken: _rt, resetExpires: _re, totpSecret: _ts, ...safe } = member;
     res.json({ token, expiresIn, member: safe });
   } catch (err) { next(err); }
@@ -210,6 +231,16 @@ router.post("/mfa/verify", mfaLimiter, async (req, res, next) => {
       },
     });
     await writeAudit({ action: "LOGIN_MFA", actorPc: member.pcNumber, targetPc: member.pcNumber, meta: { usedBackup: !!backupMatch } });
+    // Generate referral code + award welcome points
+try {
+      const refCode = generateReferralCode(member.pcNumber);
+      await prisma.member.update({ where: { id: member.id }, data: { referralCode: refCode } });
+      await awardPoints(member.id, POINT_VALUES.joined, "joined");
+      if (req.body.referralCode) {
+        await processReferral(req.body.referralCode, member.id);
+      }
+    } catch (err) { console.error("[register points]", err); }
+
     const { pinHash: _ph, resetToken: _rt, resetExpires: _re, totpSecret: _ts, ...safe } = member;
     res.json({ token, expiresIn, member: safe, usedBackup: !!backupMatch });
   } catch (err) { next(err); }
