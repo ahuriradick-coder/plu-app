@@ -70,3 +70,29 @@
     color: var(--plu-text);
   }
 }
+
+/* ============================================================
+   BEAUTIFUL GRADIENTS — for dashboard accents
+   ============================================================ */
+@layer base {
+  :root {
+    --plu-grad-peach:   linear-gradient(135deg, #FFF1E8 0%, #FFE4D4 100%);
+    --plu-grad-coral:   linear-gradient(135deg, #FFE8ED 0%, #FFD4DC 100%);
+    --plu-grad-sky:     linear-gradient(135deg, #E8F4FD 0%, #D4E9F9 100%);
+    --plu-grad-mint:    linear-gradient(135deg, #E8F8EE 0%, #D4EEDD 100%);
+    --plu-grad-amber:   linear-gradient(135deg, #FFF4E0 0%, #FFE8C4 100%);
+    --plu-grad-lilac:   linear-gradient(135deg, #F0EBFF 0%, #E2D9FF 100%);
+    --plu-grad-rose:    linear-gradient(135deg, #FFEBF0 0%, #FFD6DF 100%);
+    --plu-grad-membership: linear-gradient(135deg, #2D1B69 0%, #FF385C 100%);
+  }
+  .dark {
+    --plu-grad-peach:   linear-gradient(135deg, #2D1A10 0%, #3D2515 100%);
+    --plu-grad-coral:   linear-gradient(135deg, #2D1520 0%, #3D1A28 100%);
+    --plu-grad-sky:     linear-gradient(135deg, #0F1F2D 0%, #152A3D 100%);
+    --plu-grad-mint:    linear-gradient(135deg, #0F2D1A 0%, #153D25 100%);
+    --plu-grad-amber:   linear-gradient(135deg, #2D2010 0%, #3D2A15 100%);
+    --plu-grad-lilac:   linear-gradient(135deg, #1A153D 0%, #251A52 100%);
+    --plu-grad-rose:    linear-gradient(135deg, #2D1520 0%, #3D1A28 100%);
+    --plu-grad-membership: linear-gradient(135deg, #1A0F45 0%, #FF385C 100%);
+  }
+}
