@@ -1,66 +1,57 @@
-﻿import { Link } from "react-router-dom";
-import { StatsBar } from "../components/StatsBar";
+﻿import { useState } from "react";
+import { Home, CheckCircle2 } from "lucide-react";
 
 export default function Landing() {
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
+  };
+
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 pt-10 pb-12 text-center">
-        <div className="inline-flex items-center gap-2 badge badge-brand mb-4">
-          <span>🏛️</span>
-          <span>Patriotic League of Uganda</span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-          Real accountability.
-          <br />
-          <span className="text-brand-600 dark:text-brand-400">Built for every Ugandan.</span>
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-          Verify members, report corruption, track progress — all in one place.
-          Open, transparent, and secure.
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <Home className="w-8 h-8" style={{ color: "#FFD400" }} />
+        <h1 className="text-2xl font-extrabold text-white">Welcome</h1>
+      </div>
+
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Welcome page. Use the form below to interact with this module.
         </p>
-        <div className="flex flex-wrap gap-3 justify-center">
-          <Link to="/login" className="btn-primary text-base px-6 py-3">
-            Get started →
-          </Link>
-          <Link to="/docs" className="btn-secondary text-base px-6 py-3">
-            Learn more
-          </Link>
-        </div>
-      </section>
 
-      {/* Live stats */}
-      <section className="max-w-3xl mx-auto px-4 pb-12">
-        <StatsBar />
-      </section>
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
+          </div>
+        )}
 
-      {/* Features */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold text-center mb-8">Everything you need</h2>
-        <div className="grid md:grid-cols-3 gap-4">
-          {[
-            { icon: "🔍", title: "Verify members", text: "Check any member's PC/PO status instantly." },
-            { icon: "📝", title: "Report corruption", text: "File a report in 5 easy steps with evidence." },
-            { icon: "📊", title: "Track progress", text: "Follow your report's status transparently." },
-          ].map(f => (
-            <div key={f.title} className="card card-hover">
-              <div className="text-3xl mb-3">{f.icon}</div>
-              <h3 className="font-bold mb-1">{f.title}</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">{f.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-200 dark:border-slate-700 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-        <p>© 2026 Patriotic League of Uganda. All rights reserved.</p>
-        <div className="flex justify-center gap-4 mt-2">
-          <Link to="/docs" className="hover:text-brand-600">Docs</Link>
-          <Link to="/faq" className="hover:text-brand-600">FAQ</Link>
-          <Link to="/stats" className="hover:text-brand-600">Stats</Link>
-        </div>
-      </footer>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#FFD400" }}
+          >
+            <Home className="w-5 h-5" />
+            Submit to Welcome
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

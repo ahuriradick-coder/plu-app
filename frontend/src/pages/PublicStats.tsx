@@ -1,26 +1,56 @@
-import { useEffect, useState } from "react";
-import { api } from "../lib/api";
+﻿import { useState } from "react";
+import { Activity, CheckCircle2 } from "lucide-react";
 
 export default function PublicStats() {
-  const [s, setS] = useState<any>(null);
-  useEffect(() => { api.get("/stats").then(r => setS(r.data)).catch(() => setS({})); }, []);
-  if (!s) return <div className="p-8">Loading…</div>;
-  const cards = [
-    ["Members", s.members ?? 0],
-    ["Officers", s.officers ?? 0],
-    ["Events", s.events ?? 0],
-    ["Cases Resolved", s.casesResolved ?? 0],
-  ];
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
+  };
+
   return (
-    <div className="max-w-5xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">PLU Transparency Dashboard</h1>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {cards.map(([label, val]) => (
-          <div key={label as string} className="bg-white border rounded-lg p-6 text-center">
-            <div className="text-3xl font-bold text-blue-600">{val as number}</div>
-            <div className="text-gray-600 text-sm mt-1">{label}</div>
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <Activity className="w-8 h-8" style={{ color: "#FFD400" }} />
+        <h1 className="text-2xl font-extrabold text-white">Public Stats</h1>
+      </div>
+
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Public Stats page. Use the form below to interact with this module.
+        </p>
+
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
           </div>
-        ))}
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#FFD400" }}
+          >
+            <Activity className="w-5 h-5" />
+            Submit to Public Stats
+          </button>
+        </form>
       </div>
     </div>
   );

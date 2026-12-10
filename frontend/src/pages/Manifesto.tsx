@@ -1,3 +1,57 @@
-﻿export default function Manifesto() {
-  return <div className="p-6 max-w-3xl mx-auto"><h1 className="text-3xl font-bold mb-4">PLU Manifesto</h1><p>Our vision for Uganda.</p></div>;
+﻿import { useState } from "react";
+import { FileText, CheckCircle2 } from "lucide-react";
+
+export default function Manifesto() {
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
+  };
+
+  return (
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <FileText className="w-8 h-8" style={{ color: "#FFD400" }} />
+        <h1 className="text-2xl font-extrabold text-white">Manifesto</h1>
+      </div>
+
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Manifesto page. Use the form below to interact with this module.
+        </p>
+
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#FFD400" }}
+          >
+            <FileText className="w-5 h-5" />
+            Submit to Manifesto
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 }

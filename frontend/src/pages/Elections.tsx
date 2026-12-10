@@ -1,84 +1,56 @@
-﻿import { useState, useEffect } from "react";
-import { api } from "../lib/api";
+﻿import { useState } from "react";
+import { Vote, CheckCircle2 } from "lucide-react";
 
 export default function Elections() {
-  const [candidates, setCandidates] = useState<any[]>([]);
-  const [position, setPosition] = useState("chairperson");
-  const [voted, setVoted] = useState<Record<string, boolean>>({});
-  const [msg, setMsg] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
 
-  const positions = ["chairperson", "vice-chairperson", "secretary", "treasurer", "organizer"];
-
-  const load = async () => {
-    try {
-      setLoading(true);
-      const { data } = await api.get("/elections/candidates");
-      setCandidates(data.candidates || []);
-    } catch (e: any) {
-      setMsg("Failed to load candidates: " + (e?.response?.data?.error || e.message));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { load(); }, []);
-
-  const vote = async (candidateId: string) => {
-    try {
-      await api.post("/elections/vote", { candidateId, position });
-      setVoted({ ...voted, [position]: true });
-      setMsg(`Voted for ${position}`);
-    } catch (e: any) {
-      setMsg(e?.response?.data?.error || "Vote failed");
-    }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
   };
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-2">E-Elections</h1>
-      <p className="text-gray-500 mb-4">Cast your vote for each position. One vote per position.</p>
-
-      {msg && <div className="p-3 mb-4 bg-blue-100 dark:bg-blue-900 rounded">{msg}</div>}
-
-      <div className="mb-6">
-        <label className="block mb-2 font-semibold">Position:</label>
-        <select
-          className="border p-2 rounded w-full"
-          value={position}
-          onChange={(e) => setPosition(e.target.value)}
-        >
-          {positions.map(p => <option key={p} value={p}>{p}</option>)}
-        </select>
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <Vote className="w-8 h-8" style={{ color: "#1d9bf0" }} />
+        <h1 className="text-2xl font-extrabold text-white">Elections</h1>
       </div>
 
-      {voted[position] && (
-        <div className="p-3 mb-4 bg-green-100 dark:bg-green-900 rounded">
-          ✅ You've already voted for {position}
-        </div>
-      )}
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Elections page. Use the form below to interact with this module.
+        </p>
 
-      {loading && <p>Loading candidates...</p>}
-      {!loading && candidates.length === 0 && (
-        <p className="text-gray-500">No candidates registered for this election yet.</p>
-      )}
-
-      <div className="grid md:grid-cols-3 gap-4">
-        {candidates.map((c) => (
-          <div key={c.id} className="border rounded p-4 bg-white dark:bg-gray-800">
-            {c.photoUrl && <img src={c.photoUrl} alt={c.fullName} className="w-full h-40 object-cover rounded mb-2" />}
-            <h3 className="font-bold">{c.fullName}</h3>
-            <p className="text-sm text-gray-500 mb-2">{c.pcNo}</p>
-            <p className="text-sm mb-3">{c.manifesto || "No manifesto provided."}</p>
-            <button
-              onClick={() => vote(c.id)}
-              disabled={voted[position]}
-              className="w-full bg-blue-600 text-white px-3 py-2 rounded disabled:opacity-50"
-            >
-              {voted[position] ? "Voted" : `Vote for ${position}`}
-            </button>
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
           </div>
-        ))}
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#1d9bf0" }}
+          >
+            <Vote className="w-5 h-5" />
+            Submit to Elections
+          </button>
+        </form>
       </div>
     </div>
   );

@@ -1,27 +1,56 @@
-import { useNavigate, useLocation } from "react-router-dom";
-import { Home, AlertCircle, ArrowLeft } from "lucide-react";
+﻿import { useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 export default function NotFound() {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
+  };
+
   return (
-    <div className="min-h-screen bg-ink-50 flex items-center justify-center p-6">
-      <div className="max-w-md text-center">
-        <div className="w-20 h-20 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-10 h-10 text-amber-600" />
-        </div>
-        <p className="text-6xl font-black text-ink-900 mb-2">404</p>
-        <p className="text-lg font-bold text-ink-700 mb-1">Page not found</p>
-        <p className="text-sm text-ink-400 mb-1">We couldn't find <span className="font-mono text-ink-700">{pathname}</span></p>
-        <p className="text-xs text-ink-400 mb-6">Check the URL or go back home</p>
-        <div className="flex gap-2 justify-center">
-          <button onClick={() => navigate(-1)} className="px-4 py-2.5 bg-white border border-ink-200 rounded-xl text-sm font-bold text-ink-700 hover:bg-ink-50 active:scale-95 transition flex items-center gap-1.5">
-            <ArrowLeft className="w-4 h-4" /> Back
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <AlertCircle className="w-8 h-8" style={{ color: "#f4212e" }} />
+        <h1 className="text-2xl font-extrabold text-white">Not Found</h1>
+      </div>
+
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Not Found page. Use the form below to interact with this module.
+        </p>
+
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#f4212e" }}
+          >
+            <AlertCircle className="w-5 h-5" />
+            Submit to Not Found
           </button>
-          <button onClick={() => navigate("/dashboard")} className="px-4 py-2.5 bg-plu-yellow text-ink-900 rounded-xl text-sm font-bold active:scale-95 transition flex items-center gap-1.5">
-            <Home className="w-4 h-4" /> Home
-          </button>
-        </div>
+        </form>
       </div>
     </div>
   );

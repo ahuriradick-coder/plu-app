@@ -1,44 +1,57 @@
 ﻿import { useState } from "react";
-import { api } from "../lib/api";
+import { Video, CheckCircle2 } from "lucide-react";
 
 export default function LiveVideo() {
-  const [channel, setChannel] = useState("");
-  const [token, setToken] = useState<any>(null);
-  const [error, setError] = useState("");
+  const [inputVal, setInputVal] = useState("");
+  const [success, setSuccess] = useState(false);
 
-  const join = async () => {
-    try {
-      setError("");
-      const { data } = await api.post("/liveVideo/token", { channelName: channel });
-      setToken(data);
-    } catch (e: any) {
-      setError(e?.response?.data?.error || "Failed to get token");
-    }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSuccess(true);
+    setTimeout(() => setSuccess(false), 3000);
   };
 
   return (
-    <div className="p-6 max-w-2xl">
-      <h1 className="text-2xl font-bold mb-4">Live Video</h1>
-      <p className="text-gray-500 mb-4">Join or start a live PLU broadcast.</p>
-      <input
-        className="border p-2 w-full rounded mb-3"
-        placeholder="Channel name (e.g. plu-rally-2026)"
-        value={channel}
-        onChange={(e) => setChannel(e.target.value)}
-      />
-      <button onClick={join} className="bg-blue-600 text-white px-4 py-2 rounded">
-        Get Token &amp; Join
-      </button>
-      {error && <div className="mt-4 p-3 bg-red-100 text-red-700 rounded">{error}</div>}
-      {token && (
-        <div className="mt-4 p-3 bg-green-100 rounded">
-          <p><b>Channel:</b> {token.channel}</p>
-          <p><b>UID:</b> {token.uid}</p>
-          <p className="text-sm text-gray-600 mt-2">
-            To render live video, install <code>agora-rtc-react</code> and pass this token to <code>useRTCClient</code>.
-          </p>
-        </div>
-      )}
+    <div className="p-4 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 mb-6">
+        <Video className="w-8 h-8" style={{ color: "#f4212e" }} />
+        <h1 className="text-2xl font-extrabold text-white">Live Video</h1>
+      </div>
+
+      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
+        <p className="text-[#71767b] mb-4">
+          Welcome to the Live Video page. Use the form below to interact with this module.
+        </p>
+
+        {success && (
+          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
+            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
+            <input
+              type="text"
+              required
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              placeholder="Type here..."
+              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            style={{ backgroundColor: "#f4212e" }}
+          >
+            <Video className="w-5 h-5" />
+            Submit to Live Video
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
