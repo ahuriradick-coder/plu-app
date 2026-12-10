@@ -1,19 +1,41 @@
-﻿export function Card({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <div className={`bg-surface border border-border rounded-card shadow-sm ${className}`}>
+﻿import { forwardRef } from "react";
+
+export const Card = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = "", children, ...rest }, ref) => (
+    <div
+      ref={ref}
+      className={`bg-surface border border-border rounded-card shadow-sm ${className}`}
+      {...rest}
+    >
       {children}
     </div>
-  );
-}
+  )
+);
+Card.displayName = "Card";
 
-export function CardHeader({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`px-6 pt-6 pb-4 border-b border-border ${className}`}>{children}</div>;
-}
+export const CardHeader = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = "", children, ...rest }, ref) => (
+    <div ref={ref} className={`px-6 pt-6 pb-4 border-b border-border ${className}`} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardHeader.displayName = "CardHeader";
 
-export function CardBody({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`px-6 py-5 ${className}`}>{children}</div>;
-}
+export const CardBody = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = "", children, ...rest }, ref) => (
+    <div ref={ref} className={`px-6 py-5 ${className}`} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardBody.displayName = "CardBody";
 
-export function CardFooter({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`px-6 py-4 border-t border-border ${className}`}>{children}</div>;
-}
+export const CardFooter = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = "", children, ...rest }, ref) => (
+    <div ref={ref} className={`px-6 py-4 border-t border-border ${className}`} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardFooter.displayName = "CardFooter";
