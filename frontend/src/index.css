@@ -570,77 +570,23 @@ select:focus-visible {
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ============================================================
-   DARK MODE OVERRIDES (force X dark palette)
+   Safe dark-mode base — no !important, no class overrides.
    ============================================================ */
-html.dark { 
+html.dark {
+  background: #000000;
   color-scheme: dark;
 }
 
 html.dark body {
-  background: #000000 !important;
-  color: #e7e9ea !important;
+  background: #000000;
 }
 
-html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
-  color: #e7e9ea !important;
+html.dark #root {
+  background: #000000;
+  min-height: 100vh;
 }
 
-html.dark .card {
-  background: #000000 !important;
-  border-color: #2f3336 !important;
-  color: #e7e9ea !important;
-}
-
-html.dark .input,
-html.dark input,
-html.dark textarea,
-html.dark select {
-  background: transparent !important;
-  color: #e7e9ea !important;
-  border-color: #2f3336 !important;
-}
-
-html.dark .input:focus,
-html.dark input:focus,
-html.dark textarea:focus {
-  border-color: #1d9bf0 !important;
-  box-shadow: 0 0 0 1px #1d9bf0 !important;
-}
-
-html.dark .input::placeholder,
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #71767b !important;
-}
-
-html.dark table, html.dark th, html.dark td {
-  color: #e7e9ea !important;
-  border-color: #2f3336 !important;
-}
-
-html.dark thead th {
-  background: #16181c !important;
-}
-
-html.dark .text-gray-900 { color: #e7e9ea !important; }
-html.dark .text-gray-800 { color: #d7dbdc !important; }
-html.dark .text-gray-700 { color: #c4c9cd !important; }
-html.dark .text-gray-600 { color: #71767b !important; }
-html.dark .text-black { color: #e7e9ea !important; }
-
-html.dark .bg-white { background-color: #000000 !important; }
-html.dark .bg-gray-50 { background-color: #16181c !important; }
-html.dark .bg-gray-100 { background-color: #16181c !important; }
-
-html.dark [class*="bg-white"]:not([class*="dark:bg"]) {
-  background-color: #000000 !important;
-}
-
-/* X dark mode for nav */
-html.dark .x-nav-item {
-  color: #e7e9ea !important;
-}
-
-html.dark .x-nav-item:hover {
-  background: rgba(255, 255, 255, 0.03) !important;
-}
+/* Safety net: light bg + no text class -> dark text */
+html.dark .bg-white:not([class*="text-"]) { color: #0f1419; }
+html.dark .bg-gray-50:not([class*="text-"]) { color: #0f1419; }
+html.dark .bg-gray-100:not([class*="text-"]) { color: #0f1419; }
