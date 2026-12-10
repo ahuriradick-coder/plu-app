@@ -1,5 +1,22 @@
-import path from "path";
+﻿import path from "path";
 import express from "express";
+import rewardsRoutes from "./routes/rewards.js";
+import electionsRoutes from "./routes/elections.js";
+import referralsRoutes from "./routes/referrals.js";
+import pollsRoutes from "./routes/polls.js";
+import socialRoutes from "./routes/social.js";
+import photosRoutes from "./routes/photos.js";
+import donationsRoutes from "./routes/donations.js";
+import storiesRoutes from "./routes/stories.js";
+import policyVotingRoutes from "./routes/policyVoting.js";
+import whatsappRoutes from "./routes/whatsapp.js";
+import fieldOpsRoutes from "./routes/fieldOps.js";
+import nominationsRoutes from "./routes/nominations.js";
+import passkeyRoutes from "./routes/passkey.js";
+import canvassingRoutes from "./routes/canvassing.js";
+import ussdRoutes from "./routes/ussd.js";
+import phoneBankRoutes from "./routes/phoneBank.js";
+import smsRoutes from "./routes/sms.js";
 import rateLimit from "express-rate-limit";
 import cors from "cors";
 import helmet from "helmet";
@@ -91,6 +108,23 @@ import { startPointsWorker } from "./workers/pointsWorker.js";
 const app = express();
 
 // Serve uploaded files (photos live in uploads/photos/)
+app.use("/api/sms", smsRoutes);
+app.use("/api/phoneBank", phoneBankRoutes);
+app.use("/api/ussd", ussdRoutes);
+app.use("/api/canvassing", canvassingRoutes);
+app.use("/api/passkey", passkeyRoutes);
+app.use("/api/nominations", nominationsRoutes);
+app.use("/api/fieldOps", fieldOpsRoutes);
+app.use("/api/whatsapp", whatsappRoutes);
+app.use("/api/policyVoting", policyVotingRoutes);
+app.use("/api/stories", storiesRoutes);
+app.use("/api/donations", donationsRoutes);
+app.use("/api/photos", photosRoutes);
+app.use("/api/social", socialRoutes);
+app.use("/api/polls", pollsRoutes);
+app.use("/api/referrals", referralsRoutes);
+app.use("/api/elections", electionsRoutes);
+app.use("/api/rewards", rewardsRoutes);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 

@@ -1,8 +1,21 @@
-import { useState, lazy, Suspense } from "react";
+﻿import { useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import InstallPrompt from "./components/InstallPrompt";
 import { useAuth } from "./lib/auth";
+import Canvassing from "./pages/Canvassing";
+import Rewards from "./pages/Rewards";
+import Stories from "./pages/Stories";
+import FieldOps from "./pages/FieldOps";
+import PublicBios from "./pages/PublicBios";
+import PressGallery from "./pages/PressGallery";
+import Donations from "./pages/Donations";
+import Polls from "./pages/Polls";
+import Manifesto from "./pages/Manifesto";
+import PhoneBank from "./pages/PhoneBank";
+import Social from "./pages/Social";
+import AdminPhotos from "./pages/AdminPhotos";
+import Elections from "./pages/Elections";
 import Layout from "./components/Layout";
 import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
@@ -75,6 +88,19 @@ export default function App() {
           <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
         <Route path="/docs" element={<Docs />} />
         <Route path="/faq" element={<FAQ />} />
+                <Route path="/canvassing" element={<Canvassing />} />
+                <Route path="/rewards" element={<Rewards />} />
+                <Route path="/stories" element={<Stories />} />
+                <Route path="/field-ops" element={<FieldOps />} />
+                <Route path="/bios" element={<PublicBios />} />
+                <Route path="/press" element={<PressGallery />} />
+                <Route path="/donations" element={<Donations />} />
+                <Route path="/polls" element={<Polls />} />
+                <Route path="/manifesto" element={<Manifesto />} />
+                <Route path="/phone-bank" element={<PhoneBank />} />
+                <Route path="/social" element={<Social />} />
+                <Route path="/admin/photos" element={<AdminPhotos />} />
+                <Route path="/elections" element={<Elections />} />
         <Route path="*" element={<Splash />} />
         </Routes>
       <CommandPalette />
@@ -118,6 +144,19 @@ export default function App() {
           <Route path="/stats" element={<PublicStats />} />
                 <Route path="/docs" element={<Docs />} />
         <Route path="/faq" element={<FAQ />} />
+                <Route path="/canvassing" element={<Canvassing />} />
+                <Route path="/rewards" element={<Rewards />} />
+                <Route path="/stories" element={<Stories />} />
+                <Route path="/field-ops" element={<FieldOps />} />
+                <Route path="/bios" element={<PublicBios />} />
+                <Route path="/press" element={<PressGallery />} />
+                <Route path="/donations" element={<Donations />} />
+                <Route path="/polls" element={<Polls />} />
+                <Route path="/manifesto" element={<Manifesto />} />
+                <Route path="/phone-bank" element={<PhoneBank />} />
+                <Route path="/social" element={<Social />} />
+                <Route path="/admin/photos" element={<AdminPhotos />} />
+                <Route path="/elections" element={<Elections />} />
         <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

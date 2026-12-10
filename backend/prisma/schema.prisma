@@ -432,3 +432,77 @@ model TrainingCompletion {
   @@index([memberId])
   @@index([moduleId])
 }
+// ---- New models for Phase 4-10 ----
+model ElectionVote {
+  id          String   @id @default(cuid())
+  voterId     String
+  candidateId String
+  position    String
+  createdAt   DateTime @default(now())
+  @@unique([voterId, position])
+}
+
+model CanvassContact {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  location  String?
+  addedBy   String
+  createdAt DateTime @default(now())
+}
+
+model PhoneBankCall {
+  id        String   @id @default(cuid())
+  callerId  String
+  contactId String?
+  outcome   String
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model Reward {
+  id         String   @id @default(cuid())
+  name       String
+  pointsCost Int
+  description String?
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Poll {
+  id        String   @id @default(cuid())
+  question  String
+  active    Boolean  @default(true)
+  options   PollOption[]
+  createdAt DateTime @default(now())
+}
+
+model PollOption {
+  id     String @id @default(cuid())
+  pollId String
+  text   String
+  poll   Poll   @relation(fields: [pollId], references: [id])
+}
+
+model PollVote {
+  id        String   @id @default(cuid())
+  pollId    String
+  optionId  String
+  voterId   String
+  createdAt DateTime @default(now())
+}
+
+model Story {
+  id        String   @id @default(cuid())
+  title     String
+  body      String
+  authorId  String
+  createdAt DateTime @default(now())
+}
+
+model SocialPost {
+  id        String   @id @default(cuid())
+  content   String
+  authorId  String
+  createdAt DateTime @default(now())
+}
