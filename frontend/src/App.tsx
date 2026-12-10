@@ -34,7 +34,6 @@ import Layout from "./components/Layout";
 import { AppShell } from "./components/AppShell";
 import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
-import LanguagePicker from "./pages/LanguagePicker";
 import { STORAGE_KEY } from "./i18n/languages";
 import PublicStats from "./pages/PublicStats";
 import AdminBulkImport from "./pages/AdminBulkImport";
