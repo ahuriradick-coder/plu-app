@@ -1,6 +1,7 @@
 ﻿import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 import { Home, ShieldCheck, ThumbsUp, Calendar, Users, Bell, Settings, LogOut, Menu, X, ShieldAlert } from "lucide-react";
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import DarkModeToggle from "./DarkModeToggle";
 
 export function AppShell() {
@@ -110,11 +111,10 @@ export function AppShell() {
       </nav>
 
       {/* ============================================================ */}
-      {/* MOBILE FULL OVERLAY MENU — 100% SOLID WHITE, HIGHEST Z-INDEX */}
+      {/* MOBILE FULL OVERLAY MENU — RENDERED VIA REACT PORTAL         */}
       {/* ============================================================ */}
-      {menuOpen && (
-        <div className="lg:hidden fixed inset-0 z-[99999] bg-white flex flex-col animate-fade-in">
-          
+      {menuOpen && createPortal(
+        <div className="fixed inset-0 z-[99999] bg-white flex flex-col">
           {/* Gradient Header */}
           <div className="h-20 px-4 flex items-center justify-between shrink-0 relative overflow-hidden" style={{ background: "var(--plu-grad-hero)" }}>
             <div className="flex items-center gap-3 relative z-10">
@@ -143,11 +143,9 @@ export function AppShell() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
 }
-
-
-
