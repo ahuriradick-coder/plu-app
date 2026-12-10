@@ -4,88 +4,41 @@
 
 @layer base {
   :root {
-    /* PLU Brand Colors */
     --plu-yellow: #FFD400;
     --plu-black: #000000;
-    --plu-surface: #121212;
-    --plu-surface-elevated: #1E1E1E;
-    
-    /* Typography Colors */
-    --text-primary: #FFFFFF;
-    --text-secondary: #A1A1AA;
-    --text-tertiary: #71717A;
-    
-    /* Borders & States */
-    --border-subtle: #27272A;
-    --border-strong: #3F3F46;
-    --focus-ring: #FFD400;
-    
-    /* Status Colors */
-    --status-success: #10B981;
-    --status-error: #EF4444;
-    --status-warning: #F59E0B;
+    --plu-white: #FFFFFF;
   }
 
-  html {
-    background-color: var(--plu-black);
-    color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* MAIN APP BACKGROUND: PLU YELLOW */
+  html, body {
+    background-color: var(--plu-yellow);
+    color: var(--plu-black);
+    font-family: 'Inter', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
-  body {
-    background-color: var(--plu-black);
-    min-height: 100vh;
-  }
-
-  /* Typography */
   h1, h2, h3, h4, h5, h6 {
+    color: var(--plu-black);
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: var(--text-primary);
-  }
-
-  h1 { font-size: 2.5rem; line-height: 1.2; }
-  h2 { font-size: 2rem; line-height: 1.25; }
-  h3 { font-size: 1.5rem; line-height: 1.3; }
-
-  /* Premium Focus States */
-  *:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--plu-black);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border-strong);
-    border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Premium Card Style */
+  /* WHITE CARDS ON YELLOW BACKGROUND */
   .plu-card {
-    background-color: var(--plu-surface);
-    border: 1px solid var(--border-subtle);
+    background-color: var(--plu-white);
+    color: var(--plu-black);
     border-radius: 1rem;
     padding: 1.5rem;
-    transition: all 0.2s ease-in-out;
-  }
-  .plu-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
   }
 
-  /* Primary Button */
+  /* BLACK BUTTONS FOR CONTRAST */
   .plu-btn-primary {
-    background-color: var(--plu-yellow);
-    color: var(--plu-black);
+    background-color: var(--plu-black);
+    color: var(--plu-yellow);
     font-weight: 700;
     padding: 0.75rem 1.5rem;
     border-radius: 9999px;
@@ -96,44 +49,23 @@
     transition: all 0.2s;
   }
   .plu-btn-primary:hover {
-    background-color: #E6BF00;
+    background-color: #1A1A1A;
     transform: scale(1.02);
   }
 
-  /* Secondary Button */
-  .plu-btn-secondary {
-    background-color: transparent;
-    color: var(--plu-yellow);
-    font-weight: 700;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    border: 1px solid var(--plu-yellow);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    transition: all 0.2s;
-  }
-  .plu-btn-secondary:hover {
-    background-color: rgba(255, 212, 0, 0.1);
-  }
-
-  /* Input Field */
+  /* WHITE INPUTS */
   .plu-input {
     width: 100%;
     padding: 0.75rem 1rem;
-    background-color: var(--plu-black);
-    border: 1px solid var(--border-strong);
+    background-color: var(--plu-white);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 0.5rem;
-    color: var(--text-primary);
+    color: var(--plu-black);
     font-size: 1rem;
-    transition: border-color 0.2s;
   }
   .plu-input:focus {
-    border-color: var(--plu-yellow);
+    border-color: var(--plu-black);
     outline: none;
-  }
-  .plu-input::placeholder {
-    color: var(--text-tertiary);
+    box-shadow: 0 0 0 2px var(--plu-black);
   }
 }
