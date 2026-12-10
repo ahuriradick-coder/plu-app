@@ -1,205 +1,150 @@
-﻿import { useState } from "react";
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { 
-  Home, Search, Bell, Mail, Bookmark, User, MoreHorizontal, 
-  Image as ImageIcon, Smile, Calendar, MapPin, CheckCircle2,
-  TrendingUp, Users, Shield, Heart, MessageCircle, Repeat2, Share
+  Users, ShieldAlert, MapPin, TrendingUp, 
+  CheckCircle2, ArrowRight, Shield, Activity, FileText
 } from "lucide-react";
 
 export default function Dashboard() {
-  const [postContent, setPostContent] = useState("");
-  const [feed, setFeed] = useState([
-    { id: 1, author: "PLU Official", handle: "@PLU_Official", time: "2h", content: "Welcome to the new PLU Mobi platform. Together we build a better Uganda. 🇺🇬", likes: 124, comments: 12, verified: true },
-    { id: 2, author: "John Doe", handle: "@johndoe", time: "4h", content: "Just registered for the upcoming elections. The new system is incredibly fast and easy to use.", likes: 45, comments: 3, verified: false },
-    { id: 3, author: "Jane Smith", handle: "@janesmith", time: "6h", content: "Attended the regional meeting today. The energy is unmatched! Let's keep pushing forward.", likes: 89, comments: 8, verified: true },
-  ]);
-
-  const handlePost = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!postContent.trim()) return;
-    
-    const newPost = {
-      id: Date.now(),
-      author: "You",
-      handle: "@you",
-      time: "Now",
-      content: postContent,
-      likes: 0,
-      comments: 0,
-      verified: true
-    };
-    
-    setFeed([newPost, ...feed]);
-    setPostContent("");
-  };
-
   return (
-    <div className="min-h-screen bg-black flex justify-center text-white font-sans">
+    <div className="min-h-screen bg-black text-white font-sans pb-12">
       
-      {/* ================= LEFT SIDEBAR (NAVIGATION) ================= */}
-      <aside className="hidden lg:flex flex-col w-[275px] border-r border-[#2f3336] px-4 py-4 sticky top-0 h-screen">
-        <div className="text-[#FFD400] mb-6 pl-2">
-          <Shield className="w-8 h-8" />
+      {/* TOP HEADER */}
+      <header className="border-b border-[#333333] px-4 py-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold text-[#FFD400] flex items-center gap-2">
+              <Shield className="w-8 h-8" /> PLU Command Center
+            </h1>
+            <p className="text-[#71767b] mt-1">Patriotic League of Uganda — National Overview</p>
+          </div>
+          <Link to="/report" className="px-6 py-3 bg-[#f4212e] text-white font-bold rounded-full hover:bg-red-700 transition-colors flex items-center gap-2 shadow-lg shadow-red-900/20">
+            <ShieldAlert className="w-5 h-5" /> Report Corruption
+          </Link>
         </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 mt-8">
         
-        <nav className="flex-1 space-y-2">
-          <Link to="/dashboard" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#FFD400]/10 text-[#FFD400] font-bold transition-colors">
-            <Home className="w-7 h-7" /> <span className="text-xl">Home</span>
-          </Link>
-          <Link to="/explore" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#16181c] transition-colors">
-            <Search className="w-7 h-7" /> <span className="text-xl">Explore</span>
-          </Link>
-          <Link to="/notifications" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#16181c] transition-colors">
-            <Bell className="w-7 h-7" /> <span className="text-xl">Notifications</span>
-          </Link>
-          <Link to="/messages" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#16181c] transition-colors">
-            <Mail className="w-7 h-7" /> <span className="text-xl">Messages</span>
-          </Link>
-          <Link to="/bookmarks" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#16181c] transition-colors">
-            <Bookmark className="w-7 h-7" /> <span className="text-xl">Bookmarks</span>
-          </Link>
-          <Link to="/profile" className="flex items-center gap-4 p-3 rounded-full hover:bg-[#16181c] transition-colors">
-            <User className="w-7 h-7" /> <span className="text-xl">Profile</span>
-          </Link>
-        </nav>
-
-        <button className="w-full py-3 mt-4 bg-[#FFD400] text-black font-bold rounded-full hover:bg-[#e6bf00] transition-colors">
-          Post
-        </button>
-
-        <div className="mt-auto p-3 rounded-full hover:bg-[#16181c] flex items-center justify-between cursor-pointer transition-colors">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#333333] flex items-center justify-center font-bold text-[#FFD400]">U</div>
-            <div>
-              <p className="font-bold text-sm">User Name</p>
-              <p className="text-[#71767b] text-sm">@username</p>
+        {/* CORE METRICS GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl">
+            <div className="flex justify-between items-start mb-4">
+              <Users className="w-8 h-8 text-[#1d9bf0]" />
+              <span className="text-xs font-bold text-[#00ba7c] bg-[#00ba7c]/10 px-2 py-1 rounded-full">+12% this month</span>
             </div>
+            <p className="text-[#71767b] text-sm uppercase tracking-wider font-bold">Total Cadres</p>
+            <p className="text-4xl font-extrabold text-white mt-1">124,592</p>
           </div>
-          <MoreHorizontal className="w-5 h-5 text-[#71767b]" />
+
+          <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl">
+            <div className="flex justify-between items-start mb-4">
+              <MapPin className="w-8 h-8 text-[#FFD400]" />
+            </div>
+            <p className="text-[#71767b] text-sm uppercase tracking-wider font-bold">Active Regions</p>
+            <p className="text-4xl font-extrabold text-white mt-1">42 / 45</p>
+          </div>
+
+          <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl">
+            <div className="flex justify-between items-start mb-4">
+              <ShieldAlert className="w-8 h-8 text-[#f4212e]" />
+            </div>
+            <p className="text-[#71767b] text-sm uppercase tracking-wider font-bold">Corruption Reports</p>
+            <p className="text-4xl font-extrabold text-white mt-1">18 <span className="text-lg text-[#f4212e] font-normal">Pending</span></p>
+          </div>
+
+          <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl">
+            <div className="flex justify-between items-start mb-4">
+              <CheckCircle2 className="w-8 h-8 text-[#00ba7c]" />
+            </div>
+            <p className="text-[#71767b] text-sm uppercase tracking-wider font-bold">Verified Members</p>
+            <p className="text-4xl font-extrabold text-white mt-1">98,201</p>
+          </div>
         </div>
-      </aside>
 
-      {/* ================= CENTER FEED ================= */}
-      <main className="flex-1 max-w-[600px] border-r border-[#2f3336] min-h-screen">
-        
-        {/* Header */}
-        <header className="sticky top-0 z-10 bg-black/80 backdrop-blur-md border-b border-[#2f3336] px-4 py-3 flex items-center justify-between">
-          <h1 className="text-xl font-bold text-[#FFD400]">Home</h1>
-          <div className="p-2 rounded-full hover:bg-[#16181c] cursor-pointer">
-            <TrendingUp className="w-5 h-5 text-[#FFD400]" />
-          </div>
-        </header>
-
-        {/* Post Composer */}
-        <div className="p-4 border-b border-[#2f3336]">
-          <form onSubmit={handlePost} className="flex gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#333333] flex items-center justify-center font-bold text-[#FFD400] shrink-0">U</div>
-            <div className="flex-1">
-              <textarea
-                value={postContent}
-                onChange={(e) => setPostContent(e.target.value)}
-                placeholder="What is happening?!"
-                className="w-full bg-transparent text-xl placeholder-[#71767b] focus:outline-none resize-none mt-2"
-                rows={2}
-              />
-              <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#2f3336]">
-                <div className="flex gap-2 text-[#FFD400]">
-                  <button type="button" className="p-2 rounded-full hover:bg-[#FFD400]/10"><ImageIcon className="w-5 h-5" /></button>
-                  <button type="button" className="p-2 rounded-full hover:bg-[#FFD400]/10"><Smile className="w-5 h-5" /></button>
-                  <button type="button" className="p-2 rounded-full hover:bg-[#FFD400]/10"><Calendar className="w-5 h-5" /></button>
-                  <button type="button" className="p-2 rounded-full hover:bg-[#FFD400]/10"><MapPin className="w-5 h-5" /></button>
-                </div>
-                <button 
-                  type="submit" 
-                  disabled={!postContent.trim()}
-                  className="px-5 py-2 bg-[#FFD400] text-black font-bold rounded-full hover:bg-[#e6bf00] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  Post
-                </button>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* LEFT COLUMN: MAIN ACTIONS & FEED */}
+          <div className="lg:col-span-2 space-y-6">
+            
+            <h2 className="text-xl font-bold text-white border-b border-[#333333] pb-2">National Broadcasts</h2>
+            
+            {/* Broadcast Card 1 */}
+            <div className="bg-[#16181c] border border-[#333333] rounded-2xl p-6 border-l-4 border-l-[#FFD400]">
+              <div className="flex justify-between items-start mb-2">
+                <span className="text-xs font-bold text-[#FFD400] uppercase tracking-wider">Directive</span>
+                <span className="text-sm text-[#71767b]">Today, 08:00 AM</span>
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">National Membership Drive Phase 2</h3>
+              <p className="text-[#d7dbdc] text-sm leading-relaxed mb-4">
+                All Regional Coordinators must submit their weekly registration numbers by Friday 5 PM. 
+                The new digital verification system is now mandatory for all new cadres.
+              </p>
+              <div className="flex items-center gap-2 text-sm text-[#1d9bf0] font-bold cursor-pointer hover:underline">
+                Read Full Directive <ArrowRight className="w-4 h-4" />
               </div>
             </div>
-          </form>
-        </div>
 
-        {/* Feed */}
-        <div>
-          {feed.map((post) => (
-            <article key={post.id} className="p-4 border-b border-[#2f3336] hover:bg-[#080808] transition-colors cursor-pointer">
-              <div className="flex gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#333333] flex items-center justify-center font-bold text-[#FFD400] shrink-0">
-                  {post.author.charAt(0)}
+            {/* Broadcast Card 2 */}
+            <div className="bg-[#16181c] border border-[#333333] rounded-2xl p-6 border-l-4 border-l-[#f4212e]">
+              <div className="flex justify-between items-start mb-2">
+                <span className="text-xs font-bold text-[#f4212e] uppercase tracking-wider">Security Alert</span>
+                <span className="text-sm text-[#71767b]">Yesterday</span>
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Update on Election Integrity Measures</h3>
+              <p className="text-[#d7dbdc] text-sm leading-relaxed mb-4">
+                A new task force has been deployed to the Eastern region to monitor electoral malpractice. 
+                Members are urged to use the anonymous reporting tool.
+              </p>
+              <Link to="/report" className="flex items-center gap-2 text-sm text-[#f4212e] font-bold hover:underline">
+                Go to Reporting Tool <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+          </div>
+
+          {/* RIGHT COLUMN: QUICK LINKS & STATUS */}
+          <div className="space-y-6">
+            
+            <div className="bg-[#16181c] border border-[#333333] rounded-2xl p-6">
+              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <Activity className="w-5 h-5 text-[#FFD400]" /> System Status
+              </h2>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center border-b border-[#333333] pb-2">
+                  <span className="text-sm text-[#d7dbdc]">Database Sync</span>
+                  <span className="text-xs font-bold text-[#00ba7c] bg-[#00ba7c]/10 px-2 py-1 rounded-full">Online</span>
                 </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-1 text-sm">
-                    <span className="font-bold text-white">{post.author}</span>
-                    {post.verified && <CheckCircle2 className="w-4 h-4 text-[#FFD400]" />}
-                    <span className="text-[#71767b]">{post.handle} · {post.time}</span>
-                  </div>
-                  <p className="mt-1 text-[15px] leading-relaxed text-white">{post.content}</p>
-                  
-                  {/* Action Buttons */}
-                  <div className="flex items-center justify-between mt-3 text-[#71767b] max-w-[425px]">
-                    <button className="flex items-center gap-1 hover:text-[#1d9bf0] transition-colors group">
-                      <div className="p-2 rounded-full group-hover:bg-[#1d9bf0]/10"><MessageCircle className="w-5 h-5" /></div>
-                      <span className="text-sm">{post.comments}</span>
-                    </button>
-                    <button className="flex items-center gap-1 hover:text-[#00ba7c] transition-colors group">
-                      <div className="p-2 rounded-full group-hover:bg-[#00ba7c]/10"><Repeat2 className="w-5 h-5" /></div>
-                    </button>
-                    <button className="flex items-center gap-1 hover:text-[#f4212e] transition-colors group">
-                      <div className="p-2 rounded-full group-hover:bg-[#f4212e]/10"><Heart className="w-5 h-5" /></div>
-                      <span className="text-sm">{post.likes}</span>
-                    </button>
-                    <button className="flex items-center gap-1 hover:text-[#FFD400] transition-colors group">
-                      <div className="p-2 rounded-full group-hover:bg-[#FFD400]/10"><Share className="w-5 h-5" /></div>
-                    </button>
-                  </div>
+                <div className="flex justify-between items-center border-b border-[#333333] pb-2">
+                  <span className="text-sm text-[#d7dbdc]">SMS Gateway</span>
+                  <span className="text-xs font-bold text-[#00ba7c] bg-[#00ba7c]/10 px-2 py-1 rounded-full">Active</span>
+                </div>
+                <div className="flex justify-between items-center pb-2">
+                  <span className="text-sm text-[#d7dbdc]">Last API Check</span>
+                  <span className="text-xs text-[#71767b]">2 mins ago</span>
                 </div>
               </div>
-            </article>
-          ))}
+            </div>
+
+            <div className="bg-[#16181c] border border-[#333333] rounded-2xl p-6">
+              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#1d9bf0]" /> Quick Actions
+              </h2>
+              <div className="space-y-2">
+                <Link to="/verify" className="block p-3 bg-black border border-[#333333] rounded-lg text-sm font-bold text-[#FFD400] hover:border-[#FFD400] transition-colors">
+                  Verify a Member
+                </Link>
+                <Link to="/admin/bulk-import" className="block p-3 bg-black border border-[#333333] rounded-lg text-sm font-bold text-[#FFD400] hover:border-[#FFD400] transition-colors">
+                  Bulk Import Cadres
+                </Link>
+                <Link to="/admin/analytics" className="block p-3 bg-black border border-[#333333] rounded-lg text-sm font-bold text-[#FFD400] hover:border-[#FFD400] transition-colors">
+                  View National Analytics
+                </Link>
+              </div>
+            </div>
+
+          </div>
         </div>
       </main>
-
-      {/* ================= RIGHT SIDEBAR (STATS) ================= */}
-      <aside className="hidden xl:block w-[350px] px-6 py-4 sticky top-0 h-screen">
-        <div className="bg-[#16181c] rounded-2xl p-4 mb-4 border border-[#2f3336]">
-          <h2 className="text-xl font-bold text-[#FFD400] mb-4">PLU Stats</h2>
-          <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="text-[#71767b] text-xs uppercase tracking-wider">Registered Members</p>
-                <p className="text-2xl font-bold text-white">124,592</p>
-              </div>
-              <Users className="w-8 h-8 text-[#1d9bf0]" />
-            </div>
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="text-[#71767b] text-xs uppercase tracking-wider">Active Cadres</p>
-                <p className="text-2xl font-bold text-white">8,431</p>
-              </div>
-              <Shield className="w-8 h-8 text-[#00ba7c]" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-[#16181c] rounded-2xl p-4 border border-[#2f3336]">
-          <h2 className="text-xl font-bold text-[#FFD400] mb-4">Trending in Uganda</h2>
-          <div className="space-y-4">
-            <div className="cursor-pointer hover:bg-white/5 p-2 -mx-2 rounded-lg transition-colors">
-              <p className="text-[#71767b] text-xs">Trending</p>
-              <p className="font-bold text-white">#PLU2026</p>
-              <p className="text-[#71767b] text-xs">12.4K posts</p>
-            </div>
-            <div className="cursor-pointer hover:bg-white/5 p-2 -mx-2 rounded-lg transition-colors">
-              <p className="text-[#71767b] text-xs">Trending</p>
-              <p className="font-bold text-white">#UgandaElections</p>
-              <p className="text-[#71767b] text-xs">8,230 posts</p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
     </div>
   );
 }
