@@ -8,10 +8,7 @@ export function AppShell() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Close mobile menu on route change (FIXED: useEffect not useState)
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const navItems = [
     { name: "Dashboard", path: "/dashboard", icon: Home },
@@ -24,7 +21,7 @@ export function AppShell() {
 
   const linkBase = "flex items-center gap-3 px-4 py-3 rounded-control font-medium text-[15px] transition-all duration-200";
   const linkIdle = "text-muted hover:bg-surface-alt hover:text-text hover:translate-x-0.5";
-  const linkActive = "bg-accent/10 text-accent font-semibold shadow-sm";
+  const linkActive = "bg-brand-yellow text-black font-bold shadow-sm";
 
   return (
     <div className="min-h-screen bg-bg text-text flex flex-col lg:flex-row relative">
@@ -32,8 +29,8 @@ export function AppShell() {
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-surface border-r border-border sticky top-0 h-screen p-4 shrink-0 z-40">
         <button onClick={() => navigate("/dashboard")} className="flex items-center gap-3 px-2 mb-8 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-yellow to-brand-yellow/70 flex items-center justify-center shadow-lg shadow-brand-yellow/20 group-hover:shadow-brand-yellow/40 transition-all duration-300 group-hover:scale-105">
-            <ShieldCheck className="w-5 h-5 text-brand-black" />
+          <div className="w-10 h-10 rounded-xl bg-brand-black flex items-center justify-center shadow-lg shadow-brand-yellow/20 group-hover:shadow-brand-yellow/40 transition-all duration-300 group-hover:scale-105">
+            <ShieldCheck className="w-5 h-5 text-brand-yellow" />
           </div>
           <span className="text-xl font-extrabold tracking-tight">PLU</span>
         </button>
@@ -45,7 +42,7 @@ export function AppShell() {
               <Link key={it.path} to={it.path} className={`${linkBase} ${active ? linkActive : linkIdle}`}>
                 <it.icon className="w-[18px] h-[18px] shrink-0" />
                 <span>{it.name}</span>
-                {active && <ChevronRight className="w-4 h-4 ml-auto animate-pulse" />}
+                {active && <ChevronRight className="w-4 h-4 ml-auto" />}
               </Link>
             );
           })}
@@ -68,11 +65,11 @@ export function AppShell() {
         </div>
       </aside>
 
-      {/* Mobile top bar — frosted glass */}
+      {/* Mobile top bar */}
       <div className="lg:hidden fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-border/50 h-16 px-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-yellow to-brand-yellow/70 flex items-center justify-center shadow-lg shadow-brand-yellow/20">
-            <ShieldCheck className="w-4 h-4 text-brand-black" />
+          <div className="w-9 h-9 rounded-xl bg-brand-black flex items-center justify-center shadow-lg">
+            <ShieldCheck className="w-4 h-4 text-brand-yellow" />
           </div>
           <span className="font-extrabold tracking-tight text-lg">PLU</span>
         </div>
@@ -87,7 +84,7 @@ export function AppShell() {
         </div>
       </div>
 
-      {/* Mobile full-screen drawer — solid, animated */}
+      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-40 bg-surface pt-20 px-4 pb-6 overflow-y-auto animate-fade-in">
           <nav className="space-y-2">
@@ -97,7 +94,6 @@ export function AppShell() {
                 <it.icon className="w-6 h-6" /> <span>{it.name}</span>
               </Link>
             ))}
-            
             <div className="pt-6 mt-6 border-t border-border space-y-2">
               <Link to="/notifications" onClick={() => setMobileOpen(false)} className={`${linkBase} ${linkIdle} text-lg py-4`}>
                 <Bell className="w-6 h-6" /> <span>Notifications</span>
@@ -114,7 +110,6 @@ export function AppShell() {
         </div>
       )}
 
-      {/* Main content */}
       <main className="flex-1 min-w-0 flex flex-col pt-16 lg:pt-0 relative z-0">
         <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 w-full animate-page-in">
           <Outlet />

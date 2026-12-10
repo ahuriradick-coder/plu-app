@@ -1,45 +1,53 @@
 ﻿@layer base {
   :root {
-    --plu-bg:          #F7F9FC;
+    /* ---- Surfaces ---- */
+    --plu-bg:          #FAFAF7;   /* off-white, warm */
     --plu-surface:     #FFFFFF;
-    --plu-surface-alt: #F1F4F9;
-    --plu-border:      #E5EAF0;
+    --plu-surface-alt: #F5F5F0;
+    --plu-border:      #E8E8E0;
 
-    --plu-text:        #172B4D;
-    --plu-text-muted:  #475467;
-    --plu-text-subtle: #667085;
+    /* ---- Text ---- */
+    --plu-text:        #0A0A0A;   /* near-black */
+    --plu-text-muted:  #5A5A5A;
+    --plu-text-subtle: #8A8A8A;
 
-    --plu-accent:      #0F766E;
-    --plu-accent-hover:#0D5F59;
-    --plu-accent-soft: #CCFBF1;
+    /* ---- Brand accent = PLU YELLOW ---- */
+    --plu-accent:      #E5B800;   /* slightly deeper yellow for readable text */
+    --plu-accent-hover:#C9A200;
+    --plu-accent-soft: #FFF4B8;
+    --plu-accent-contrast: #0A0A0A;  /* text on yellow */
 
-    --plu-success:     #067647;
-    --plu-warning:     #B54708;
-    --plu-error:       #B42318;
-    --plu-info:        #175CD3;
+    /* ---- Semantic ---- */
+    --plu-success:     #0E8748;
+    --plu-warning:     #D97706;
+    --plu-error:       #DC2626;
+    --plu-info:        #2563EB;
 
+    /* ---- Brand identity ---- */
     --plu-yellow:      #FFD400;
     --plu-black:       #000000;
   }
 
   .dark {
-    --plu-bg:          #101828;
-    --plu-surface:     #1D2939;
-    --plu-surface-alt: #253347;
-    --plu-border:      #344054;
+    --plu-bg:          #0A0A0A;   /* pure black */
+    --plu-surface:     #161616;
+    --plu-surface-alt: #1F1F1F;
+    --plu-border:      #2A2A2A;
 
-    --plu-text:        #F9FAFB;
-    --plu-text-muted:  #CBD5E1;
-    --plu-text-subtle: #94A3B8;
+    --plu-text:        #FAFAFA;
+    --plu-text-muted:  #A0A0A0;
+    --plu-text-subtle: #707070;
 
-    --plu-accent:      #5EEAD4;
-    --plu-accent-hover:#2DD4BF;
-    --plu-accent-soft: #0F2C2A;
+    /* Yellow pops beautifully on black */
+    --plu-accent:      #FFD400;
+    --plu-accent-hover:#FFE233;
+    --plu-accent-soft: #3D3600;
+    --plu-accent-contrast: #0A0A0A;
 
-    --plu-success:     #12B76A;
-    --plu-warning:     #F79009;
-    --plu-error:       #F04438;
-    --plu-info:        #2E90FA;
+    --plu-success:     #34D399;
+    --plu-warning:     #FBBF24;
+    --plu-error:       #F87171;
+    --plu-info:        #60A5FA;
   }
 
   html, body {
@@ -47,12 +55,26 @@
     color: var(--plu-text);
     font-family: 'Inter', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.2s, color 0.2s;
   }
 
-  h1,h2,h3,h4,h5,h6 {
-    color: var(--plu-text);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  h1,h2,h3,h4,h5,h6 { color: var(--plu-text); font-weight: 700; letter-spacing: -0.02em; }
+
+  /* Focus rings use yellow */
+  *:focus-visible {
+    outline: 2px solid var(--plu-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--plu-accent);
+    color: var(--plu-accent-contrast);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -4,14 +4,14 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size    = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold rounded-control transition-all " +
+  "inline-flex items-center justify-center gap-2 font-semibold rounded-control transition-all duration-200 " +
   "disabled:opacity-50 disabled:cursor-not-allowed " +
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent " +
-  "focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:scale-[0.97]";
 
 const variants: Record<Variant, string> = {
-  primary:   "bg-accent text-white hover:bg-accent-hover",
-  secondary: "bg-surface text-text border border-border hover:bg-surface-alt",
+  primary:   "bg-accent text-[var(--plu-accent-contrast)] hover:bg-accent-hover shadow-sm hover:shadow-md",
+  secondary: "bg-surface text-text border border-border hover:bg-surface-alt hover:border-accent/40",
   ghost:     "text-text hover:bg-surface-alt",
   danger:    "bg-error text-white hover:opacity-90",
 };
