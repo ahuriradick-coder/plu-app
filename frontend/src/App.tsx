@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { useAuth } from "./lib/auth";
 
+// Core Pages
 const Splash = lazy(() => import("./pages/Splash"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Verify = lazy(() => import("./pages/Verify"));
@@ -10,7 +11,10 @@ const MyCard = lazy(() => import("./pages/MyCard"));
 const Endorse = lazy(() => import("./pages/Endorse"));
 const Events = lazy(() => import("./pages/Events"));
 const Notifications = lazy(() => import("./pages/Notifications"));
-const Officers = lazy(() => import("./pages/Officers"));
+const Consent = lazy(() => import("./pages/Consent"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Admin & Staff Pages
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminOfficers = lazy(() => import("./pages/AdminOfficers"));
 const AdminApprovals = lazy(() => import("./pages/AdminApprovals"));
@@ -20,8 +24,19 @@ const AdminAnalytics = lazy(() => import("./pages/AdminAnalytics"));
 const AdminBulkImport = lazy(() => import("./pages/AdminBulkImport"));
 const AdminPhotos = lazy(() => import("./pages/AdminPhotos"));
 const AdminPointsAward = lazy(() => import("./pages/AdminPointsAward"));
-const Consent = lazy(() => import("./pages/Consent"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const ContentStudio = lazy(() => import("./pages/ContentStudio"));
+const RetentionDashboard = lazy(() => import("./pages/RetentionDashboard"));
+
+// Staff Dashboards (now live!)
+const StaffLegal = lazy(() => import("./pages/staff/Legal"));
+const StaffInvestigation = lazy(() => import("./pages/staff/Investigation"));
+const StaffProsecution = lazy(() => import("./pages/staff/Prosecution"));
+const StaffCourt = lazy(() => import("./pages/staff/Court"));
+const StaffSuperadmin = lazy(() => import("./pages/staff/Superadmin"));
+const StaffReviewQueue = lazy(() => import("./pages/staff/ReviewQueue"));
+const StaffDash = lazy(() => import("./pages/staff/StaffDash"));
+
+// Public & Governance Pages
 const Landing = lazy(() => import("./pages/Landing"));
 const Docs = lazy(() => import("./pages/Docs"));
 const FAQ = lazy(() => import("./pages/FAQ"));
@@ -29,6 +44,9 @@ const Manifesto = lazy(() => import("./pages/Manifesto"));
 const PressGallery = lazy(() => import("./pages/PressGallery"));
 const PublicStats = lazy(() => import("./pages/PublicStats"));
 const PublicBios = lazy(() => import("./pages/PublicBios"));
+const Donations = lazy(() => import("./pages/Donations"));
+const LanguagePicker = lazy(() => import("./pages/LanguagePicker"));
+const Officers = lazy(() => import("./pages/Officers"));
 const Elections = lazy(() => import("./pages/Elections"));
 const Nominations = lazy(() => import("./pages/Nominations"));
 const Polls = lazy(() => import("./pages/Polls"));
@@ -37,20 +55,21 @@ const ConflictOfInterest = lazy(() => import("./pages/ConflictOfInterest"));
 const LeaderboardShare = lazy(() => import("./pages/LeaderboardShare"));
 const Stories = lazy(() => import("./pages/Stories"));
 const Social = lazy(() => import("./pages/Social"));
-const Rewards = lazy(() => import("./pages/Rewards"));
-const Referral = lazy(() => import("./pages/Referral"));
-const Training = lazy(() => import("./pages/Training"));
+
+// Campaign & Specialized Pages
 const FieldOps = lazy(() => import("./pages/FieldOps"));
 const Canvassing = lazy(() => import("./pages/Canvassing"));
 const PhoneBank = lazy(() => import("./pages/PhoneBank"));
 const PolicyVoting = lazy(() => import("./pages/PolicyVoting"));
 const EBallot = lazy(() => import("./pages/EBallot"));
+const Rewards = lazy(() => import("./pages/Rewards"));
+const Referral = lazy(() => import("./pages/Referral"));
+const Training = lazy(() => import("./pages/Training"));
 const LiveVideo = lazy(() => import("./pages/LiveVideo"));
 const Passkey = lazy(() => import("./pages/Passkey"));
 const SewaSelfie = lazy(() => import("./pages/SewaSelfie"));
-const ContentStudio = lazy(() => import("./pages/ContentStudio"));
-const Donations = lazy(() => import("./pages/Donations"));
-const LanguagePicker = lazy(() => import("./pages/LanguagePicker"));
+
+// Corruption Pages
 const CorrReport = lazy(() => import("./pages/corruption/Report"));
 const CorrTrack = lazy(() => import("./pages/corruption/Track"));
 const CorrWall = lazy(() => import("./pages/corruption/Wall"));
@@ -66,16 +85,24 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-bg text-muted">Loading...</div>}>
         <Routes>
+          {/* PUBLIC AUTH */}
           <Route path="/" element={<Splash />} />
           <Route path="/login" element={<Splash />} />
+
+          {/* PROTECTED APP */}
           <Route element={<Protected><AppShell /></Protected>}>
+            
+            {/* === CORE MEMBER === */}
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/my-card" element={<MyCard />} />
             <Route path="/endorse" element={<Endorse />} />
             <Route path="/events" element={<Events />} />
             <Route path="/notifications" element={<Notifications />} />
+            <Route path="/privacy/consent" element={<Consent />} />
             <Route path="/officers" element={<Officers />} />
+
+            {/* === ADMIN === */}
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/officers" element={<AdminOfficers />} />
             <Route path="/admin/approvals" element={<AdminApprovals />} />
@@ -85,7 +112,19 @@ export default function App() {
             <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
             <Route path="/admin/photos" element={<AdminPhotos />} />
             <Route path="/admin/points" element={<AdminPointsAward />} />
-            <Route path="/privacy/consent" element={<Consent />} />
+            <Route path="/admin/content-studio" element={<ContentStudio />} />
+            <Route path="/admin/retention" element={<RetentionDashboard />} />
+            
+            {/* === STAFF DASHBOARDS === */}
+            <Route path="/staff/dash" element={<StaffDash role="staff" title="Staff Dashboard" color="legal" />} />
+            <Route path="/staff/legal" element={<StaffLegal />} />
+            <Route path="/staff/investigation" element={<StaffInvestigation />} />
+            <Route path="/staff/prosecution" element={<StaffProsecution />} />
+            <Route path="/staff/court" element={<StaffCourt />} />
+            <Route path="/staff/superadmin" element={<StaffSuperadmin />} />
+            <Route path="/staff/review-queue" element={<StaffReviewQueue />} />
+
+            {/* === PUBLIC & DISCOVERY === */}
             <Route path="/landing" element={<Landing />} />
             <Route path="/docs" element={<Docs />} />
             <Route path="/faq" element={<FAQ />} />
@@ -93,6 +132,10 @@ export default function App() {
             <Route path="/press" element={<PressGallery />} />
             <Route path="/stats" element={<PublicStats />} />
             <Route path="/bios" element={<PublicBios />} />
+            <Route path="/donations" element={<Donations />} />
+            <Route path="/language" element={<LanguagePicker />} />
+
+            {/* === GOVERNANCE === */}
             <Route path="/elections" element={<Elections />} />
             <Route path="/nominations" element={<Nominations />} />
             <Route path="/polls" element={<Polls />} />
@@ -101,24 +144,32 @@ export default function App() {
             <Route path="/leaderboard" element={<LeaderboardShare />} />
             <Route path="/stories" element={<Stories />} />
             <Route path="/social" element={<Social />} />
-            <Route path="/rewards" element={<Rewards />} />
-            <Route path="/referral" element={<Referral />} />
-            <Route path="/training" element={<Training />} />
+
+            {/* === CAMPAIGN & FIELD OPS === */}
             <Route path="/field-ops" element={<FieldOps />} />
             <Route path="/canvassing" element={<Canvassing />} />
             <Route path="/phone-bank" element={<PhoneBank />} />
             <Route path="/policy-voting" element={<PolicyVoting />} />
             <Route path="/e-ballot" element={<EBallot />} />
+
+            {/* === MEMBER FEATURES === */}
+            <Route path="/rewards" element={<Rewards />} />
+            <Route path="/referral" element={<Referral />} />
+            <Route path="/training" element={<Training />} />
+
+            {/* === SPECIALIZED === */}
             <Route path="/live-video" element={<LiveVideo />} />
             <Route path="/passkey" element={<Passkey />} />
             <Route path="/sewa-selfie" element={<SewaSelfie />} />
-            <Route path="/admin/content-studio" element={<ContentStudio />} />
-            <Route path="/donations" element={<Donations />} />
-            <Route path="/language" element={<LanguagePicker />} />
+
+            {/* === CORRUPTION === */}
             <Route path="/corruption/report" element={<CorrReport />} />
             <Route path="/corruption/track" element={<CorrTrack />} />
             <Route path="/corruption/wall" element={<CorrWall />} />
+
           </Route>
+
+          {/* FALLBACK */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
