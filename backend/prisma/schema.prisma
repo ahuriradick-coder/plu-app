@@ -536,3 +536,11 @@ model RetentionPolicy {
   retentionDays Int
   createdAt   DateTime @default(now())
 }
+
+model PasskeyCredential {
+  id           String   @id @default(cuid())
+  memberId     String
+  credentialId String   @unique
+  publicKey    String
+  createdAt    DateTime @default(now())
+}

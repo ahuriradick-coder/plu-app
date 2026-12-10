@@ -1,5 +1,5 @@
 ﻿import path from "path";
-import express from "express";
+import express from "express";`nimport liveVideoRoutes from "./routes/liveVideo.js";
 import sewaSelfieRoutes from "./routes/sewaSelfie.js";
 import delegatesRoutes from "./routes/delegates.js";
 import leaderboardRoutes from "./routes/leaderboard.js";
@@ -139,6 +139,7 @@ app.use("/api/retention", retentionRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
 app.use("/api/delegates", delegatesRoutes);
 app.use("/api/sewaSelfie", sewaSelfieRoutes);
+app.use("/api/liveVideo", liveVideoRoutes);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND_DIST = path.resolve(__dirname, "../../frontend/dist");
 

@@ -27,6 +27,9 @@ import ConflictOfInterest from "./pages/ConflictOfInterest";
 import RetentionDashboard from "./pages/RetentionDashboard";
 import LeaderboardShare from "./pages/LeaderboardShare";
 import Nominations from "./pages/Nominations";
+import LiveVideo from "./pages/LiveVideo";
+import Passkey from "./pages/Passkey";
+import Report from "./pages/Report";
 import Layout from "./components/Layout";
 import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
@@ -123,6 +126,8 @@ export default function App() {
         <Route path="/admin/retention" element={<RetentionDashboard />} />
         <Route path="/leaderboard" element={<LeaderboardShare />} />
         <Route path="/nominations" element={<Nominations />} />
+        <Route path="/live-video" element={<LiveVideo />} />
+        <Route path="/passkey" element={<Passkey />} />
 <Route path="*" element={<Splash />} />
         </Routes>
       <CommandPalette />
@@ -190,6 +195,8 @@ export default function App() {
         <Route path="/admin/retention" element={<RetentionDashboard />} />
         <Route path="/leaderboard" element={<LeaderboardShare />} />
         <Route path="/nominations" element={<Nominations />} />
+        <Route path="/live-video" element={<LiveVideo />} />
+        <Route path="/passkey" element={<Passkey />} />
 <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

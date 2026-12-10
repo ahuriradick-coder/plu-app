@@ -68,7 +68,7 @@ export default function AdminAnalytics() {
   });
 
   if (loading) {
-    return (
+return (
       <div className="min-h-screen bg-ink-50 flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin text-plu-yellow mx-auto mb-2" />
@@ -77,8 +77,7 @@ export default function AdminAnalytics() {
       </div>
     );
   }
-
-  return (
+return (
     <div className="min-h-screen bg-ink-50 pb-8">
       <div className="bg-ink-900 h-16 flex items-center px-4">
         <button onClick={function() { navigate("/admin"); }} className="flex items-center gap-2 text-white">
@@ -89,7 +88,7 @@ export default function AdminAnalytics() {
       <main className="max-w-6xl mx-auto px-4 py-5 space-y-4">
         <div>
           <h1 className="text-2xl font-black text-ink-900">Analytics Dashboard</h1>
-          <p className="text-sm text-ink-500 mt-1">Real-time membership insights</p>
+<p className="text-sm text-ink-500 mt-1">Real-time membership insights</p>
         </div>
 
         {/* KPI Cards */}
