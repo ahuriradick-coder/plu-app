@@ -85,6 +85,7 @@ import docsRoutes from "./routes/docs.js";
 import notificationsRoutes from "./routes/notifications.js";
 import pointsRoutes from "./routes/points.js";
 import trainingRoutes from "./routes/training.js";
+import searchRoutes from "./routes/search.js";
 
 const app = express();
 
@@ -192,6 +193,7 @@ app.use("/api/notifications", notificationsRoutes);
 app.use("/api/docs", docsRoutes);
 app.use("/api/points", pointsRoutes);
 app.use("/api/training", trainingRoutes);
+app.use("/api/search", searchRoutes);
 
 
 // Global error handler

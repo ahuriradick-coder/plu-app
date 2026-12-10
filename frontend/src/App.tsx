@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import InstallPrompt from "./components/InstallPrompt";
 import { useAuth } from "./lib/auth";
 import Layout from "./components/Layout";
+import CommandPalette from "./components/CommandPalette";
 import Splash from "./pages/Splash";
 import LanguagePicker from "./pages/LanguagePicker";
 import { STORAGE_KEY } from "./i18n/languages";
@@ -69,6 +70,7 @@ export default function App() {
         <Routes>
           <Route path="*" element={<Splash />} />
         </Routes>
+      <CommandPalette />
       </BrowserRouter>
     );
   }
