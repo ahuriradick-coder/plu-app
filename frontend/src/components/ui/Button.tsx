@@ -4,21 +4,21 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size    = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold rounded-control transition-all duration-200 " +
-  "disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.97] hover:scale-[1.02] " +
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center gap-2 font-bold rounded-xl transition-all duration-200 " +
+  "disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.95] hover:-translate-y-0.5 " +
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black";
 
 const variants: Record<Variant, string> = {
-  primary:   "bg-accent text-[var(--plu-accent-contrast)] hover:bg-accent-hover shadow-sm hover:shadow-md",
-  secondary: "bg-surface text-text border border-border hover:bg-surface-alt hover:border-accent/40",
-  ghost:     "text-text hover:bg-surface-alt",
-  danger:    "bg-danger text-white hover:bg-danger-hover shadow-sm hover:shadow-lg hover:shadow-danger/30",
+  primary:   "bg-[var(--plu-accent)] text-black hover:bg-[var(--plu-accent-hover)] shadow-[0_4px_14px_0_rgba(255,200,0,0.39)] hover:shadow-[0_6px_20px_rgba(255,200,0,0.5)]",
+  secondary: "bg-white text-black border-2 border-[#E5E5E5] hover:border-black shadow-sm hover:shadow-md",
+  ghost:     "text-black hover:bg-[#F7F7F7]",
+  danger:    "bg-[var(--plu-danger)] text-white hover:bg-[var(--plu-danger-hover)] shadow-[0_4px_14px_0_rgba(255,0,51,0.39)] hover:shadow-[0_6px_20px_rgba(255,0,51,0.5)]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9  px-3 text-sm",
-  md: "h-11 px-5 text-[15px]",
-  lg: "h-13 px-7 text-base",
+  sm: "h-9  px-4 text-sm",
+  md: "h-11 px-6 text-[15px]",
+  lg: "h-13 px-8 text-base",
 };
 
 export const Button = forwardRef<
