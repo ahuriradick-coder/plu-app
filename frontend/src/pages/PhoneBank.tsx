@@ -13,7 +13,6 @@ export default function PhoneBank() {
 
   return (
     <div className="p-4 max-w-6xl mx-auto min-h-screen">
-      {/* HEADER & BACK BUTTON */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
           <button 
@@ -39,7 +38,6 @@ export default function PhoneBank() {
         </div>
       </div>
 
-      {/* SEARCH BAR */}
       <div className="relative mb-6">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
         <input
@@ -51,16 +49,15 @@ export default function PhoneBank() {
         />
       </div>
 
-      {/* MAIN DATA GRID */}
+      {/* MAIN DATA RENDERER */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         {filteredItems.length > 0 ? (
-          filteredItems.map((item, i) => (
-             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#FFD400] transition-colors">
-                <pre className="text-white text-sm whitespace-pre-wrap font-sans">
-                  {JSON.stringify(item, null, 2)}
-                </pre>
-             </div>
-          ))
+          filteredItems.map((item: any, i) => (
+  <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[#FFD400] transition-#FFD400s">
+    <h3 className="text-lg font-bold text-white">{item.title}</h3>
+    <p className="text-[#71767b] text-sm mt-1">{item.desc}</p>
+  </div>
+))
         ) : (
           <div className="col-span-full text-center py-12 text-[#71767b]">
             No records found matching your search.
