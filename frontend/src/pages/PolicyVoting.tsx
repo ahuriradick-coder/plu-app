@@ -1,56 +1,76 @@
 ﻿import { useState } from "react";
-import { BarChart, CheckCircle2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { BarChart, ArrowLeft, Plus, Download, Search } from "lucide-react";
 
 export default function PolicyVoting() {
-  const [inputVal, setInputVal] = useState("");
-  const [success, setSuccess] = useState(false);
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
+  const items = [{ id: 1, title: 'General Information', desc: 'This section contains standard PLU data.' }, { id: 2, title: 'Operational Guidelines', desc: 'Follow these steps to complete the action.' }, { id: 3, title: 'Compliance Note', desc: 'Ensure all fields are filled correctly.' }];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSuccess(true);
-    setTimeout(() => setSuccess(false), 3000);
-  };
+  const filteredItems = items.filter(item => 
+    (item.name || item.label || item.title || item.user || "").toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div className="p-4 max-w-4xl mx-auto">
-      <div className="flex items-center gap-3 mb-6">
-        <BarChart className="w-8 h-8" style={{ color: "#1d9bf0" }} />
-        <h1 className="text-2xl font-extrabold text-white">Policy Voting</h1>
+    <div className="p-4 max-w-6xl mx-auto min-h-screen">
+      {/* HEADER & BACK BUTTON */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => navigate(-1)} 
+            className="p-2 bg-[#16181c] rounded-full border border-[#333333] hover:bg-[#2f3336] transition-colors"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="w-5 h-5 text-white" />
+          </button>
+          <div className="flex items-center gap-2">
+            <BarChart className="w-6 h-6" style={{ color: "#1d9bf0" }} />
+            <h1 className="text-2xl font-extrabold text-white">Policy Voting</h1>
+          </div>
+        </div>
+        
+        <div className="flex gap-2">
+          <button className="px-4 py-2 bg-[#16181c] border border-[#333333] text-white rounded-full text-sm font-bold hover:bg-[#2f3336] flex items-center gap-2">
+            <Download className="w-4 h-4" /> Export
+          </button>
+          <button className="px-4 py-2 text-black rounded-full text-sm font-bold hover:opacity-90 flex items-center gap-2" style={{ backgroundColor: "#1d9bf0" }}>
+            <Plus className="w-4 h-4" /> Add New
+          </button>
+        </div>
       </div>
 
-      <div className="bg-[#16181c] border border-[#333333] p-6 rounded-2xl mb-6">
-        <p className="text-[#71767b] mb-4">
-          Welcome to the Policy Voting page. Use the form below to interact with this module.
-        </p>
+      {/* SEARCH BAR */}
+      <div className="relative mb-6">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71767b]" />
+        <input
+          type="text"
+          placeholder="Search records..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full pl-10 pr-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
+        />
+      </div>
 
-        {success && (
-          <div className="mb-4 p-3 rounded-lg bg-[#00ba7c]/20 border border-[#00ba7c]/50 flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-[#00ba7c]" />
-            <span className="text-[#00ba7c] text-sm">Action completed successfully!</span>
+      {/* MAIN DATA GRID */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        {.length > 0 ? (
+          filteredItems.map((item, i) => (
+             <div key={i} className="p-5 bg-[#16181c] rounded-xl border border-[#333333] hover:border-[] transition-colors">
+                <pre className="text-white text-sm whitespace-pre-wrap font-sans">
+                  {JSON.stringify(item, null, 2)}
+                </pre>
+             </div>
+          ))
+        ) : (
+          <div className="col-span-full text-center py-12 text-[#71767b]">
+            No records found matching your search.
           </div>
         )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-bold text-white mb-1.5">Enter Details</label>
-            <input
-              type="text"
-              required
-              value={inputVal}
-              onChange={(e) => setInputVal(e.target.value)}
-              placeholder="Type here..."
-              className="w-full px-4 py-3 bg-black border border-[#333333] rounded-lg text-white placeholder-[#666666] focus:outline-none focus:border-[]"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full py-3 text-black font-bold rounded-full transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
-            style={{ backgroundColor: "#1d9bf0" }}
-          >
-            <BarChart className="w-5 h-5" />
-            Submit to Policy Voting
-          </button>
-        </form>
+      </div>
+      
+      <div className="p-6 bg-[#16181c] border border-[#333333] rounded-2xl">
+        <h2 className="text-lg font-bold text-white mb-2">System Status</h2>
+        <p className="text-[#71767b]">All systems operational. Last sync: Just now.</p>
       </div>
     </div>
   );
