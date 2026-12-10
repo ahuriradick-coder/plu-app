@@ -1,0 +1,58 @@
+﻿@layer base {
+  :root {
+    --plu-bg:          #F7F9FC;
+    --plu-surface:     #FFFFFF;
+    --plu-surface-alt: #F1F4F9;
+    --plu-border:      #E5EAF0;
+
+    --plu-text:        #172B4D;
+    --plu-text-muted:  #475467;
+    --plu-text-subtle: #667085;
+
+    --plu-accent:      #0F766E;
+    --plu-accent-hover:#0D5F59;
+    --plu-accent-soft: #CCFBF1;
+
+    --plu-success:     #067647;
+    --plu-warning:     #B54708;
+    --plu-error:       #B42318;
+    --plu-info:        #175CD3;
+
+    --plu-yellow:      #FFD400;
+    --plu-black:       #000000;
+  }
+
+  .dark {
+    --plu-bg:          #101828;
+    --plu-surface:     #1D2939;
+    --plu-surface-alt: #253347;
+    --plu-border:      #344054;
+
+    --plu-text:        #F9FAFB;
+    --plu-text-muted:  #CBD5E1;
+    --plu-text-subtle: #94A3B8;
+
+    --plu-accent:      #5EEAD4;
+    --plu-accent-hover:#2DD4BF;
+    --plu-accent-soft: #0F2C2A;
+
+    --plu-success:     #12B76A;
+    --plu-warning:     #F79009;
+    --plu-error:       #F04438;
+    --plu-info:        #2E90FA;
+  }
+
+  html, body {
+    background-color: var(--plu-bg);
+    color: var(--plu-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    color: var(--plu-text);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
