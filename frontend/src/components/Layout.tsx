@@ -1,6 +1,8 @@
-﻿import { Outlet, useNavigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { Home, ShieldCheck, Users, Calendar, AlertTriangle, Bell, LogOut, Settings, FileText, Scale, Search } from "lucide-react";
+import DarkModeToggle from "./DarkModeToggle";
+import LangSwitch from "./LangSwitch";
 
 export default function Layout() {
   const { member, logout } = useAuth() as any;
@@ -32,6 +34,8 @@ export default function Layout() {
             <span className="absolute top-1 right-1 w-2 h-2 bg-plu-red rounded-full"></span>
           </button>
         </div>
+        <DarkModeToggle />
+        <LangSwitch />
       </header>
 
       <main className="max-w-2xl mx-auto p-4"><Outlet /></main>
