@@ -13,8 +13,11 @@ export function AppShell() {
 
   // Prevent background scrolling when menu is open
   useEffect(() => {
-    if (menuOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "unset";
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
     return () => { document.body.style.overflow = "unset"; };
   }, [menuOpen]);
 
@@ -73,7 +76,7 @@ export function AppShell() {
       </aside>
 
       {/* ================= MOBILE TOP BAR ================= */}
-      <div className="lg:hidden fixed top-0 inset-x-0 z-40 bg-surface/90 backdrop-blur-md border-b border-border h-16 px-4 flex items-center justify-between">
+      <div className="lg:hidden fixed top-0 inset-x-0 z-40 bg-surface border-b border-border h-16 px-4 flex items-center justify-between">
         <button onClick={() => navigate("/dashboard")} className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
             <ShieldCheck className="w-4 h-4 text-[var(--plu-accent)]" />
@@ -82,8 +85,8 @@ export function AppShell() {
         </button>
         <div className="flex items-center gap-3">
           <DarkModeToggle />
-          <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 rounded-xl bg-surface-alt text-text hover:bg-border transition-colors">
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <button onClick={() => setMenuOpen(true)} className="p-2 rounded-xl bg-surface-alt text-text">
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </div>
@@ -100,20 +103,20 @@ export function AppShell() {
         {primary.slice(0, 4).map(it => {
           const isActive = location.pathname === it.path;
           return (
-            <Link key={it.path} to={it.path} className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${isActive ? "text-[var(--plu-accent)]" : "text-muted hover:text-text"}`}>
+            <Link key={it.path} to={it.path} className={`flex flex-col items-center justify-center w-full h-full gap-1 ${isActive ? "text-[var(--plu-accent)]" : "text-muted"}`}>
               <it.icon className={`w-5 h-5 ${isActive ? "stroke-[2.5px]" : ""}`} />
               <span className="text-[10px] font-bold">{it.name}</span>
             </Link>
           );
         })}
-        <button onClick={() => setMenuOpen(true)} className="flex flex-col items-center justify-center w-full h-full gap-1 text-muted hover:text-text">
+        <button onClick={() => setMenuOpen(true)} className="flex flex-col items-center justify-center w-full h-full gap-1 text-muted">
           <Menu className="w-5 h-5" /><span className="text-[10px] font-bold">More</span>
         </button>
       </nav>
 
-      {/* ================= MOBILE FULL OVERLAY MENU (Solid BG) ================= */}
+      {/* ================= MOBILE FULL OVERLAY MENU (SOLID BG) ================= */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-0 z-[999] bg-surface animate-fade-in flex flex-col">
+        <div className="lg:hidden fixed inset-0 z-[999] bg-surface flex flex-col animate-fade-in">
           {/* Gradient Header */}
           <div className="h-20 px-4 flex items-center justify-between shrink-0 relative overflow-hidden" style={{ background: "var(--plu-grad-hero)" }}>
             <div className="flex items-center gap-3 relative z-10">

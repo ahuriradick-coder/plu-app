@@ -24,62 +24,43 @@ export function PageLayout({
   );
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in pb-10">
 
-      {/* ====== GRADIENT HERO HEADER (matches Dashboard) ====== */}
-      <div className="relative mb-10 rounded-2xl overflow-hidden">
-        <div
-          className="absolute inset-0 shimmer-bg"
-          style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }}
-        />
-        <div className="relative px-6 sm:px-10 py-10 sm:py-12 text-white">
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-5 h-5" />
-            <span className="text-[13px] font-semibold uppercase tracking-widest opacity-90">
-              PLU Command
-            </span>
+      {/* ====== GRADIENT HERO HEADER ====== */}
+      <div className="relative mb-8 rounded-2xl overflow-hidden">
+        <div className="absolute inset-0 shimmer-bg" style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }} />
+        <div className="relative px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 text-white">
+          
+          <div className="flex items-start gap-4 flex-1 min-w-0">
+            <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0 shadow-lg hidden sm:block">
+              {icon}
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <Sparkles className="w-4 h-4 text-white/90" />
+                <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">PLU Command</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-1">{title}</h1>
+              <p className="text-[14px] text-white/90 font-medium">
+                {filteredData.length} {filteredData.length === 1 ? "item" : "items"} available
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="flex items-start gap-4 flex-1 min-w-0">
-              <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0 shadow-lg">
-                {icon}
-              </div>
-              <div className="min-w-0">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-2 drop-shadow-sm">
-                  {title}
-                </h1>
-                <p className="text-[15px] text-white/90">
-                  <span className="font-bold">{filteredData.length}</span>{" "}
-                  {filteredData.length === 1 ? "item" : "items"} available
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <button
-                onClick={() => navigate(-1)}
-                className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm"
-              >
-                <ArrowLeft className="w-4 h-4" /> Back
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button onClick={() => navigate(-1)} className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm">
+              <ArrowLeft className="w-4 h-4" /> Back
+            </button>
+            {onExport && (
+              <button onClick={onExport} className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm">
+                <Download className="w-4 h-4" /> Export
               </button>
-              {onExport && (
-                <button
-                  onClick={onExport}
-                  className="bg-white/20 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl hover:bg-white/30 transition-all border border-white/30 flex items-center gap-2 font-semibold text-sm"
-                >
-                  <Download className="w-4 h-4" /> Export
-                </button>
-              )}
-              {onAddNew && (
-                <button
-                  onClick={onAddNew}
-                  className="bg-white text-[#FF0033] font-bold px-4 py-2.5 rounded-xl hover:bg-white/90 active:scale-95 transition-all shadow-lg flex items-center gap-2 text-sm"
-                >
-                  <Plus className="w-4 h-4" /> Add New
-                </button>
-              )}
-            </div>
+            )}
+            {onAddNew && (
+              <button onClick={onAddNew} className="bg-[#FF0033] text-white font-bold px-4 py-2.5 rounded-xl hover:bg-[#E6002E] active:scale-95 transition-all shadow-lg flex items-center gap-2 text-sm">
+                <Plus className="w-4 h-4" /> Add New
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -93,7 +74,7 @@ export function PageLayout({
             placeholder={`Search ${title.toLowerCase()}...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-12 pl-12 pr-4 bg-surface border border-border rounded-xl text-text placeholder:text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all shadow-sm"
+            className="w-full h-12 pl-12 pr-4 bg-surface border border-border rounded-xl text-text placeholder:text-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm"
           />
         </div>
       </div>
@@ -103,7 +84,7 @@ export function PageLayout({
         {filteredData.length > 0 ? (
           filteredData.map((item, index) => renderCard(item, index))
         ) : (
-          <div className="col-span-full py-16 text-center">
+          <div className="col-span-full py-16 text-center bg-surface rounded-2xl border border-border">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-alt flex items-center justify-center">
               <Search className="w-8 h-8 text-subtle" />
             </div>
