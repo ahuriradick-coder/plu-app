@@ -1,34 +1,28 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
 import { Home, Settings as SettingsIcon, Shield, Users, Menu, AlertTriangle } from "lucide-react";
 import { useRole } from "../lib/useRole";
-import { useAuth } from "../lib/auth";
 
 export default function BottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAdmin } = useRole();
-  
-  const auth = useAuth();
-  const user = auth?.user || (auth as any)?.state?.user;
 
+  // 1. Only hide on the exact Splash / Login routes
   if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
     return null;
   }
 
-  if (!user) {
-    return null;
-  }
+  // 2. We removed the `if (!user) return null;` check so it always shows inside the app!
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
     { label: "Admin", path: "/admin", icon: Shield, adminOnly: true },
     { label: "Members", path: "/members", icon: Users, adminOnly: false },
-    { label: "Report", path: "/corruption/report", icon: AlertTriangle, isRed: true }, // <--- NEW RED BUTTON
+    { label: "Report", path: "/corruption/report", icon: AlertTriangle, isRed: true },
     { label: "Settings", path: "/settings", icon: SettingsIcon },
     { label: "More", path: "#", icon: Menu, isDrawer: true }
   ];
 
-  // Filter out Admin/Members based on role, ensuring we only show 5 items max
   const visibleTabs = tabs.filter(tab => {
     if (tab.adminOnly === true) return isAdmin;
     if (tab.adminOnly === false) return !isAdmin;
