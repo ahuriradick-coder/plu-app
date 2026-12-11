@@ -26,6 +26,9 @@ export function PageHeader({
               </div>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-1">{title}</h1>
               {description && <p className="text-white/90 text-[15px] max-w-xl leading-relaxed">{description}</p>}
+              <p className="text-white/70 text-[10px] font-bold tracking-[0.2em] uppercase mt-2">
+                One God · One People · One Army
+              </p>
             </div>
           </div>
           {actions && (
@@ -38,3 +41,4 @@ export function PageHeader({
     </div>
   );
 }
+

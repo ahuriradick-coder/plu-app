@@ -360,7 +360,7 @@ export default function Splash() {
  Patriotic<br />League of<br /><span className="text-plu-yellow">Uganda</span>
  </h1>
  <p className="text-sm text-white/60 leading-relaxed max-w-xs">
- Sign in to manage your membership, verify cadres, and stay connected with the movement.
+ To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
  </p>
  </div>
 
@@ -827,6 +827,7 @@ export default function Splash() {
  </div>
 );
 }
+
 
 
 
