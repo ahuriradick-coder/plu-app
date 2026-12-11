@@ -13,6 +13,7 @@ const MyCard = lazy(() => import("./pages/MyCard"));
 const Endorse = lazy(() => import("./pages/Endorse"));
 const Events = lazy(() => import("./pages/Events"));
 const Notifications = lazy(() => import("./pages/Notifications"));
+const More = lazy(() => import("./pages/More"));
 const Consent = lazy(() => import("./pages/Consent"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -96,6 +97,7 @@ export default function App() {
             
             {/* === CORE MEMBER === */}
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/more" element={<More />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/my-card" element={<MyCard />} />
             <Route path="/endorse" element={<Endorse />} />
@@ -178,5 +180,6 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 

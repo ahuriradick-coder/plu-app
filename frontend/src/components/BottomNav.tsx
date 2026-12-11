@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router-dom";
+﻿import { useNavigate, useLocation } from "react-router-dom";
 import { Home, Wallet, Bell, User, Shield, Users, CheckSquare, BarChart3 } from "lucide-react";
 
 const Y = "#FFD400";
@@ -11,16 +11,16 @@ type NavItem = { label: string; icon: any; path: string };
 
 const USER_NAV: NavItem[] = [
   { label: "Home",    icon: Home,   path: "/dashboard" },
-  { label: "Wallet",  icon: Wallet, path: "/wallet" },
-  { label: "Alerts",  icon: Bell,   path: "/alerts" },
-  { label: "Profile", icon: User,   path: "/profile" },
+  { label: "Wallet",  icon: Wallet, path: "/my-card" },
+  { label: "Alerts",  icon: Bell,   path: "/notifications" },
+  { label: "More",    icon: User,   path: "/more" },
 ];
 
 const ADMIN_NAV: NavItem[] = [
   { label: "Admin",     icon: Shield,      path: "/admin" },
-  { label: "Members",   icon: Users,       path: "/admin/members" },
+  { label: "Members",   icon: Users,       path: "/admin" },
   { label: "Approvals", icon: CheckSquare, path: "/admin/approvals" },
-  { label: "More",      icon: BarChart3,   path: "/admin/analytics" },
+  { label: "More",      icon: BarChart3,   path: "/more" },
 ];
 
 export default function BottomNav({ variant = "user" }: { variant?: "user" | "admin" }) {
@@ -54,3 +54,4 @@ export default function BottomNav({ variant = "user" }: { variant?: "user" | "ad
     </nav>
   );
 }
+
