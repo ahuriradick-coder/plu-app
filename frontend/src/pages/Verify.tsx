@@ -41,9 +41,9 @@ export default function Verify() {
   }
 
   return (
-    <div className="max-w-md mx-auto animate-page-in">
+    <div className="mx-auto animate-page-in">
       <PageHeader title="Verification" description="Enter a PC Number or PO Number to verify." />
-      <form ref={formRef} onSubmit={search} className="flex flex-col sm:flex-row gap-3 mb-8">
+      <form ref={formRef} onSubmit={search} className="flex flex-col sm:flex-row gap-3 mb-4">
         <Input value={query} onChange={e => setQuery(e.target.value)} placeholder="PC-100001 or PO-10001" className="flex-1 font-mono uppercase h-14" required />
         <Button type="submit" disabled={busy} loading={busy} className="h-14 px-8">
           {!busy && <Search className="w-5 h-5" />} Verify
@@ -101,6 +101,8 @@ export default function Verify() {
     </div>
   );
 }
+
+
 
 
 

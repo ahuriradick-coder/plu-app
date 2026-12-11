@@ -13,10 +13,10 @@ export default function Landing() {
   ];
 
   return (
-    <div className="animate-page-in max-w-md mx-auto">
+    <div className="animate-page-in mx-auto">
       <PageHeader icon={<Home className="w-5 h-5" />} title="Welcome to PLU Mobi" description="The digital home of the Patriotic League of Uganda." />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
         {features.map((f, i) => (
           <Card key={f.title} className={`animate-stagger-${i + 1} cursor-pointer group`} onClick={() => navigate(f.path)}>
             <CardBody>
@@ -38,4 +38,6 @@ export default function Landing() {
     </div>
   );
 }
+
+
 

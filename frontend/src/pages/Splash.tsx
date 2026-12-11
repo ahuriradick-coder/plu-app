@@ -234,7 +234,7 @@ export default function Splash() {
       </div>
 
       {/* Header (Top Left Logo) */}
-      <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
+      <header className="relative z-10 w-full mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
           <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
           <div>
@@ -245,7 +245,7 @@ export default function Splash() {
       </header>
 
       {/* Main content */}
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[30vh] pb-8 flex flex-col justify-start">
+      <main className="relative z-10 flex-1 w-full mx-auto px-5 pt-[30vh] pb-8 flex flex-col justify-start">
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
@@ -265,7 +265,7 @@ export default function Splash() {
                 <img src="/plu-logo-circle.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm bg-white" />
               </div>
 
-              <div className="text-center mb-6">
+              <div className="text-center mb-4">
                 <h1 style={{ color: INK }} className="text-2xl font-black tracking-tight">Welcome back</h1>
                 <p style={{ color: MUTE }} className="text-[13px] mt-1.5">Sign in to PLU Mobi</p>
               </div>
@@ -449,5 +449,7 @@ export default function Splash() {
     </div>
   );
 }
+
+
 
 

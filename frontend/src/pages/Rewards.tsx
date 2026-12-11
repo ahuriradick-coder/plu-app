@@ -27,7 +27,7 @@ export default function Rewards() {
         description="Earn points through participation, redeem for real rewards."
       />
 
-      <Card className="mb-6 bg-gradient-to-br from-accent/5 to-surface border-accent/30">
+      <Card className="mb-4 bg-gradient-to-br from-accent/5 to-surface border-accent/30">
         <CardBody>
           <p className="text-xs uppercase font-bold text-accent tracking-wider mb-1">Available Balance</p>
           <p className="text-4xl font-extrabold text-text tabular-nums mb-4">{balance.toLocaleString()} <span className="text-lg text-muted">pts</span></p>
@@ -86,4 +86,5 @@ export default function Rewards() {
     </div>
   );
 }
+
 

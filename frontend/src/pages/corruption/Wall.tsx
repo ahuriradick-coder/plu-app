@@ -27,11 +27,11 @@ export default function CorrWall() {
   const filtered = entries.filter(e => !search || (e.trackingCode + (e.summary || "") + (e.location || "")).toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="animate-page-in max-w-md mx-auto">
+    <div className="animate-page-in mx-auto">
       <PageHeader title="Wall of Justice" description="Public record of corruption cases PLU has formally acted on." />
 
       {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <Card><CardBody><p className="text-xs text-subtle uppercase font-bold">Total</p><p className="text-2xl font-black text-text mt-1">{stats.total || 0}</p></CardBody></Card>
           <Card><CardBody><p className="text-xs text-subtle uppercase font-bold">Investigating</p><p className="text-2xl font-black text-warning mt-1">{stats.byStage?.INVESTIGATING || 0}</p></CardBody></Card>
           <Card><CardBody><p className="text-xs text-subtle uppercase font-bold">Referred</p><p className="text-2xl font-black text-info mt-1">{stats.byStage?.REFERRED || 0}</p></CardBody></Card>
@@ -78,5 +78,7 @@ export default function CorrWall() {
     </div>
   );
 }
+
+
 
 

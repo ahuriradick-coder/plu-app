@@ -20,7 +20,7 @@ export default function Training() {
         description="Learn the essentials of PLU membership and leadership."
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <Card className="card-lift animate-stagger-1"><CardBody>
           <p className="text-xs uppercase font-bold text-subtle mb-1">Total Modules</p>
           <p className="text-3xl font-extrabold text-text tabular-nums">{modules.length}</p>
@@ -82,4 +82,5 @@ export default function Training() {
     </div>
   );
 }
+
 

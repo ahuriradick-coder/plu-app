@@ -16,7 +16,7 @@ export default function ConflictOfInterest() {
   return (
     <>
       <PageHeader title="Conflict of Interest" description="Declared conflicts by officers and members." />
-      <div className="space-y-4 max-w-md mx-auto">
+      <div className="space-y-4 mx-auto">
         <Input placeholder="Search reports..." value={search} onChange={e => setSearch(e.target.value)} />
         <div className="space-y-3">
           {filtered.map(r => (
@@ -40,4 +40,5 @@ export default function ConflictOfInterest() {
     </>
   );
 }
+
 

@@ -30,7 +30,7 @@ export default function MyCard() {
   }
 
   return (
-    <div className="max-w-md mx-auto animate-page-in">
+    <div className="mx-auto animate-page-in">
       <PageHeader
         title="My Card"
         description="Your digital PLU membership card."
@@ -38,7 +38,7 @@ export default function MyCard() {
       />
 
       <div className="bg-gradient-to-br from-[#0A0A0A] via-[#1A1A1A] to-[#0A0A0A] rounded-2xl p-6 shadow-2xl border-2 border-brand-yellow/40 mb-4">
-        <div className="flex items-start justify-between mb-6">
+        <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-brand-yellow font-black text-xs tracking-widest">PATRIOTIC LEAGUE</p>
             <p className="text-brand-yellow font-black text-xs tracking-widest">OF UGANDA</p>
@@ -49,7 +49,7 @@ export default function MyCard() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-4 mb-4">
           <div className="w-16 h-16 rounded-lg bg-brand-yellow/20 flex items-center justify-center border-2 border-brand-yellow/50">
             <span className="text-brand-yellow font-black text-2xl">{user?.name?.charAt(0) || "?"}</span>
           </div>
@@ -81,4 +81,6 @@ export default function MyCard() {
     </div>
   );
 }
+
+
 

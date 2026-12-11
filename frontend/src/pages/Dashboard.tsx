@@ -61,7 +61,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 1. HERO: PLU Identity + Welcome — comes FIRST */}
       {/* ============================================================ */}
-      <div className="relative mb-8 rounded-2xl overflow-hidden">
+      <div className="relative mb-4 rounded-2xl overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
@@ -83,7 +83,7 @@ export default function Dashboard() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-sm">
             Welcome back, {firstName}
           </h1>
-          <p className="text-[15px] sm:text-base text-black/85 mb-6 max-w-md leading-relaxed font-medium">
+          <p className="text-[15px] sm:text-base text-black/85 mb-4 leading-relaxed font-medium">
             To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -108,7 +108,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       <button
         onClick={() => navigate("/admin")}
-        className="w-full mb-8 flex items-center gap-4 p-4 rounded-2xl border-2 border-[#E60012]/30 hover:border-[#E60012] hover:shadow-lg transition-all text-left group bg-[#FFE5E8]"
+        className="w-full mb-4 flex items-center gap-4 p-4 rounded-2xl border-2 border-[#E60012]/30 hover:border-[#E60012] hover:shadow-lg transition-all text-left group bg-[#FFE5E8]"
       >
         <div className="relative shrink-0">
           <div className="w-11 h-11 rounded-full bg-[#E60012] flex items-center justify-center shadow-md">
@@ -126,7 +126,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 3. MEMBERSHIP CARD + PLU STANDARD side by side */}
       {/* ============================================================ */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 mb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 mb-4">
         {/* Membership Card (2/5 width) */}
         <div className="lg:col-span-2">
           <button
@@ -138,7 +138,7 @@ export default function Dashboard() {
               <img src="/plu-logo-circle.png" alt="" className="w-40 h-40 rounded-full object-contain" />
             </div>
             <div className="relative">
-              <div className="flex items-center gap-2 mb-6">
+              <div className="flex items-center gap-2 mb-4">
                 <img src="/plu-logo-circle.png" alt="PLU" className="w-7 h-7 rounded-md" />
                 <span className="text-[#FFD400] font-black text-xs tracking-widest">PLU MEMBER</span>
               </div>
@@ -201,7 +201,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 4. STATS — 4 cards in a row */}
       {/* ============================================================ */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
         {stats.map((s, i) => (
           <div key={s.label} className={`animate-stagger-${i + 1} bg-white border border-[#E5E5E5] rounded-2xl p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all`}>
             <div className="flex items-start justify-between mb-3">
@@ -219,7 +219,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 5. QUICK ACTIONS */}
       {/* ============================================================ */}
-      <Card className="mb-8">
+      <Card className="mb-4">
         <CardBody className="p-6">
           <h3 className="text-[17px] font-bold text-black mb-4 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#FFD400]" /> Quick Actions
@@ -248,7 +248,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 6. BROADCASTS */}
       {/* ============================================================ */}
-      <div className="mb-8">
+      <div className="mb-4">
         <div className="flex items-baseline justify-between mb-4">
           <h2 className="text-xl font-black text-black flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-[#E60012]" /> National Broadcasts
@@ -294,7 +294,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 7. RECENT ACTIVITY */}
       {/* ============================================================ */}
-      <div className="mb-8">
+      <div className="mb-4">
         <h2 className="text-xl font-black text-black mb-4 flex items-center gap-2">
           <Activity className="w-5 h-5 text-[#E60012]" /> Recent Activity
         </h2>
@@ -346,5 +346,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
+
 
 

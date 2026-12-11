@@ -61,7 +61,7 @@ export default function Officers() {
         description="National, regional and district leadership of the Patriotic League of Uganda."
       />
 
-      <div className="grid grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-3 gap-3 mb-4">
         <Card><CardBody>
           <p className="text-[10px] uppercase font-bold text-subtle mb-1">National</p>
           <p className="text-2xl font-extrabold text-accent tabular-nums">{OFFICERS.filter(o => o.level === "national").length}</p>
@@ -147,4 +147,5 @@ export default function Officers() {
     </div>
   );
 }
+
 

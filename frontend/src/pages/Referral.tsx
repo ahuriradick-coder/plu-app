@@ -29,7 +29,7 @@ export default function Referral() {
         description="Invite others and earn rewards when they join."
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <Card className="card-lift animate-stagger-1">
           <CardBody>
             <p className="text-xs uppercase font-bold text-subtle mb-1">Total Referrals</p>
@@ -54,7 +54,7 @@ export default function Referral() {
         </Card>
       </div>
 
-      <Card className="mb-6">
+      <Card className="mb-4">
         <CardBody>
           <h2 className="text-sm font-bold text-text mb-3 flex items-center gap-2">
             <Share2 className="w-4 h-4 text-accent" /> Your Referral Link
@@ -99,3 +99,4 @@ export default function Referral() {
     </div>
   );
 }
+
