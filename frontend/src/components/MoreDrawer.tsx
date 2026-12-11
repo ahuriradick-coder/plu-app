@@ -114,13 +114,12 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
   }
 
   return createPortal(
-    <div
+    <>
+      <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,0.4)" }} />
+      <div
       ref={ref}
       style={{
-        position: "fixed",
-        top: 64,
-        right: 16,
-        width: "100%", maxWidth: "calc(100vw - 32px)",
+        position: "fixed", top: 64, right: 16, width: "calc(100% - 32px)", maxWidth: 380,
                 maxHeight: "calc(100vh - 80px)",
         background: "#FFFFFF",
         border: "1px solid #E5E5E5",
@@ -190,10 +189,12 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
           </details>
         ))}
       </div>
-    </div>,
+    </div>
+    </>,
     document.body
   );
 }
+
 
 
 
