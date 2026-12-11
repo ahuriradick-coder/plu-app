@@ -1,8 +1,9 @@
 ﻿import { useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { User, ChevronLeft, LogOut, Sun, Moon } from "lucide-react";
+import { User, ChevronLeft, LogOut, Sun, Moon, Menu } from "lucide-react";
 import BottomNav from "../BottomNav";
+import MoreDrawer from "../MoreDrawer";
 import DarkModeToggle from "../DarkModeToggle";
 import { useAuth } from "../../lib/auth";
 
@@ -30,6 +31,7 @@ function autoVariant(pathname: string): "user" | "admin" {
 export function PageHeader({ icon, title, description, actions, children, variant }: PageHeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = useAuth((s: any) => s.logout);
   const v = variant || autoVariant(location.pathname);
@@ -64,6 +66,14 @@ export function PageHeader({ icon, title, description, actions, children, varian
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setDrawerOpen(true)}
+              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+              style={{ background: BG }}
+              aria-label="All pages"
+            >
+              <Menu className="w-4 h-4" style={{ color: INK }} />
+            </button>
             {actions}
             <div className="relative">
               <button
@@ -99,8 +109,11 @@ export function PageHeader({ icon, title, description, actions, children, varian
         </div>
       </main>
 
+            <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <BottomNav variant={v} />
     </div>
   );
 }
+
+
 
