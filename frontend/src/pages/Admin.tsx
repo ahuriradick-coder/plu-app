@@ -80,9 +80,9 @@ export default function Admin() {
   ];
 
   if (loading) return (
-    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
+    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden">
       
-      <div className="grid grid-cols-2 gap-2 mb-4">
+      <div className="grid grid-cols-2 gap-3 w-full">
         {[1,2,3,4].map(i => (
           <Card key={i}><CardBody>
             <div className="h-3 bg-surface-alt rounded w-1/3 mb-3 animate-pulse" />
@@ -97,7 +97,7 @@ export default function Admin() {
   if (error) return (
     <Card><CardBody>
       <div className="text-center py-6">
-        <AlertCircle className="w-12 h-12 text-error mx-auto mb-3" />
+        <AlertCircle className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden" />
         <p className="text-sm text-muted mb-4">{error}</p>
         <Button onClick={() => window.location.reload()}>Retry</Button>
       </div>
@@ -105,14 +105,13 @@ export default function Admin() {
   );
 
   return (
-    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
+    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden">
       
 
       {/* ===== Quick link chips ===== */}
-      <div className="grid grid-cols-2 gap-2 mb-4">
+      <div className="grid grid-cols-2 gap-3 w-full">
         {quickLinks.map((ql, i) => (
-          <button
-            key={ql.label}
+          <button key={ql.label} style={{ minWidth: 0 }}
             onClick={() => navigate(ql.path)}
             className={`animate-stagger-${i + 1} flex items-center gap-2 p-3 bg-surface border border-border rounded-lg hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all text-left group`}
           >
@@ -120,7 +119,7 @@ export default function Admin() {
               <ql.icon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold text-text truncate">{ql.label}</p>
+              <p className="text-sm font-bold truncate">{ql.label}</p>
               <p className="text-[11px] text-subtle">Manage</p>
             </div>
           </button>
@@ -129,7 +128,7 @@ export default function Admin() {
 
       {/* ===== Stat cards with color tints ===== */}
       {stats && (
-        <div className="grid grid-cols-2 gap-2 mb-4">
+        <div className="grid grid-cols-2 gap-3 w-full">
           <Card className="relative overflow-hidden bg-gradient-to-br from-info/5 to-transparent border-info/20">
             <CardBody>
               <div className="flex items-center justify-between mb-3">
@@ -241,7 +240,7 @@ export default function Admin() {
                   {/* Info */}
                   <div className="">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <p className="text-sm font-bold text-text truncate">{m.name}</p>
+                      <p className="text-sm font-bold truncate">{m.name}</p>
                       {m.isAdmin && <Badge tone="accent">Admin</Badge>}
                       <Badge tone={statusTone(m.status)}>{m.status}</Badge>
                     </div>
@@ -285,6 +284,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 
