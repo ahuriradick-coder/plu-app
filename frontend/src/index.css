@@ -48,3 +48,21 @@ html, body { overflow-x: hidden !important; width: 100% !important; max-width: 1
 /* Admin layout safety net */
 .admin-fix-contain { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .admin-fix-contain * { min-width: 0; box-sizing: border-box; }
+
+/* Admin Page Animations */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0; /* start hidden */
+}
+
+/* Stagger delays */
+.animate-stagger-1 { animation-delay: 50ms; }
+.animate-stagger-2 { animation-delay: 100ms; }
+.animate-stagger-3 { animation-delay: 150ms; }
+.animate-stagger-4 { animation-delay: 200ms; }
+.animate-stagger-5 { animation-delay: 250ms; }
+.animate-stagger-6 { animation-delay: 300ms; }
