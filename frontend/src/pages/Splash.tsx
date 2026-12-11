@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
-import { LogIn, Eye, ArrowRight } from "lucide-react";
+import { LogIn, Eye } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -21,20 +21,19 @@ export default function Splash() {
 
   return (
     <div 
-      className="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat"
+      className="relative min-h-screen flex flex-col items-center justify-center bg-cover bg-center bg-no-repeat"
       style={{ 
-        // Using the local path that was working in your screenshot
-        backgroundImage: `url('/splash/muhoozi-bg.jpg')`, 
+        // --- THIS IS THE FIX ---
+        backgroundImage: `url('/splash/mk-portrait.jpg')`, 
         backgroundColor: "#E5E5E5" 
       }}
     >
       
-      {/* Main Login Card - Exact match to the screenshot */}
-      <div className="relative z-10 w-full max-w-[420px] p-4">
+      {/* Main Login Card */}
+      <div className="relative z-10 w-full max-w-[420px] p-4 mb-10">
         
         <div className="bg-white rounded-[24px] shadow-2xl p-8 flex flex-col items-center">
           
-          {/* Logo */}
           <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-16 h-16 rounded-full mb-4 shadow-sm" />
           
           <h1 className="text-[28px] font-black text-gray-900 mb-1">Welcome back</h1>
@@ -42,7 +41,6 @@ export default function Splash() {
 
           <form onSubmit={handleLogin} className="w-full flex flex-col gap-5">
             
-            {/* Phone Input */}
             <div>
               <label className="block text-[13px] font-bold text-gray-900 tracking-wide mb-2 uppercase">Phone or PC Number</label>
               <input
@@ -54,7 +52,6 @@ export default function Splash() {
               />
             </div>
 
-            {/* PIN Input */}
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">6-Digit PIN</label>
@@ -79,13 +76,11 @@ export default function Splash() {
               </div>
             </div>
 
-            {/* Keep me signed in */}
             <div className="flex items-center gap-2 mt-1">
               <input type="checkbox" id="keep" className="w-5 h-5 rounded border-gray-300 text-[#E5B800] focus:ring-[#E5B800]" />
               <label htmlFor="keep" className="text-[15px] text-gray-600">Keep me signed in</label>
             </div>
 
-            {/* Sign In Button */}
             <button
               type="submit"
               className="w-full mt-2 bg-[#E5B800] text-black font-black text-[16px] py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-[#d4a700] transition-colors shadow-sm tracking-wide"
@@ -94,7 +89,6 @@ export default function Splash() {
               SIGN IN
             </button>
 
-            {/* Create Account Link */}
             <div className="text-center mt-3">
               <p className="text-[15px] text-gray-600">
                 New to PLU? <button type="button" onClick={() => alert("Registration coming soon")} className="text-gray-900 font-bold hover:underline">Create account →</button>
