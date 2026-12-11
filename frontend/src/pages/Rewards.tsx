@@ -35,7 +35,7 @@ export default function Rewards() {
         </CardBody>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <Card>
           <CardBody>
             <h2 className="text-sm font-bold text-text mb-4 flex items-center gap-2">
@@ -86,3 +86,4 @@ export default function Rewards() {
     </div>
   );
 }
+

@@ -45,7 +45,7 @@ export default function Notifications() {
                     </div>
                     <h3 className="font-bold text-text">{item.title}</h3>
                   </div>
-                  <div className="flex flex-col items-end gap-1 shrink-0">
+                  <div className="flex flex-col items-end gap-2 shrink-0">
                     <span className="text-xs text-subtle">{item.time}</span>
                     {!item.read && <Badge tone="info">New</Badge>}
                   </div>
@@ -59,4 +59,5 @@ export default function Notifications() {
     </div>
   );
 }
+
 

@@ -104,7 +104,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
       </header>
 
       <main className="flex-1 w-full">
-        <div className="max-w-md mx-auto px-4 pt-4 pb-24">
+        <div className="max-w-md mx-auto px-4 pt-4 pb-28">
           {children}
         </div>
       </main>
@@ -114,6 +114,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
     </div>
   );
 }
+
 
 
 

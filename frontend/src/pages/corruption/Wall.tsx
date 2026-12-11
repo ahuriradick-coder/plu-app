@@ -63,8 +63,8 @@ export default function CorrWall() {
               <h3 className="font-bold text-text">{e.category?.replace(/_/g, " ") || "Corruption case"}</h3>
               {e.summary && <p className="text-sm text-muted mt-1 line-clamp-3">{e.summary}</p>}
               <div className="flex flex-wrap gap-3 text-xs text-subtle pt-2 border-t border-border mt-2">
-                {e.location && <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{e.location}</span>}
-                {e.closedAt && <span className="flex items-center gap-1"><FileText className="w-3 h-3" />{new Date(e.closedAt).toLocaleDateString("en-GB")}</span>}
+                {e.location && <span className="flex items-center gap-2"><MapPin className="w-3 h-3" />{e.location}</span>}
+                {e.closedAt && <span className="flex items-center gap-2"><FileText className="w-3 h-3" />{new Date(e.closedAt).toLocaleDateString("en-GB")}</span>}
               </div>
             </CardBody>
           </Card>
@@ -72,10 +72,11 @@ export default function CorrWall() {
       </div>
 
       <div className="flex gap-2 mt-4">
-        <a href="/corruption/report" className="flex-1 py-2.5 bg-error text-white rounded-control text-sm font-bold text-center hover:opacity-90 flex items-center justify-center gap-1">Report <ArrowRight className="w-4 h-4" /></a>
+        <a href="/corruption/report" className="flex-1 py-2.5 bg-error text-white rounded-control text-sm font-bold text-center hover:opacity-90 flex items-center justify-center gap-2">Report <ArrowRight className="w-4 h-4" /></a>
         <a href="/corruption/track" className="flex-1 py-2.5 border border-border text-text rounded-control text-sm font-bold text-center hover:bg-surface-alt">Track Report</a>
       </div>
     </div>
   );
 }
+
 

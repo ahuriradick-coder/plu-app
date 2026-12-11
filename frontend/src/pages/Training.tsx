@@ -54,7 +54,7 @@ export default function Training() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-text">{m.title}</h3>
-                    <p className="text-xs text-muted flex items-center gap-1 mt-1">
+                    <p className="text-xs text-muted flex items-center gap-2 mt-1">
                       <Clock className="w-3 h-3" /> {m.duration}
                     </p>
                   </div>
@@ -82,3 +82,4 @@ export default function Training() {
     </div>
   );
 }
+

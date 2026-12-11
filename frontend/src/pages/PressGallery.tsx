@@ -23,7 +23,7 @@ export default function PressGallery() {
             </div>
             <h3 className="text-lg font-bold text-text mb-2">{item.title}</h3>
             <div className="flex justify-between items-center text-sm text-muted">
-              <span className="flex items-center gap-1"><Calendar className="w-4 h-4" /> {item.date}</span>
+              <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {item.date}</span>
               <span className="text-info font-bold">{item.photos} Photos</span>
             </div>
           </CardBody>
@@ -32,4 +32,5 @@ export default function PressGallery() {
     />
   );
 }
+
 

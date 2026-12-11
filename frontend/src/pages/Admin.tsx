@@ -249,7 +249,7 @@ export default function Admin() {
                       <span className="font-mono font-semibold text-muted">{m.pcNumber}</span>
                       {m.phone && <><span className="opacity-40">·</span><span>{m.phone}</span></>}
                       <span className="opacity-40">·</span>
-                      <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{m.location}</span>
+                      <span className="flex items-center gap-2"><MapPin className="w-3 h-3" />{m.location}</span>
                     </div>
                   </div>
 
@@ -285,6 +285,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 

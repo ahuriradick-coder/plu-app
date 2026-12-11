@@ -81,7 +81,7 @@ export default function Verify() {
                 <div className="grid grid-cols-2 gap-3 text-sm pt-4 border-t border-border">
                   {result.member.role && <div><p className="text-subtle">Role</p><p className="font-bold text-text">{result.member.role}</p></div>}
                   {result.member.region && <div><p className="text-subtle">Region</p><p className="font-bold text-text">{result.member.region}</p></div>}
-                  {result.member.location && <div><p className="text-subtle flex items-center gap-1"><MapPin className="w-3 h-3" /> Location</p><p className="font-bold text-text">{result.member.location}</p></div>}
+                  {result.member.location && <div><p className="text-subtle flex items-center gap-2"><MapPin className="w-3 h-3" /> Location</p><p className="font-bold text-text">{result.member.location}</p></div>}
                 </div>
               </div>
             )}
@@ -101,6 +101,7 @@ export default function Verify() {
     </div>
   );
 }
+
 
 
 

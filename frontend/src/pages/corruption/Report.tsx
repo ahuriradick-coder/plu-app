@@ -73,7 +73,7 @@ export default function CorrReport() {
             </div>
           </div>
           <div className="bg-warning/10 border border-warning/30 rounded-card p-3 text-xs text-warning text-left">
-            <p className="font-bold mb-1 flex items-center gap-1"><Shield className="w-4 h-4" /> IMPORTANT</p>
+            <p className="font-bold mb-1 flex items-center gap-2"><Shield className="w-4 h-4" /> IMPORTANT</p>
             <ul className="list-disc pl-4 space-y-1">
               <li>Write this code down or take a screenshot</li>
               <li>We cannot recover it if lost</li>
@@ -176,4 +176,5 @@ export default function CorrReport() {
     </div>
   );
 }
+
 

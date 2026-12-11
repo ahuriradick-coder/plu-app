@@ -133,7 +133,7 @@ export default function Officers() {
                       <p className="text-sm text-muted mb-1">{o.role}</p>
                       <div className="flex items-center gap-3 text-xs text-subtle flex-wrap">
                         <span className="font-mono">{o.poNumber}</span>
-                        <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {o.district}, {o.region}</span>
+                        <span className="flex items-center gap-2"><MapPin className="w-3 h-3" /> {o.district}, {o.region}</span>
                       </div>
                     </div>
                     <ChevronRight className="w-5 h-5 text-subtle group-hover:text-accent transition-colors shrink-0" />
@@ -147,3 +147,4 @@ export default function Officers() {
     </div>
   );
 }
+

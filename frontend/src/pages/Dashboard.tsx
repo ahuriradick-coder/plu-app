@@ -126,7 +126,7 @@ export default function Dashboard() {
       {/* ============================================================ */}
       {/* 3. MEMBERSHIP CARD + PLU STANDARD side by side */}
       {/* ============================================================ */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 mb-8">
         {/* Membership Card (2/5 width) */}
         <div className="lg:col-span-2">
           <button
@@ -149,7 +149,7 @@ export default function Dashboard() {
                   <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">PC Number</p>
                   <p className="text-[#FFD400] font-mono font-semibold text-base">{pcNumber}</p>
                 </div>
-                <div className="flex items-center gap-1 text-[#FFD400] text-[13px] font-semibold group-hover:gap-2 transition-all">
+                <div className="flex items-center gap-2 text-[#FFD400] text-[13px] font-semibold group-hover:gap-2 transition-all">
                   View <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function Dashboard() {
 
               <button
                 onClick={() => navigate("/manifesto")}
-                className="w-full text-center text-[11px] font-bold text-[#E60012] hover:underline flex items-center justify-center gap-1"
+                className="w-full text-center text-[11px] font-bold text-[#E60012] hover:underline flex items-center justify-center gap-2"
               >
                 See all 10 Core Values <ArrowRight className="w-3 h-3" />
               </button>
@@ -253,7 +253,7 @@ export default function Dashboard() {
           <h2 className="text-xl font-black text-black flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-[#E60012]" /> National Broadcasts
           </h2>
-          <button className="text-[14px] font-bold text-[#E60012] hover:underline flex items-center gap-1">
+          <button className="text-[14px] font-bold text-[#E60012] hover:underline flex items-center gap-2">
             View all <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -270,7 +270,7 @@ export default function Dashboard() {
               </div>
               <h3 className="text-base font-black text-black mb-2 group-hover:text-[#E5B800]">National Membership Drive Phase 2</h3>
               <p className="text-[13px] text-black/70 leading-relaxed mb-3 line-clamp-2">All Regional Coordinators must submit weekly registration numbers.</p>
-              <div className="flex items-center gap-1 text-[13px] font-bold text-[#E5B800]">Read directive <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
+              <div className="flex items-center gap-2 text-[13px] font-bold text-[#E5B800]">Read directive <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
             </div>
           </button>
           <button
@@ -285,7 +285,7 @@ export default function Dashboard() {
               </div>
               <h3 className="text-base font-black text-black mb-2 group-hover:text-[#E60012]">Election Integrity Measures</h3>
               <p className="text-[13px] text-black/70 leading-relaxed mb-3 line-clamp-2">New task force deployed to Eastern region.</p>
-              <div className="flex items-center gap-1 text-[13px] font-bold text-[#E60012]">Reporting tool <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
+              <div className="flex items-center gap-2 text-[13px] font-bold text-[#E60012]">Reporting tool <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
             </div>
           </button>
         </div>
@@ -346,4 +346,5 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 

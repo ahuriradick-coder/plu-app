@@ -45,7 +45,7 @@ export default function Endorse() {
               </div>
               <h3 className="text-lg font-bold text-text group-hover:text-accent transition-colors">{item.name}</h3>
               <p className="text-accent text-sm font-semibold mb-3">{item.role}</p>
-              <div className="flex items-center gap-1 text-sm text-muted mb-4">
+              <div className="flex items-center gap-2 text-sm text-muted mb-4">
                 <TrendingUp className="w-4 h-4 text-success" />
                 <span className="font-bold text-text tabular-nums">{item.endorsements.toLocaleString()}</span>
                 <span>endorsements</span>
@@ -66,3 +66,4 @@ export default function Endorse() {
     </div>
   );
 }
+

@@ -24,7 +24,7 @@ export default function LiveVideo() {
                 <Video className={"w-6 h-6 " + (item.status === "Live" ? "text-error" : "text-subtle")} />
               </div>
               {item.status === "Live" && (
-                <span className="flex items-center gap-1 px-2 py-1 rounded text-xs font-bold bg-error text-white animate-pulse">
+                <span className="flex items-center gap-2 px-2 py-1 rounded text-xs font-bold bg-error text-white animate-pulse">
                   <span className="w-2 h-2 rounded-full bg-white"></span> LIVE
                 </span>
               )}
@@ -43,3 +43,4 @@ export default function LiveVideo() {
     />
   );
 }
+
