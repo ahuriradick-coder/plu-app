@@ -15,6 +15,7 @@ const R = "#E60012";
 const INK = "#111111";
 const MUTE = "#666666";
 const BORDER = "#E5E5E5";
+const BG = "#F7F7F7";
 const SURF = "#FFFFFF";
 
 export default function Splash() {
@@ -23,7 +24,6 @@ export default function Splash() {
   const login = useAuth((s: any) => s.login);
   const verifyMfa = useAuth((s: any) => s.verifyMfa);
 
-  // Auth state
   const [view, setView] = useState<"login"|"mfa"|"forgot"|"reset"|"register"|"success">("login");
   const [modal, setModal] = useState<null|"privacy"|"terms"|"support">(null);
   const [identifier, setIdentifier] = useState("");
@@ -35,10 +35,8 @@ export default function Splash() {
   const [success, setSuccess] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Register state
   const [regName, setRegName] = useState("");
   const [regPhone, setRegPhone] = useState("");
-  const [regEmail, setRegEmail] = useState("");
   const [regPin, setRegPin] = useState("");
   const [regShowPin, setRegShowPin] = useState(false);
   const [regSex, setRegSex] = useState<"MALE"|"FEMALE"|"">("");
@@ -48,13 +46,10 @@ export default function Splash() {
   const [regLocation, setRegLocation] = useState("");
   const [regSubCounty, setRegSubCounty] = useState("");
   const [regVillage, setRegVillage] = useState("");
-  const [regCountry, setRegCountry] = useState("");
   const [regDiaspora, setRegDiaspora] = useState<DiasporaLocation>({ countryCode: "", city: "", regionState: "", postalCode: "", streetAddress: "", originDistrict: "", emergencyName: "", emergencyPhone: "" });
-  const [regIdentity, setRegIdentity] = useState("");
   const [regConsent, setRegConsent] = useState(false);
   const [regSuccessPc, setRegSuccessPc] = useState("");
 
-  // MFA / Reset
   const [mfaToken, setMfaToken] = useState("");
   const [mfaCode, setMfaCode] = useState("");
   const [resetToken, setResetToken] = useState("");
@@ -73,16 +68,15 @@ export default function Splash() {
     const status = err?.response?.status;
     const msg = err?.response?.data?.error || err?.response?.data?.message;
     if (msg) return msg;
-    if (!err?.response || err?.code === "ERR_NETWORK") return t("auth.errors.network");
-    if (status === 429) return t("auth.errors.rateLimit");
-    if (status === 401) return t("auth.errors.invalidCredentials");
-    return "Something went wrong (" + (status || "network") + ").";
+    if (!err?.response || err?.code === "ERR_NETWORK") return "Network error.";
+    if (status === 429) return "Too many attempts. Try again later.";
+    if (status === 401) return "Invalid credentials.";
+    return "Something went wrong.";
   }
 
   function validateLogin(): boolean {
     const fe: {[k:string]:string} = {};
     if (!identifier.trim()) fe.identifier = "Enter your phone or PC number";
-    else if (identifier.includes("@") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) fe.identifier = "Invalid email";
     if (!pin) fe.pin = "Enter your PIN";
     else if (!/^\d{6}$/.test(pin)) fe.pin = "PIN must be 6 digits";
     setFieldError(fe);
@@ -99,7 +93,10 @@ export default function Splash() {
       if (/^\d+$/.test(finalId.replace(/\s/g, "")) && !finalId.startsWith("+")) finalId = "+256" + finalId.replace(/\s/g, "");
       const r = await login(finalId, pin, rememberMe);
       if (r.mfaRequired) { setMfaToken(r.mfaToken!); setView("mfa"); }
-      else routeAfterLogin(r.member);
+      else {
+        if (r.member?.isAdmin) navigate("/admin");
+        else navigate("/dashboard");
+      }
     } catch (err: any) { setError(explainError(err)); }
     finally { setBusy(false); }
   }
@@ -107,15 +104,12 @@ export default function Splash() {
   async function submitMfa(e: React.FormEvent) {
     e.preventDefault();
     setError(""); setBusy(true);
-    try { const r = await verifyMfa(mfaToken, mfaCode, rememberMe); routeAfterLogin(r.member); }
-    catch (err: any) { setError(explainError(err)); }
+    try {
+      const r = await verifyMfa(mfaToken, mfaCode, rememberMe);
+      if (r.member?.isAdmin) navigate("/admin");
+      else navigate("/dashboard");
+    } catch (err: any) { setError(explainError(err)); }
     finally { setBusy(false); }
-  }
-
-  function routeAfterLogin(member: any) {
-    if (member?.isAdmin) navigate("/admin");
-    else if (member?.isReviewer) navigate("/review");
-    else navigate("/dashboard");
   }
 
   async function submitForgot(e: React.FormEvent) {
@@ -138,21 +132,12 @@ export default function Splash() {
     e.preventDefault();
     setError(""); setSuccess("");
     const fe: {[k:string]:string} = {};
-    if (!regName.trim() || regName.trim().length < 2) fe.regName = "Enter your full name";
-    else if (regName.trim().length > 80) fe.regName = "Name is too long";
-    const phoneDigits = regPhone.replace(/\D/g, "");
+    if (!regName.trim()) fe.regName = "Enter your full name";
     if (!regPhone.trim()) fe.regPhone = "Enter your phone number";
-    else if (phoneDigits.length < 9) fe.regPhone = "Phone must be at least 9 digits";
-    else if (phoneDigits.length > 12) fe.regPhone = "Phone is too long";
-    if (!regPin || !/^\d{6}$/.test(regPin)) fe.regPin = "PIN must be exactly 6 digits";
+    if (!regPin || !/^\d{6}$/.test(regPin)) fe.regPin = "PIN must be 6 digits";
     if (!regSex) fe.regSex = "Select your sex";
     if (!regAge || Number(regAge) < 16) fe.regAge = "You must be 16 or older";
-    if (regPathway === "UGANDA") {
-      if (!regLocation.trim()) fe.regLocation = "District is required";
-      if (!regSubCounty.trim()) fe.regSubCounty = "Sub-county is required";
-      if (!regVillage.trim()) fe.regVillage = "Village is required";
-    }
-    if (regPathway === "DIASPORA" && !regCountry.trim()) fe.regCountry = "Country required";
+    if (regPathway === "UGANDA" && !regLocation.trim()) fe.regLocation = "District is required";
     if (!regConsent) fe.regConsent = "Please accept Terms and Privacy";
     
     setFieldError(fe);
@@ -164,20 +149,18 @@ export default function Splash() {
       const fd = new FormData();
       fd.append("name", regName.trim());
       fd.append("phone", phone);
-      if (regEmail.trim()) fd.append("email", regEmail.trim());
       fd.append("pin", regPin);
       fd.append("pathway", regPathway);
       if (regLocationObj.region) fd.append("region", regLocationObj.region);
       if (regLocationObj.county) fd.append("county", regLocationObj.county);
       if (regLocationObj.parish) fd.append("parish", regLocationObj.parish);
-      if (regLocation.trim()) fd.append("location", regLocationObj.district);
-      if (regLocationObj.subCounty.trim()) fd.append("subCounty", regLocationObj.subCounty.trim());
-      if (regLocationObj.village.trim()) fd.append("village", regLocationObj.village.trim());
+      if (regLocationObj.district) fd.append("location", regLocationObj.district);
+      if (regLocationObj.subCounty) fd.append("subCounty", regLocationObj.subCounty);
+      if (regLocationObj.village) fd.append("village", regLocationObj.village);
       if (regDiaspora.countryCode) fd.append("country", regDiaspora.countryCode);
       if (regDiaspora.city) fd.append("location", regDiaspora.city);
       if (regSex) fd.append("sex", regSex);
       fd.append("age", String(Number(regAge)));
-      if (regIdentity.trim()) fd.append("identityNumber", regIdentity.trim());
       fd.append("consent", "true");
       
       const r = await fetch(api("/auth/register"), { method: "POST", body: fd });
@@ -194,40 +177,28 @@ export default function Splash() {
   }
 
   const inputStyle = (err?: string) => ({
-    background: "#FFFFFF",
+    background: BG,
     border: `1.5px solid ${err ? R : BORDER}`,
     color: INK,
   });
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col overflow-hidden" style={{ background: "#F7F7F7", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="min-h-screen w-full flex flex-col" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       
-      {/* BACKGROUND IMAGE LAYER */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/60 z-10" /> {/* Dark overlay for readability */}
-        <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top" />
-      </div>
-
-      {/* HEADER */}
-      <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
+      <header className="w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
           <div style={{ background: Y }} className="w-9 h-9 rounded-full flex items-center justify-center shadow">
             <span style={{ color: INK }} className="text-[10px] font-black tracking-tight">PLU</span>
           </div>
           <div>
-            <p style={{ color: "#FFFFFF" }} className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md">PLU Mobi</p>
-            <p style={{ color: "#E5E5E5" }} className="text-[10px] mt-0.5 drop-shadow-md">v3.0 Secure</p>
+            <p style={{ color: INK }} className="text-[11px] font-black tracking-wider uppercase leading-none">PLU Mobi</p>
+            <p style={{ color: MUTE }} className="text-[10px] mt-0.5">v3.0 Secure</p>
           </div>
-        </div>
-        <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-white/20 border border-white/30 backdrop-blur-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-400 drop-shadow-md">Online</span>
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pb-8 flex flex-col justify-center">
-        <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
+      <main className="flex-1 w-full max-w-md mx-auto px-5 pb-8 flex flex-col justify-center">
+        <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-xl">
 
           {(view === "login" || view === "mfa" || view === "forgot" || view === "reset") && (
             <div className="text-center mb-6">
@@ -242,62 +213,47 @@ export default function Splash() {
               </h1>
               <p style={{ color: MUTE }} className="text-[13px] mt-1.5">
                 {view === "login" && "Sign in to PLU Mobi"}
-                {view === "mfa" && "Enter the 6-digit code from your authenticator app."}
-                {view === "forgot" && "Enter your phone or email and we'll send a reset code."}
-                {view === "reset" && "Paste the code from your email, then choose a new 6-digit PIN."}
+                {view === "mfa" && "Enter the 6-digit code."}
+                {view === "forgot" && "Enter your phone or email."}
+                {view === "reset" && "Paste the code and choose a new PIN."}
               </p>
             </div>
           )}
 
           {error && (
-            <div role="alert" className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
+            <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
           {success && (
-            <div role="status" className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#DCFCE7", border: "1px solid #86EFAC", color: "#166534" }}>
+            <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#DCFCE7", border: "1px solid #86EFAC", color: "#166534" }}>
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{success}</span>
             </div>
           )}
 
-          {/* LOGIN */}
           {view === "login" && (
-            <form onSubmit={submitLogin} className="space-y-4" noValidate>
+            <form onSubmit={submitLogin} className="space-y-4">
               <div>
-                <label htmlFor="identifier" style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone or PC Number</label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none" style={{ color: MUTE }} />
-                  <input id="identifier" ref={firstRef} type="text"
-                    value={identifier}
-                    onChange={e => { setIdentifier(e.target.value); setFieldError(f => ({ ...f, identifier: "" })); }}
-                    placeholder="e.g. 0779… or PC-001"
-                    className="w-full h-14 pl-12 pr-10 rounded-xl text-[15px] outline-none transition-all"
-                    style={inputStyle(fieldError.identifier)} />
-                  {identifier && (
-                    <button type="button" onClick={() => setIdentifier("")} aria-label="Clear" className="absolute right-3 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
+                <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone or PC Number</label>
+                <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="e.g. 0779… or PC-001"
+                  className="w-full h-14 px-4 rounded-xl text-[15px] outline-none transition-all"
+                  style={inputStyle(fieldError.identifier)} />
                 {fieldError.identifier && <p className="text-[11px] mt-1.5 font-medium" style={{ color: R }}>{fieldError.identifier}</p>}
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="pin" style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest">6-Digit PIN</label>
-                  <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[11px] font-bold hover:opacity-70" style={{ color: INK }}>Forgot PIN?</button>
+                  <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest">6-Digit PIN</label>
+                  <button type="button" onClick={() => setView("forgot")} className="text-[11px] font-bold hover:opacity-70" style={{ color: INK }}>Forgot PIN?</button>
                 </div>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none" style={{ color: MUTE }} />
-                  <input id="pin" type={showPin ? "text" : "password"} inputMode="numeric" maxLength={6}
-                    value={pin}
-                    onChange={e => { setPin(e.target.value.replace(/\D/g, "").slice(0, 6)); setFieldError(f => ({ ...f, pin: "" })); }}
-                    placeholder="••••••"
-                    className="w-full h-14 pl-12 pr-12 rounded-xl font-mono tracking-[0.3em] text-lg outline-none transition-all"
+                  <input type={showPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={pin}
+                    onChange={e => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="••••••"
+                    className="w-full h-14 px-4 pr-12 rounded-xl font-mono tracking-[0.3em] text-lg outline-none"
                     style={inputStyle(fieldError.pin)} />
-                  <button type="button" onClick={() => setShowPin(!showPin)} aria-label={showPin ? "Hide PIN" : "Show PIN"} className="absolute right-4 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
+                  <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-4 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
                     {showPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
@@ -305,16 +261,12 @@ export default function Splash() {
               </div>
 
               <label className="flex items-center gap-2 cursor-pointer select-none w-fit">
-                <div className="relative flex items-center justify-center w-4 h-4 rounded border" style={{ borderColor: BORDER, background: SURF }}>
-                  <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
-                  <div className="w-2 h-2 rounded-sm opacity-0 peer-checked:opacity-100 transition-opacity" style={{ background: INK }} />
-                </div>
+                <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} className="w-4 h-4 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500" />
                 <span className="text-[12px]" style={{ color: MUTE }}>Keep me signed in</span>
               </label>
 
-              <button type="submit" disabled={busy}
-                style={{ background: Y, color: INK }}
-                className="w-full h-14 mt-1 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md">
+              <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
+                className="w-full h-14 mt-1 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
                 {busy ? "Signing in…" : "Sign In"}
               </button>
@@ -322,8 +274,7 @@ export default function Splash() {
               <div className="text-center pt-3 mt-1 border-t" style={{ borderColor: BORDER }}>
                 <p className="text-[13px]" style={{ color: MUTE }}>
                   New to PLU?{" "}
-                  <button type="button" onClick={() => { setView("register"); setError(""); setSuccess(""); setFieldError({}); }}
-                    className="font-bold hover:opacity-70 inline-flex items-center gap-1" style={{ color: INK }}>
+                  <button type="button" onClick={() => setView("register")} className="font-bold hover:opacity-70 inline-flex items-center gap-1" style={{ color: INK }}>
                     Create account <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </p>
@@ -331,105 +282,79 @@ export default function Splash() {
             </form>
           )}
 
-          {/* REGISTER */}
           {view === "register" && (
-            <form onSubmit={submitRegister} className="space-y-4" noValidate>
+            <form onSubmit={submitRegister} className="space-y-4">
               <div className="flex items-center justify-between mb-2">
                 <h2 style={{ color: INK }} className="text-xl font-black">Create Account</h2>
-                <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); setFieldError({}); }} className="text-xs flex items-center gap-1" style={{ color: MUTE }}>
+                <button type="button" onClick={() => setView("login")} className="text-xs flex items-center gap-1" style={{ color: MUTE }}>
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
-              </div>
-              
-              <div className="flex gap-1.5 mb-4">
-                <div className="h-1 flex-1 rounded-full" style={{ background: Y }} />
-                <div className="h-1 flex-1 rounded-full" style={{ background: BORDER }} />
-                <div className="h-1 flex-1 rounded-full" style={{ background: BORDER }} />
               </div>
 
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Full Name</label>
-                <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder="Your full name" required
-                  className="w-full h-14 px-4 rounded-xl text-sm outline-none"
-                  style={inputStyle(fieldError.regName)} />
+                <input type="text" value={regName} onChange={e => setRegName(e.target.value)} placeholder="Your full name"
+                  className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regName)} />
                 {fieldError.regName && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regName}</p>}
               </div>
 
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone Number</label>
-                <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099" required
-                  className="w-full h-14 px-4 rounded-xl text-sm outline-none"
-                  style={inputStyle(fieldError.regPhone)} />
+                <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099"
+                  className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regPhone)} />
                 {fieldError.regPhone && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regPhone}</p>}
               </div>
 
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">6-Digit PIN</label>
-                <div className="relative">
-                  <input type={regShowPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={regPin}
-                    onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN" required
-                    className="w-full h-14 px-4 pr-12 rounded-xl font-mono tracking-widest outline-none"
-                    style={inputStyle(fieldError.regPin)} />
-                  <button type="button" onClick={() => setRegShowPin(!regShowPin)} className="absolute right-4 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
-                    {regShowPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
+                <input type={regShowPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={regPin}
+                  onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN"
+                  className="w-full h-14 px-4 rounded-xl font-mono tracking-widest outline-none" style={inputStyle(fieldError.regPin)} />
                 {fieldError.regPin && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regPin}</p>}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Sex</label>
-                  <div className="relative">
-                    <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
-                      className="w-full h-14 px-3 rounded-xl text-sm outline-none appearance-none"
-                      style={inputStyle(fieldError.regSex)}>
-                      <option value="">Select</option>
-                      <option value="MALE">Male</option>
-                      <option value="FEMALE">Female</option>
-                    </select>
-                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: MUTE }} />
-                  </div>
+                  <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
+                    className="w-full h-14 px-3 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regSex)}>
+                    <option value="">Select</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                  </select>
                 </div>
                 <div>
                   <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Age</label>
-                  <input type="number" value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18" min="16" max="120"
-                    className="w-full h-14 px-4 rounded-xl text-sm outline-none"
-                    style={inputStyle(fieldError.regAge)} />
+                  <input type="number" value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18"
+                    className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regAge)} />
                 </div>
               </div>
 
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Pathway</label>
-                <div className="grid grid-cols-2 gap-2 p-1 rounded-xl" style={{ background: "#F7F7F7", border: `1.5px solid ${BORDER}` }}>
-                  <button type="button" onClick={() => setRegPathway("UGANDA")}
-                    className="py-2.5 rounded-lg text-sm font-bold transition-all"
+                <div className="grid grid-cols-2 gap-2 p-1 rounded-xl" style={{ background: BG, border: `1.5px solid ${BORDER}` }}>
+                  <button type="button" onClick={() => setRegPathway("UGANDA")} className="py-2.5 rounded-lg text-sm font-bold transition-all"
                     style={{ background: regPathway === "UGANDA" ? Y : "transparent", color: INK }}>Uganda</button>
-                  <button type="button" onClick={() => setRegPathway("DIASPORA")}
-                    className="py-2.5 rounded-lg text-sm font-bold transition-all"
+                  <button type="button" onClick={() => setRegPathway("DIASPORA")} className="py-2.5 rounded-lg text-sm font-bold transition-all"
                     style={{ background: regPathway === "DIASPORA" ? Y : "transparent", color: INK }}>Diaspora</button>
                 </div>
               </div>
 
               {regPathway === "UGANDA" ? (
-                <UgandaLocationSelect value={regLocationObj} onChange={setRegLocationObj} errors={{ region: fieldError.regLocation, district: fieldError.regLocation, subCounty: fieldError.regSubCounty, village: fieldError.regVillage }} />
+                <UgandaLocationSelect value={regLocationObj} onChange={setRegLocationObj} errors={{}} />
               ) : (
                 <DiasporaLocationSelect value={regDiaspora} onChange={setRegDiaspora} />
               )}
 
               <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1">
-                <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border" style={{ borderColor: BORDER, background: SURF }}>
-                  <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
-                  <div className="w-2.5 h-2.5 rounded-sm opacity-0 peer-checked:opacity-100 transition-opacity" style={{ background: INK }} />
-                </div>
+                <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)} className="w-5 h-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500 mt-0.5" />
                 <span className="text-[13px] leading-snug" style={{ color: MUTE }}>
-                  I agree to the <button type="button" onClick={() => setModal("terms")} className="font-medium underline" style={{ color: INK }}>Terms</button> and <button type="button" onClick={() => setModal("privacy")} className="font-medium underline" style={{ color: INK }}>Privacy Policy</button>
+                  I agree to the Terms and Privacy Policy
                 </span>
               </label>
               {fieldError.regConsent && <p className="text-[11px]" style={{ color: R }}>{fieldError.regConsent}</p>}
 
-              <button type="submit" disabled={busy}
-                style={{ background: Y, color: INK }}
+              <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
                 className="w-full h-14 mt-2 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <User className="w-5 h-5" />}
                 {busy ? "Creating…" : "Create Account"}
@@ -437,141 +362,81 @@ export default function Splash() {
             </form>
           )}
 
-          {/* SUCCESS */}
           {view === "success" && (
-            <div className="space-y-4">
-              <div className="text-center pt-4">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4" style={{ background: "#DCFCE7" }}>
-                  <CheckCircle2 className="w-10 h-10" style={{ color: "#16A34A" }} />
-                </div>
-                <h2 style={{ color: INK }} className="text-2xl font-black mb-1">Account Created</h2>
-                <p className="text-sm" style={{ color: MUTE }}>Welcome to PLU Mobi</p>
+            <div className="space-y-4 text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4" style={{ background: "#DCFCE7" }}>
+                <CheckCircle2 className="w-10 h-10" style={{ color: "#16A34A" }} />
               </div>
-
+              <h2 style={{ color: INK }} className="text-2xl font-black mb-1">Account Created</h2>
+              <p className="text-sm" style={{ color: MUTE }}>Welcome to PLU Mobi</p>
               {regSuccessPc && (
-                <div className="p-5 rounded-xl text-center" style={{ background: "#FFF8E1", border: `1.5px solid ${Y}` }}>
+                <div className="p-5 rounded-xl mt-4" style={{ background: "#FFF8E1", border: `1.5px solid ${Y}` }}>
                   <p className="text-[10px] uppercase tracking-widest font-bold mb-1" style={{ color: "#7A6300" }}>Your PC Number</p>
                   <p className="text-3xl font-black font-mono tracking-wider" style={{ color: INK }}>{regSuccessPc}</p>
-                  <p className="text-[10px] mt-2" style={{ color: MUTE }}>Save this - it is your permanent member ID</p>
                 </div>
               )}
-
-              <button type="button" onClick={() => navigate("/dashboard")}
-                style={{ background: Y, color: INK }}
-                className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all shadow-md">
-                Continue to Dashboard <ArrowRight className="w-5 h-5" />
+              <button type="button" onClick={() => navigate("/dashboard")} style={{ background: Y, color: INK }}
+                className="w-full h-14 mt-6 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all shadow-md">
+                Continue <ArrowRight className="w-5 h-5" />
               </button>
             </div>
           )}
 
-          {/* MFA */}
           {view === "mfa" && (
-            <form onSubmit={submitMfa} className="space-y-4" noValidate>
+            <form onSubmit={submitMfa} className="space-y-4">
               <input ref={mfaRef} type="text" inputMode="numeric" maxLength={8} value={mfaCode}
                 onChange={e => setMfaCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))}
-                placeholder="000000"
-                className="w-full h-14 px-4 rounded-xl text-center tracking-[0.5em] font-mono text-xl outline-none"
-                style={inputStyle()} required />
-              <button type="submit" disabled={busy || mfaCode.length < 6}
-                style={{ background: Y, color: INK }}
+                placeholder="000000" className="w-full h-14 px-4 rounded-xl text-center tracking-[0.5em] font-mono text-xl outline-none" style={inputStyle()} required />
+              <button type="submit" disabled={busy || mfaCode.length < 6} style={{ background: Y, color: INK }}
                 className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <ShieldCheck className="w-5 h-5" />}
-                {busy ? "Verifying…" : "Verify"}
+                Verify
               </button>
-              <button type="button" onClick={() => { setView("login"); setMfaCode(""); setMfaToken(""); setError(""); }}
-                className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
+              <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
               </button>
             </form>
           )}
 
-          {/* FORGOT */}
           {view === "forgot" && (
-            <form onSubmit={submitForgot} className="space-y-4" noValidate>
-              <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email" maxLength={50} required
-                className="w-full h-14 px-4 rounded-xl text-[15px] outline-none"
-                style={inputStyle()} />
-              <button type="submit" disabled={busy}
-                style={{ background: Y, color: INK }}
+            <form onSubmit={submitForgot} className="space-y-4">
+              <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email"
+                className="w-full h-14 px-4 rounded-xl text-[15px] outline-none" style={inputStyle()} required />
+              <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
                 className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Mail className="w-5 h-5" />}
-                {busy ? "Sending…" : "Send Reset Code"}
+                Send Reset Code
               </button>
-              <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
-                className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
+              <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
               </button>
             </form>
           )}
 
-          {/* RESET */}
           {view === "reset" && (
-            <form onSubmit={submitReset} className="space-y-4" noValidate>
-              <input type="text" value={resetToken} onChange={e => setResetToken(e.target.value.trim())} placeholder="Reset code" required
-                className="w-full h-12 px-4 rounded-xl text-sm outline-none"
-                style={inputStyle()} />
-              <div className="relative">
-                <input type={showNewPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={newPin}
-                  onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="New 6-digit PIN" required
-                  className="w-full h-14 px-4 pr-12 rounded-xl font-mono tracking-widest text-lg outline-none"
-                  style={inputStyle()} />
-                <button type="button" onClick={() => setShowNewPin(!showNewPin)} className="absolute right-4 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
-                  {showNewPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-              <button type="submit" disabled={busy || newPin.length !== 6 || !resetToken}
-                style={{ background: Y, color: INK }}
+            <form onSubmit={submitReset} className="space-y-4">
+              <input type="text" value={resetToken} onChange={e => setResetToken(e.target.value.trim())} placeholder="Reset code"
+                className="w-full h-12 px-4 rounded-xl text-sm outline-none" style={inputStyle()} required />
+              <input type={showNewPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={newPin}
+                onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="New 6-digit PIN"
+                className="w-full h-14 px-4 rounded-xl font-mono tracking-widest text-lg outline-none" style={inputStyle()} required />
+              <button type="submit" disabled={busy || newPin.length !== 6 || !resetToken} style={{ background: Y, color: INK }}
                 className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
-                {busy ? "Updating…" : "Set New PIN"}
+                Set New PIN
               </button>
-              <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
-                className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
+              <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
               </button>
             </form>
           )}
 
-          {view === "login" && (
-            <div className="mt-6 flex items-center justify-center gap-4 text-[11px] font-medium flex-wrap" style={{ color: MUTE }}>
-              <button type="button" onClick={() => setModal("privacy")} className="hover:underline">Privacy</button>
-              <span className="w-1 h-1 rounded-full" style={{ background: BORDER }} />
-              <button type="button" onClick={() => setModal("terms")} className="hover:underline">Terms</button>
-              <span className="w-1 h-1 rounded-full" style={{ background: BORDER }} />
-              <button type="button" onClick={() => setModal("support")} className="hover:underline">Support</button>
-            </div>
-          )}
         </div>
-
-        {view === "login" && (
-          <p className="text-center text-[10px] mt-4 tracking-wider uppercase font-medium" style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(0,0,0,0.8)" }}>
-            2026 Patriotic League of Uganda
-          </p>
-        )}
+        
+        <p className="text-center text-[10px] mt-6 tracking-wider uppercase font-medium" style={{ color: MUTE }}>
+          2026 Patriotic League of Uganda
+        </p>
       </main>
-
-      {modal && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/60 p-4" onClick={() => setModal(null)}>
-          <div onClick={e => e.stopPropagation()} style={{ background: SURF }} className="rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl">
-            <div style={{ borderColor: BORDER }} className="sticky top-0 bg-white border-b px-5 py-3 flex items-center justify-between">
-              <h2 style={{ color: INK }} className="text-base font-bold capitalize">{modal}</h2>
-              <button aria-label="Close" onClick={() => setModal(null)} className="p-2 rounded-lg hover:bg-gray-100">
-                <X className="w-4 h-4" style={{ color: MUTE }} />
-              </button>
-            </div>
-            <div style={{ color: MUTE }} className="px-5 py-4 text-sm leading-relaxed whitespace-pre-line">
-              {modal === "privacy" && "The Patriotic League of Uganda (PLU) collects your name, phone, email, and location to maintain the membership register..."}
-              {modal === "terms" && "By joining PLU Mobi you agree to: (1) provide accurate information; (2) maintain the confidentiality of your 6-digit PIN..."}
-              {modal === "support" && "For help with registration, PIN reset, or membership verification, email support@plu-mobi.test."}
-            </div>
-            <div style={{ borderColor: BORDER }} className="px-5 py-3 border-t">
-              <button onClick={() => setModal(null)} style={{ background: Y, color: INK }} className="w-full py-2.5 font-bold text-sm rounded-lg hover:brightness-95 transition min-h-[44px]">
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
