@@ -2,10 +2,9 @@
 import { api } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth, requestReset, confirmReset } from "../lib/auth";
-import { useTranslation } from "react-i18next";
 import UgandaLocationSelect, { type UgandaLocation } from "../components/UgandaLocationSelect";
 import DiasporaLocationSelect, { type DiasporaLocation } from "../components/DiasporaLocationSelect";
-import { LogIn, Loader2, Eye, EyeOff, ShieldCheck, User, Lock, Mail, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, ChevronDown } from "lucide-react";
+import { LogIn, Loader2, Eye, EyeOff, ShieldCheck, User, Lock, Mail, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 
 const Y = "#FFD400";
 const R = "#E60012";
@@ -38,9 +37,6 @@ export default function Splash() {
   const [regAge, setRegAge] = useState("");
   const [regPathway, setRegPathway] = useState<"UGANDA"|"DIASPORA">("UGANDA");
   const [regLocationObj, setRegLocationObj] = useState<UgandaLocation>({ region: "", district: "", county: "", subCounty: "", parish: "", village: "" });
-  const [regLocation, setRegLocation] = useState("");
-  const [regSubCounty, setRegSubCounty] = useState("");
-  const [regVillage, setRegVillage] = useState("");
   const [regDiaspora, setRegDiaspora] = useState<DiasporaLocation>({ countryCode: "", city: "", regionState: "", postalCode: "", streetAddress: "", originDistrict: "", emergencyName: "", emergencyPhone: "" });
   const [regConsent, setRegConsent] = useState(false);
   const [regSuccessPc, setRegSuccessPc] = useState("");
@@ -129,7 +125,7 @@ export default function Splash() {
     if (!regPin || !/^\d{6}$/.test(regPin)) fe.regPin = "PIN must be 6 digits";
     if (!regSex) fe.regSex = "Select your sex";
     if (!regAge || Number(regAge) < 16) fe.regAge = "You must be 16 or older";
-    if (regPathway === "UGANDA" && !regLocation.trim()) fe.regLocation = "District is required";
+    if (regPathway === "UGANDA" && !regLocationObj.district) fe.regLocation = "District is required";
     if (!regConsent) fe.regConsent = "Please accept Terms and Privacy";
     
     setFieldError(fe);
@@ -177,26 +173,30 @@ export default function Splash() {
   return (
     <div className="relative min-h-screen w-full flex flex-col overflow-hidden" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       
-      {/* ANIMATED BACKGROUND */}
+      {/* Animated background image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-black/50 z-10" />
+        <div className="absolute inset-0 bg-black/30 z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F7F7F7]/90 z-10" />
         <style>{`
-          @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.1) translate(-1%, -1%); } }
+          @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.08) translate(0, -1%); } }
           .animate-ken-burns { animation: kenBurns 30s ease-out infinite alternate; }
         `}</style>
         <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top animate-ken-burns" />
       </div>
 
+      {/* Header with lion logo */}
       <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
-          <img src="/plu-logo.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/20" />
+        <div className="flex items-center gap-2.5">
+          <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
+          <div>
             <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
             <p className="text-[10px] mt-0.5 drop-shadow-md text-white/80">v3.0 Secure</p>
           </div>
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[280px] pb-8 flex flex-col justify-start">
+      {/* Main content — pushed down by 280px so face is visible */}
+      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[280px] pb-8 flex flex-col">
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
@@ -397,8 +397,3 @@ export default function Splash() {
     </div>
   );
 }
-
-
-
-
-
