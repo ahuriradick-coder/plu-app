@@ -5,10 +5,7 @@ import { useAuth, requestReset, confirmReset } from "../lib/auth";
 import { useTranslation } from "react-i18next";
 import UgandaLocationSelect, { type UgandaLocation } from "../components/UgandaLocationSelect";
 import DiasporaLocationSelect, { type DiasporaLocation } from "../components/DiasporaLocationSelect";
-import {
-  LogIn, Loader2, Eye, EyeOff, ShieldCheck, User, Lock, Mail,
-  ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Globe, ChevronDown, X,
-} from "lucide-react";
+import { LogIn, Loader2, Eye, EyeOff, ShieldCheck, User, Lock, Mail, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, ChevronDown } from "lucide-react";
 
 const Y = "#FFD400";
 const R = "#E60012";
@@ -19,13 +16,11 @@ const BG = "#F7F7F7";
 const SURF = "#FFFFFF";
 
 export default function Splash() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const login = useAuth((s: any) => s.login);
   const verifyMfa = useAuth((s: any) => s.verifyMfa);
 
   const [view, setView] = useState<"login"|"mfa"|"forgot"|"reset"|"register"|"success">("login");
-  const [modal, setModal] = useState<null|"privacy"|"terms"|"support">(null);
   const [identifier, setIdentifier] = useState("");
   const [pin, setPin] = useState("");
   const [showPin, setShowPin] = useState(false);
@@ -69,24 +64,21 @@ export default function Splash() {
     const msg = err?.response?.data?.error || err?.response?.data?.message;
     if (msg) return msg;
     if (!err?.response || err?.code === "ERR_NETWORK") return "Network error.";
-    if (status === 429) return "Too many attempts. Try again later.";
+    if (status === 429) return "Too many attempts.";
     if (status === 401) return "Invalid credentials.";
     return "Something went wrong.";
-  }
-
-  function validateLogin(): boolean {
-    const fe: {[k:string]:string} = {};
-    if (!identifier.trim()) fe.identifier = "Enter your phone or PC number";
-    if (!pin) fe.pin = "Enter your PIN";
-    else if (!/^\d{6}$/.test(pin)) fe.pin = "PIN must be 6 digits";
-    setFieldError(fe);
-    return Object.keys(fe).length === 0;
   }
 
   async function submitLogin(e: React.FormEvent) {
     e.preventDefault();
     setError(""); setSuccess("");
-    if (!validateLogin()) return;
+    const fe: {[k:string]:string} = {};
+    if (!identifier.trim()) fe.identifier = "Enter your phone or PC number";
+    if (!pin) fe.pin = "Enter your PIN";
+    else if (!/^\d{6}$/.test(pin)) fe.pin = "PIN must be 6 digits";
+    setFieldError(fe);
+    if (Object.keys(fe).length) return;
+
     setBusy(true);
     try {
       let finalId = identifier.trim();
@@ -115,7 +107,7 @@ export default function Splash() {
   async function submitForgot(e: React.FormEvent) {
     e.preventDefault();
     setError(""); setSuccess(""); setBusy(true);
-    try { await requestReset(identifier); setSuccess("Reset code sent. Check your email."); setView("reset"); }
+    try { await requestReset(identifier); setSuccess("Reset code sent."); setView("reset"); }
     catch (err: any) { setError(explainError(err)); }
     finally { setBusy(false); }
   }
@@ -185,18 +177,13 @@ export default function Splash() {
   return (
     <div className="relative min-h-screen w-full flex flex-col overflow-hidden" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       
-      {/* BACKGROUND IMAGE LAYER WITH KEN BURNS ANIMATION */}
+      {/* ANIMATED BACKGROUND */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 bg-black/50 z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F7F7F7]/90 z-10" />
         <style>{`
-          @keyframes kenBurns { 
-            0% { transform: scale(1) translate(0, 0); } 
-            100% { transform: scale(1.1) translate(-1%, -1%); } 
-          }
-          .animate-ken-burns { 
-            animation: kenBurns 30s ease-out infinite alternate; 
-          }
+          @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.1) translate(-1%, -1%); } }
+          .animate-ken-burns { animation: kenBurns 30s ease-out infinite alternate; }
         `}</style>
         <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top animate-ken-burns" />
       </div>
@@ -215,84 +202,59 @@ export default function Splash() {
 
       <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pb-8 flex flex-col justify-center">
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
-
-          {(view === "login" || view === "mfa" || view === "forgot" || view === "reset") && (
-            <div className="text-center mb-6">
-              <div style={{ background: Y }} className="inline-flex w-14 h-14 rounded-full items-center justify-center shadow mb-3">
-                <ShieldCheck className="w-7 h-7" style={{ color: INK }} />
-              </div>
-              <h1 style={{ color: INK }} className="text-2xl font-black tracking-tight">
-                {view === "login" && "Welcome back"}
-                {view === "mfa" && "Two-factor check"}
-                {view === "forgot" && "Reset your PIN"}
-                {view === "reset" && "Enter reset code"}
-              </h1>
-              <p style={{ color: MUTE }} className="text-[13px] mt-1.5">
-                {view === "login" && "Sign in to PLU Mobi"}
-                {view === "mfa" && "Enter the 6-digit code."}
-                {view === "forgot" && "Enter your phone or email."}
-                {view === "reset" && "Paste the code and choose a new PIN."}
-              </p>
-            </div>
-          )}
-
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /><span>{error}</span>
             </div>
           )}
           {success && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#DCFCE7", border: "1px solid #86EFAC", color: "#166534" }}>
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{success}</span>
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" /><span>{success}</span>
             </div>
           )}
 
           {view === "login" && (
             <form onSubmit={submitLogin} className="space-y-4">
+              <div className="text-center mb-6">
+                <div style={{ background: Y }} className="inline-flex w-14 h-14 rounded-full items-center justify-center shadow mb-3">
+                  <ShieldCheck className="w-7 h-7" style={{ color: INK }} />
+                </div>
+                <h1 style={{ color: INK }} className="text-2xl font-black tracking-tight">Welcome back</h1>
+                <p style={{ color: MUTE }} className="text-[13px] mt-1.5">Sign in to PLU Mobi</p>
+              </div>
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone or PC Number</label>
                 <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="e.g. 0779… or PC-001"
-                  className="w-full h-14 px-4 rounded-xl text-[15px] outline-none transition-all"
-                  style={inputStyle(fieldError.identifier)} />
-                {fieldError.identifier && <p className="text-[11px] mt-1.5 font-medium" style={{ color: R }}>{fieldError.identifier}</p>}
+                  className="w-full h-14 px-4 rounded-xl text-[15px] outline-none transition-all" style={inputStyle(fieldError.identifier)} />
+                {fieldError.identifier && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.identifier}</p>}
               </div>
-
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest">6-Digit PIN</label>
-                  <button type="button" onClick={() => setView("forgot")} className="text-[11px] font-bold hover:opacity-70" style={{ color: INK }}>Forgot PIN?</button>
+                  <button type="button" onClick={() => setView("forgot")} className="text-[11px] font-bold" style={{ color: INK }}>Forgot PIN?</button>
                 </div>
                 <div className="relative">
                   <input type={showPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={pin}
                     onChange={e => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="••••••"
-                    className="w-full h-14 px-4 pr-12 rounded-xl font-mono tracking-[0.3em] text-lg outline-none"
-                    style={inputStyle(fieldError.pin)} />
+                    className="w-full h-14 px-4 pr-12 rounded-xl font-mono tracking-[0.3em] text-lg outline-none" style={inputStyle(fieldError.pin)} />
                   <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-4 top-1/2 -translate-y-1/2 p-1" style={{ color: MUTE }}>
                     {showPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
-                {fieldError.pin && <p className="text-[11px] mt-1.5 font-medium" style={{ color: R }}>{fieldError.pin}</p>}
+                {fieldError.pin && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.pin}</p>}
               </div>
-
               <label className="flex items-center gap-2 cursor-pointer select-none w-fit">
                 <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} className="w-4 h-4 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500" />
                 <span className="text-[12px]" style={{ color: MUTE }}>Keep me signed in</span>
               </label>
-
               <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
                 className="w-full h-14 mt-1 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
                 {busy ? "Signing in…" : "Sign In"}
               </button>
-
               <div className="text-center pt-3 mt-1 border-t" style={{ borderColor: BORDER }}>
                 <p className="text-[13px]" style={{ color: MUTE }}>
-                  New to PLU?{" "}
-                  <button type="button" onClick={() => setView("register")} className="font-bold hover:opacity-70 inline-flex items-center gap-1" style={{ color: INK }}>
-                    Create account <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  New to PLU? <button type="button" onClick={() => setView("register")} className="font-bold" style={{ color: INK }}>Create account →</button>
                 </p>
               </div>
             </form>
@@ -306,21 +268,18 @@ export default function Splash() {
                   <ArrowLeft className="w-4 h-4" /> Back
                 </button>
               </div>
-
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Full Name</label>
                 <input type="text" value={regName} onChange={e => setRegName(e.target.value)} placeholder="Your full name"
                   className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regName)} />
                 {fieldError.regName && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regName}</p>}
               </div>
-
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone Number</label>
                 <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099"
                   className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regPhone)} />
                 {fieldError.regPhone && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regPhone}</p>}
               </div>
-
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">6-Digit PIN</label>
                 <input type={regShowPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={regPin}
@@ -328,15 +287,12 @@ export default function Splash() {
                   className="w-full h-14 px-4 rounded-xl font-mono tracking-widest outline-none" style={inputStyle(fieldError.regPin)} />
                 {fieldError.regPin && <p className="text-[11px] mt-1.5" style={{ color: R }}>{fieldError.regPin}</p>}
               </div>
-
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Sex</label>
                   <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
                     className="w-full h-14 px-3 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regSex)}>
-                    <option value="">Select</option>
-                    <option value="MALE">Male</option>
-                    <option value="FEMALE">Female</option>
+                    <option value="">Select</option><option value="MALE">Male</option><option value="FEMALE">Female</option>
                   </select>
                 </div>
                 <div>
@@ -345,7 +301,6 @@ export default function Splash() {
                     className="w-full h-14 px-4 rounded-xl text-sm outline-none" style={inputStyle(fieldError.regAge)} />
                 </div>
               </div>
-
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Pathway</label>
                 <div className="grid grid-cols-2 gap-2 p-1 rounded-xl" style={{ background: BG, border: `1.5px solid ${BORDER}` }}>
@@ -355,21 +310,16 @@ export default function Splash() {
                     style={{ background: regPathway === "DIASPORA" ? Y : "transparent", color: INK }}>Diaspora</button>
                 </div>
               </div>
-
               {regPathway === "UGANDA" ? (
                 <UgandaLocationSelect value={regLocationObj} onChange={setRegLocationObj} errors={{}} />
               ) : (
                 <DiasporaLocationSelect value={regDiaspora} onChange={setRegDiaspora} />
               )}
-
               <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1">
                 <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)} className="w-5 h-5 rounded border-gray-300 text-yellow-500 focus:ring-yellow-500 mt-0.5" />
-                <span className="text-[13px] leading-snug" style={{ color: MUTE }}>
-                  I agree to the Terms and Privacy Policy
-                </span>
+                <span className="text-[13px] leading-snug" style={{ color: MUTE }}>I agree to the Terms and Privacy Policy</span>
               </label>
               {fieldError.regConsent && <p className="text-[11px]" style={{ color: R }}>{fieldError.regConsent}</p>}
-
               <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
                 className="w-full h-14 mt-2 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
                 {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <User className="w-5 h-5" />}
@@ -392,7 +342,7 @@ export default function Splash() {
                 </div>
               )}
               <button type="button" onClick={() => navigate("/dashboard")} style={{ background: Y, color: INK }}
-                className="w-full h-14 mt-6 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] transition-all shadow-md">
+                className="w-full h-14 mt-6 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 transition-all shadow-md">
                 Continue <ArrowRight className="w-5 h-5" />
               </button>
             </div>
@@ -404,9 +354,8 @@ export default function Splash() {
                 onChange={e => setMfaCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))}
                 placeholder="000000" className="w-full h-14 px-4 rounded-xl text-center tracking-[0.5em] font-mono text-xl outline-none" style={inputStyle()} required />
               <button type="submit" disabled={busy || mfaCode.length < 6} style={{ background: Y, color: INK }}
-                className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
-                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <ShieldCheck className="w-5 h-5" />}
-                Verify
+                className="w-full h-14 font-black rounded-xl flex items-center justify-center gap-2 hover:brightness-95 disabled:opacity-50 transition-all shadow-md">
+                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <ShieldCheck className="w-5 h-5" />} Verify
               </button>
               <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
@@ -419,9 +368,8 @@ export default function Splash() {
               <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email"
                 className="w-full h-14 px-4 rounded-xl text-[15px] outline-none" style={inputStyle()} required />
               <button type="submit" disabled={busy} style={{ background: Y, color: INK }}
-                className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
-                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Mail className="w-5 h-5" />}
-                Send Reset Code
+                className="w-full h-14 font-black rounded-xl flex items-center justify-center gap-2 hover:brightness-95 disabled:opacity-50 transition-all shadow-md">
+                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <Mail className="w-5 h-5" />} Send Reset Code
               </button>
               <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
@@ -437,18 +385,15 @@ export default function Splash() {
                 onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="New 6-digit PIN"
                 className="w-full h-14 px-4 rounded-xl font-mono tracking-widest text-lg outline-none" style={inputStyle()} required />
               <button type="submit" disabled={busy || newPin.length !== 6 || !resetToken} style={{ background: Y, color: INK }}
-                className="w-full h-14 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.98] disabled:opacity-50 transition-all shadow-md">
-                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
-                Set New PIN
+                className="w-full h-14 font-black rounded-xl flex items-center justify-center gap-2 hover:brightness-95 disabled:opacity-50 transition-all shadow-md">
+                {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />} Set New PIN
               </button>
               <button type="button" onClick={() => setView("login")} className="w-full text-xs flex items-center justify-center gap-1 py-2" style={{ color: MUTE }}>
                 <ArrowLeft className="w-3 h-3" /> Back to sign in
               </button>
             </form>
           )}
-
         </div>
-        
         <p className="text-center text-[10px] mt-6 tracking-wider uppercase font-medium text-white drop-shadow-md">
           2026 Patriotic League of Uganda
         </p>
