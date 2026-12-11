@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { useAuth } from "./lib/auth";
+import { RequireRole } from "./components/RequireRole";
 
 // Core Pages
 const Splash = lazy(() => import("./pages/Splash"));
@@ -103,17 +104,17 @@ export default function App() {
             <Route path="/officers" element={<Officers />} />
 
             {/* === ADMIN === */}
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/admin/officers" element={<AdminOfficers />} />
-            <Route path="/admin/approvals" element={<AdminApprovals />} />
-            <Route path="/admin/events" element={<AdminEvents />} />
-            <Route path="/admin/alerts" element={<AdminAlerts />} />
-            <Route path="/admin/analytics" element={<AdminAnalytics />} />
-            <Route path="/admin/bulk-import" element={<AdminBulkImport />} />
-            <Route path="/admin/photos" element={<AdminPhotos />} />
-            <Route path="/admin/points" element={<AdminPointsAward />} />
-            <Route path="/admin/content-studio" element={<ContentStudio />} />
-            <Route path="/admin/retention" element={<RetentionDashboard />} />
+            <Route path="/admin" element={<RequireRole allowedRoles={["admin"]}><Admin /></RequireRole>} />
+            <Route path="/admin/officers" element={<RequireRole allowedRoles={["admin"]}><AdminOfficers /></RequireRole>} />
+            <Route path="/admin/approvals" element={<RequireRole allowedRoles={["admin"]}><AdminApprovals /></RequireRole>} />
+            <Route path="/admin/events" element={<RequireRole allowedRoles={["admin"]}><AdminEvents /></RequireRole>} />
+            <Route path="/admin/alerts" element={<RequireRole allowedRoles={["admin"]}><AdminAlerts /></RequireRole>} />
+            <Route path="/admin/analytics" element={<RequireRole allowedRoles={["admin"]}><AdminAnalytics /></RequireRole>} />
+            <Route path="/admin/bulk-import" element={<RequireRole allowedRoles={["admin"]}><AdminBulkImport /></RequireRole>} />
+            <Route path="/admin/photos" element={<RequireRole allowedRoles={["admin"]}><AdminPhotos /></RequireRole>} />
+            <Route path="/admin/points" element={<RequireRole allowedRoles={["admin"]}><AdminPointsAward /></RequireRole>} />
+            <Route path="/admin/content-studio" element={<RequireRole allowedRoles={["admin"]}><ContentStudio /></RequireRole>} />
+            <Route path="/admin/retention" element={<RequireRole allowedRoles={["admin"]}><RetentionDashboard /></RequireRole>} />
             
             {/* === STAFF DASHBOARDS === */}
             <Route path="/staff/dash" element={<StaffDash role="staff" title="Staff Dashboard" color="legal" />} />
@@ -176,3 +177,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
