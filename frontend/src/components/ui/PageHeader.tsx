@@ -1,7 +1,7 @@
 ﻿import {  useState , useEffect } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { User, ChevronLeft, LogOut, Menu } from "lucide-react";
+import { User, ChevronLeft, LogOut, Menu, Bell } from "lucide-react";
 
 import MoreDrawer from "../MoreDrawer";
 import DarkModeToggle from "../DarkModeToggle";
@@ -40,6 +40,8 @@ export function PageHeader({
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showNotifs, setShowNotifs] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(3);
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = useAuth((s: any) => s.logout);
   const v = variant || autoVariant(location.pathname);
@@ -79,7 +81,47 @@ export function PageHeader({
                 <div style={{ position: "absolute", right: 0, top: 44, background: "white", border: "1px solid #E5E5E5", borderRadius: 12, boxShadow: "0 10px 25px rgba(0,0,0,0.15)", overflow: "hidden", width: 176, zIndex: 50 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 12px", borderBottom: "1px solid #F0F0F0" }}>
                     <span style={{ fontSize: 12, fontWeight: 700, color: "#666" }}>Theme</span>
-                    <DarkModeToggle />
+                    
+        <div className="relative">
+          <button 
+            onClick={() => setShowNotifs(!showNotifs)}
+            className="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          >
+            <Bell className="w-5 h-5 text-gray-700 dark:text-gray-200" />
+            {unreadCount > 0 && (
+              <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 border-2 border-white dark:border-gray-900 rounded-full"></span>
+            )}
+          </button>
+          
+          {/* Notification Dropdown */}
+          {showNotifs && (
+            <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50 animate-fade-in-up">
+              <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-700">
+                <h3 className="font-bold text-sm">Notifications</h3>
+                <button onClick={() => setUnreadCount(0)} className="text-xs text-blue-500 font-bold hover:underline">Mark all read</button>
+              </div>
+              <div className="max-h-[300px] overflow-y-auto">
+                <div className="p-4 border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer" onClick={() => setUnreadCount(0)}>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">New directive from National Office</p>
+                  <p className="text-xs text-gray-500 mt-1">Posted 2 hours ago</p>
+                </div>
+                <div className="p-4 border-b border-gray-50 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer" onClick={() => setUnreadCount(0)}>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">You earned 50 points</p>
+                  <p className="text-xs text-gray-500 mt-1">Community Cleanup approved</p>
+                </div>
+                <div className="p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer" onClick={() => setUnreadCount(0)}>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">New Officer Appointed</p>
+                  <p className="text-xs text-gray-500 mt-1">Okot Michael - Northern Region</p>
+                </div>
+              </div>
+              <div className="p-3 bg-gray-50 dark:bg-gray-900/50 text-center">
+                <button className="text-xs font-bold text-gray-500 hover:text-gray-900 dark:hover:text-white">View All Notifications</button>
+              </div>
+            </div>
+          )}
+        </div>
+    
+        <DarkModeToggle />
                   </div>
                   <button onClick={() => { setMenuOpen(false); logout && logout(); navigate("/"); }} style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", fontSize: 14, fontWeight: 700, color: "#dc2626", background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
                     <LogOut style={{ width: 16, height: 16 }} /> Sign out
