@@ -1,11 +1,26 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
 import { Home, Wallet, Shield, Users, CheckSquare, Menu } from "lucide-react";
 import { useRole } from "../lib/useRole";
+import { useAuth } from "../lib/auth";
 
 export default function BottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAdmin } = useRole();
+  
+  // Safely check auth state (handles Zustand, Context, or standard state)
+  const auth = useAuth();
+  const user = auth?.user || (auth as any)?.state?.user;
+
+  // 1. ABSOLUTE HIDE: If we are on the root path (Splash/Login), NEVER render.
+  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
+    return null;
+  }
+
+  // 2. ABSOLUTE HIDE: If there is no user logged in, NEVER render.
+  if (!user) {
+    return null;
+  }
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
@@ -19,7 +34,7 @@ export default function BottomNav() {
 
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/80 backdrop-blur-xl border-t border-gray-200/50 flex justify-around items-center"
+      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/90 backdrop-blur-lg border-t border-gray-200/50 flex justify-around items-center"
       style={{ 
         height: "64px", 
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
