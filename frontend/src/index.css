@@ -22,3 +22,14 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dark Mode Variables */
+.dark {
+  --plu-bg: #0F172A;
+  --plu-surface: #1E293B;
+  --plu-surface-alt: #334155;
+  --plu-text: #F8FAFC;
+  --plu-muted: #94A3B8;
+  --plu-subtle: #64748B;
+  --plu-border: #334155;
+}

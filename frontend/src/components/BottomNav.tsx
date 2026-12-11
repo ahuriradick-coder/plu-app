@@ -2,6 +2,7 @@
 import { Home, Settings as SettingsIcon, Shield, Users, AlertTriangle, Moon } from "lucide-react";
 import { useRole } from "../lib/useRole";
 import { useAuth } from "../lib/auth";
+import { useEffect, useState } from "react";
 
 export default function BottomNav() {
   const location = useLocation();
@@ -11,6 +12,33 @@ export default function BottomNav() {
   const auth = useAuth();
   const user = auth?.user || (auth as any)?.state?.user;
 
+  // Dark mode state
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    // Check local storage on load
+    if (localStorage.getItem("theme") === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+      setIsDark(true);
+    } else {
+      document.documentElement.classList.remove("dark");
+      setIsDark(false);
+    }
+  }, []);
+
+  const toggleDarkMode = () => {
+    const html = document.documentElement;
+    if (html.classList.contains("dark")) {
+      html.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+      setIsDark(false);
+    } else {
+      html.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+      setIsDark(true);
+    }
+  };
+
   if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
     return null;
   }
@@ -19,25 +47,13 @@ export default function BottomNav() {
     return null;
   }
 
-  // Function to toggle dark mode
-  const toggleDarkMode = () => {
-    const html = document.documentElement;
-    if (html.classList.contains("dark")) {
-      html.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    } else {
-      html.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    }
-  };
-
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
     { label: "Admin", path: "/admin", icon: Shield, adminOnly: true },
     { label: "Members", path: "/members", icon: Users, adminOnly: false },
     { label: "Report", path: "/corruption/report", icon: AlertTriangle, isRed: true },
     { label: "Settings", path: "/settings", icon: SettingsIcon },
-    { label: "Theme", path: "#", icon: Moon, isAction: true, onClick: toggleDarkMode } // Replaced "More" with Theme Toggle
+    { label: "Theme", path: "#", icon: Moon, isAction: true, onClick: toggleDarkMode }
   ];
 
   const visibleTabs = tabs.filter(tab => {
@@ -48,7 +64,7 @@ export default function BottomNav() {
 
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200/50 dark:border-gray-800 flex justify-around items-center"
+      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200/50 dark:border-gray-800 flex justify-around items-center transition-colors duration-300"
       style={{ 
         height: "64px", 
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
