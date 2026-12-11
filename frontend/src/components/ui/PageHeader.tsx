@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { User, ChevronLeft, LogOut, Menu } from "lucide-react";
-import BottomNav from "../BottomNav";
+
 import MoreDrawer from "../MoreDrawer";
 import DarkModeToggle from "../DarkModeToggle";
 import { useAuth } from "../../lib/auth";
@@ -92,10 +92,11 @@ export function PageHeader({
       </header>
       {children}
       <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <BottomNav />
+      
     </>
   );
 }
+
 
 
 

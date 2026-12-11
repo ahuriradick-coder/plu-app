@@ -1,8 +1,12 @@
-﻿// cache-bust-1796985877
+﻿import BottomNav from "./components/BottomNav";
 import { lazy, Suspense } from "react";
+
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+
 import { useAuth } from "./lib/auth";
+
 import { RequireRole } from "./components/RequireRole";
+
 import { RoleGuard } from "./components/RoleGuard";
 
 // Core Pages
@@ -177,9 +181,14 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      <BottomNav />
     </BrowserRouter>
   );
 }
+
+
+
+
 
 
 
