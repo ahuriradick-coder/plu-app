@@ -1,5 +1,6 @@
 ﻿import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
+import { Card, CardBody } from "../components/ui/Card";
 import {
   Shield, MapPin, ShieldAlert, CheckCircle2, ChevronRight,
   Users, Calendar, Award, TrendingUp, ArrowRight, Activity, FileText, Sparkles
@@ -12,6 +13,19 @@ export default function Dashboard() {
   const firstName = userName.split(" ")[0];
   const pcNumber = user?.pcNumber || "PC-100019";
 
+  
+  const pluCoreValues = [
+    { title: "Patriotism", desc: "Love, loyalty and commitment to Uganda above personal interests." },
+    { title: "National Unity", desc: "Harmony across tribes, religions, regions and political backgrounds." },
+    { title: "Discipline", desc: "Responsible, ethical and accountable leadership and citizenship." },
+    { title: "Service to the Nation", desc: "Putting the interests of the people first through civic engagement." },
+    { title: "Integrity & Accountability", desc: "Fighting corruption and promoting transparency." },
+    { title: "Socioeconomic Transformation", desc: "Creating jobs, improving livelihoods and driving development." },
+    { title: "Youth Empowerment", desc: "Equipping young people with leadership skills and opportunities." },
+    { title: "Sovereignty & Self-Reliance", desc: "Building a strong, resilient and independent economy." },
+    { title: "Constitutionalism & Rule of Law", desc: "Respecting the Constitution and promoting justice." },
+    { title: "Community Mobilisation", desc: "Organising citizens for grassroots transformation." },
+  ];
   const stats = [
     {
       label: "Total Cadres", value: "124,592", trend: "+12.5%",
@@ -311,7 +325,47 @@ export default function Dashboard() {
             <ChevronRight className="w-5 h-5 text-[#7A5F00] group-hover:translate-x-1 transition-all shrink-0" />
           </div>
         </button>
+      {/* === PLU IDENTITY & CORE VALUES === */}
+      <div className="mt-8 mb-8 animate-stagger-6">
+        <Card className="border-brand-yellow/50 bg-gradient-to-br from-white to-[#FFFDF0]">
+          <CardBody className="p-6 sm:p-8">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-brand-black flex items-center justify-center">
+                <span className="text-brand-yellow text-lg font-black">🦁</span>
+              </div>
+              <div>
+                <h2 className="text-xl font-black text-text tracking-tight">The PLU Standard</h2>
+                <p className="text-xs text-muted font-medium uppercase tracking-wider">Our Core Values</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-3">
+              {pluCoreValues.map((v, i) => (
+                <div key={i} className="flex gap-3 p-3 rounded-xl bg-white border border-[#E5E5DD]">
+                  <div className="w-6 h-6 rounded-full bg-[#FFD400] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="text-black text-[10px] font-bold">{i + 1}</span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-text leading-tight">{v.title}</p>
+                    <p className="text-[11px] text-muted leading-snug mt-0.5">{v.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-5 pt-4 border-t border-[#E5E5DD] flex items-center justify-between">
+              <p className="text-[10px] font-bold text-muted uppercase tracking-widest">
+                Vision: A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda.
+              </p>
+              <span className="text-[10px] font-black text-black bg-[#FFD400] px-2 py-1 rounded">
+                ONE GOD, ONE PEOPLE, ONE ARMY
+              </span>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
+
       </div>
     </div>
   );
 }
+
+
