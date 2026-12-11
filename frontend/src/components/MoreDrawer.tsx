@@ -1,4 +1,5 @@
 ﻿import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { X, ChevronRight } from "lucide-react";
 import { useRole } from "../lib/useRole";
@@ -122,7 +123,7 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
     navigate(path);
   }
 
-  return (
+  return createPortal(
     <>
       <div
         onClick={onClose}
@@ -163,5 +164,6 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
         </div>
       </aside>
     </>
-  );
+  , document.body);
 }
+
