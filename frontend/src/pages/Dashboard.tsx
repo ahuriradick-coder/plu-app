@@ -15,10 +15,10 @@ export default function Dashboard() {
   const firstName = userName.split(" ")[0];
   const pcNumber = user?.pcNumber || "--";
   const heroImages = [
-    "/images/mk-portrait.jpg",
-    "/images/rally-crowd.jpg",
-    "/images/executive-team.jpg",
-    "/images/flag-bearers.jpg"
+    "/images/GEN.jpg",
+    "/images/slide-1-home.webp",
+    "/images/G1W5oAuWsAAzduT.jpg",
+    "/images/plu-home-nation-moving-together.jpg"
   ];
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -369,6 +369,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 
