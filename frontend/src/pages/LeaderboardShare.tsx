@@ -33,7 +33,7 @@ export default function LeaderboardShare() {
                 <p className="text-muted text-sm">{item.region} Region</p>
               </div>
             </div>
-            <div className="mt-6 flex justify-between items-end relative z-10">
+            <div className="mt-4 flex justify-between items-end relative z-10">
               <div>
                 <p className="text-xs text-subtle uppercase font-bold tracking-wider">Points</p>
                 <p className="text-2xl font-extrabold text-accent">{item.points}</p>
@@ -46,3 +46,4 @@ export default function LeaderboardShare() {
     />
   );
 }
+

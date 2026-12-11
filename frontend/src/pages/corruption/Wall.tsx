@@ -43,12 +43,12 @@ export default function CorrWall() {
         <Input placeholder="Search code, district, summary..." value={search} onChange={e => setSearch(e.target.value)} />
       </CardBody></Card>
 
-      {loading && <div className="text-center py-8"><Loader2 className="w-5 h-5 animate-spin inline text-muted" /> Loading...</div>}
+      {loading && <div className="text-center py-6"><Loader2 className="w-5 h-5 animate-spin inline text-muted" /> Loading...</div>}
       {error && <div className="p-3 bg-error/10 text-error rounded-card text-sm mb-4"><AlertTriangle className="w-5 h-5 inline mr-2" />{error}</div>}
 
       {!loading && !error && filtered.length === 0 && (
         <Card><CardBody>
-          <div className="text-center py-8"><Shield className="w-10 h-10 text-subtle mx-auto mb-2" /><p className="font-bold text-text">No public records yet</p><p className="text-sm text-muted mt-1">Cases appear here once formally concluded.</p></div>
+          <div className="text-center py-6"><Shield className="w-10 h-10 text-subtle mx-auto mb-2" /><p className="font-bold text-text">No public records yet</p><p className="text-sm text-muted mt-1">Cases appear here once formally concluded.</p></div>
         </CardBody></Card>
       )}
 
@@ -78,6 +78,7 @@ export default function CorrWall() {
     </div>
   );
 }
+
 
 
 

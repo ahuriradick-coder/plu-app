@@ -390,7 +390,7 @@ export default function Splash() {
                 </div>
               )}
               <button type="button" onClick={() => navigate("/dashboard")} style={{ background: Y, color: INK }}
-                className="w-full h-14 mt-6 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 transition-all shadow-md">
+                className="w-full h-14 mt-4 font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:brightness-95 transition-all shadow-md">
                 Continue <ArrowRight className="w-5 h-5" />
               </button>
             </div>
@@ -442,13 +442,14 @@ export default function Splash() {
             </form>
           )}
         </div>
-        <p className="text-center text-[10px] mt-6 tracking-wider uppercase font-medium text-white drop-shadow-md">
+        <p className="text-center text-[10px] mt-4 tracking-wider uppercase font-medium text-white drop-shadow-md">
           2026 Patriotic League of Uganda
         </p>
       </main>
     </div>
   );
 }
+
 
 
 

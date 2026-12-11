@@ -30,7 +30,7 @@ export default function Landing() {
         ))}
       </div>
 
-      <Card><CardBody className="text-center py-8">
+      <Card><CardBody className="text-center py-6">
         <h2 className="text-xl font-extrabold text-text mb-2">Ready to join the movement?</h2>
         <p className="text-sm text-muted mb-4">Sign in to access your command center.</p>
         <Button onClick={() => navigate("/")}>Sign In</Button>
@@ -38,6 +38,7 @@ export default function Landing() {
     </div>
   );
 }
+
 
 
 

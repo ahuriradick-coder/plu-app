@@ -40,7 +40,7 @@ export function PageLayout({ title, icon, data, renderCard, variant }: PageLayou
         {filteredData.length > 0 ? (
           filteredData.map((item, index) => renderCard(item, index))
         ) : (
-          <div className="col-span-full py-16 text-center bg-white rounded-2xl border border-gray-200">
+          <div className="col-span-full py-6 text-center bg-white rounded-2xl border border-gray-200">
             <p className="font-bold text-black mb-1">No items found</p>
             <p className="text-sm text-gray-500">Try adjusting your search.</p>
           </div>
@@ -49,4 +49,5 @@ export function PageLayout({ title, icon, data, renderCard, variant }: PageLayou
     </PageHeader>
   );
 }
+
 

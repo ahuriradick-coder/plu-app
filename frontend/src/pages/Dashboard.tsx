@@ -68,7 +68,7 @@ export default function Dashboard() {
             background: "linear-gradient(135deg, #FFD400 0%, #FF8800 50%, #E60012 100%)",
           }}
         />
-        <div className="relative px-6 sm:px-10 py-10 sm:py-14 text-black">
+        <div className="relative px-6 sm:px-10 py-6 sm:py-14 text-black">
           <div className="flex items-center gap-3 mb-4">
             <img src="/plu-logo-circle.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
             <div>
@@ -346,6 +346,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 

@@ -23,7 +23,7 @@ export default function PublicBios() {
         description="Leadership and public profiles."
       />
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         <Input
           placeholder="Search records..."
           value={search}
@@ -45,7 +45,7 @@ export default function PublicBios() {
               </Card>
             ))
           ) : (
-            <div className="col-span-full text-center py-12 text-muted">
+            <div className="col-span-full text-center py-6 text-muted">
               No records found matching your search.
             </div>
           )}
@@ -54,3 +54,4 @@ export default function PublicBios() {
     </>
   );
 }
+

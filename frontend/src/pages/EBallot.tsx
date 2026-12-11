@@ -35,7 +35,7 @@ export default function EBallot() {
               </Card>
             ))
           ) : (
-            <div className="col-span-full text-center py-12 text-muted">No records found matching your search.</div>
+            <div className="col-span-full text-center py-6 text-muted">No records found matching your search.</div>
           )}
         </div>
         <Card><CardBody>
@@ -46,3 +46,4 @@ export default function EBallot() {
     </>
   );
 }
+

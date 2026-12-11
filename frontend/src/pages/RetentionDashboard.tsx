@@ -38,7 +38,7 @@ export default function RetentionDashboard() {
               </Card>
             ))
           ) : (
-            <div className="col-span-full text-center py-12 text-muted">No records found matching your search.</div>
+            <div className="col-span-full text-center py-6 text-muted">No records found matching your search.</div>
           )}
         </div>
 
@@ -50,3 +50,4 @@ export default function RetentionDashboard() {
     </>
   );
 }
+

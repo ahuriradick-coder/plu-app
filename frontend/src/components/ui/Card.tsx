@@ -15,7 +15,7 @@ Card.displayName = "Card";
 
 export const CardBody = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className = "", children, ...rest }, ref) => (
-    <div ref={ref} className={`px-6 py-6 sm:px-8 sm:py-8 ${className}`} {...rest}>
+    <div ref={ref} className={`px-6 py-6 sm:px-8 sm:py-6 ${className}`} {...rest}>
       {children}
     </div>
   )
@@ -30,3 +30,4 @@ export const CardHeader = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
   )
 );
 CardHeader.displayName = "CardHeader";
+

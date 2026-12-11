@@ -96,7 +96,7 @@ export default function Admin() {
 
   if (error) return (
     <Card><CardBody>
-      <div className="text-center py-10">
+      <div className="text-center py-6">
         <AlertCircle className="w-12 h-12 text-error mx-auto mb-3" />
         <p className="text-sm text-muted mb-4">{error}</p>
         <Button onClick={() => window.location.reload()}>Retry</Button>
@@ -215,7 +215,7 @@ export default function Admin() {
         </div>
 
         {members.length === 0 ? (
-          <div className="text-center py-16">
+          <div className="text-center py-6">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-alt flex items-center justify-center">
               <Users className="w-8 h-8 text-subtle" />
             </div>
@@ -285,6 +285,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 

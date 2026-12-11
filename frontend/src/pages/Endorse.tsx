@@ -57,7 +57,7 @@ export default function Endorse() {
       </div>
 
       {filtered.length === 0 && (
-        <Card><CardBody><div className="text-center py-12">
+        <Card><CardBody><div className="text-center py-6">
           <Search className="w-10 h-10 text-subtle mx-auto mb-3" />
           <p className="font-bold text-text mb-1">No leaders found</p>
           <p className="text-sm text-muted">Try a different search term.</p>
@@ -66,4 +66,5 @@ export default function Endorse() {
     </div>
   );
 }
+
 

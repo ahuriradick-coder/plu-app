@@ -107,7 +107,7 @@ export default function Officers() {
       )}
 
       {!loading && filtered.length === 0 && (
-        <Card><CardBody><div className="text-center py-12">
+        <Card><CardBody><div className="text-center py-6">
           <Users className="w-12 h-12 text-subtle mx-auto mb-3" />
           <p className="font-bold text-text mb-1">No officers found</p>
           <p className="text-sm text-muted">Try adjusting filters.</p>
@@ -147,5 +147,6 @@ export default function Officers() {
     </div>
   );
 }
+
 
 

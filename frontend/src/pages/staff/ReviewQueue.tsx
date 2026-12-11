@@ -94,7 +94,7 @@ export default function ReviewQueue() {
       />
 
       {loading && (
-        <div className="text-center py-12">
+        <div className="text-center py-6">
           <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="text-xs text-subtle font-bold uppercase tracking-widest">Loading queue</p>
         </div>
@@ -117,7 +117,7 @@ export default function ReviewQueue() {
       {!loading && !error && items.length === 0 && (
         <Card>
           <CardBody>
-            <div className="text-center py-12">
+            <div className="text-center py-6">
               <CheckCircle2 className="w-16 h-16 text-success mx-auto mb-3" />
               <p className="text-lg font-black text-text mb-1">All caught up</p>
               <p className="text-sm text-muted">No photos waiting for review</p>
@@ -181,6 +181,7 @@ export default function ReviewQueue() {
     </>
   );
 }
+
 
 
 

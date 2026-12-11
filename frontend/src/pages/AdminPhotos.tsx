@@ -39,8 +39,9 @@ export default function AdminPhotos() {
       </div>
 
       {pending.length === 0 && (
-        <div className="text-center py-12 text-muted">No photos awaiting approval.</div>
+        <div className="text-center py-6 text-muted">No photos awaiting approval.</div>
       )}
     </>
   );
 }
+
