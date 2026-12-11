@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth, requestReset, confirmReset } from "../lib/auth";
 import UgandaLocationSelect, { type UgandaLocation } from "../components/UgandaLocationSelect";
 import DiasporaLocationSelect, { type DiasporaLocation } from "../components/DiasporaLocationSelect";
-import { LogIn, Loader2, Eye, EyeOff, ShieldCheck, User, Lock, Mail, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { LogIn, Loader2, Eye, EyeOff, User, Lock, Mail, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, ShieldCheck } from "lucide-react";
 
 const Y = "#FFD400";
 const R = "#E60012";
@@ -184,9 +184,10 @@ export default function Splash() {
         <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top animate-ken-burns" />
       </div>
 
-      {/* Header with lion logo */}
+      {/* Header (Top Left Logo) */}
       <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
+          {/* This is the tiny top-left logo. You can keep it or remove it. */}
           <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
           <div>
             <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
@@ -195,8 +196,9 @@ export default function Splash() {
         </div>
       </header>
 
-      {/* Main content — pushed down by 280px so face is visible */}
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[280px] pb-8 flex flex-col">
+      {/* Main content - Pushed down 35vh to clear the face */}
+      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[35vh] pb-8 flex flex-col justify-start">
+        
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
@@ -211,13 +213,17 @@ export default function Splash() {
 
           {view === "login" && (
             <form onSubmit={submitLogin} className="space-y-4">
+              
+              {/* The Lion Logo now INSIDE the white card */}
+              <div className="flex justify-center mb-4">
+                <img src="/plu-logo-circle.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm" />
+              </div>
+
               <div className="text-center mb-6">
-                <div style={{ background: Y }} className="inline-flex w-14 h-14 rounded-full items-center justify-center shadow mb-3">
-                  <ShieldCheck className="w-7 h-7" style={{ color: INK }} />
-                </div>
                 <h1 style={{ color: INK }} className="text-2xl font-black tracking-tight">Welcome back</h1>
                 <p style={{ color: MUTE }} className="text-[13px] mt-1.5">Sign in to PLU Mobi</p>
               </div>
+              
               <div>
                 <label style={{ color: INK }} className="block text-[11px] font-bold uppercase tracking-widest mb-1.5">Phone or PC Number</label>
                 <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="e.g. 0779… or PC-001"
@@ -397,3 +403,4 @@ export default function Splash() {
     </div>
   );
 }
+
