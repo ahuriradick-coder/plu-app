@@ -183,22 +183,38 @@ export default function Splash() {
   });
 
   return (
-    <div className="min-h-screen w-full flex flex-col" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="relative min-h-screen w-full flex flex-col overflow-hidden" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       
-      <header className="w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
+      {/* BACKGROUND IMAGE LAYER WITH KEN BURNS ANIMATION */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-black/50 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F7F7F7]/90 z-10" />
+        <style>{`
+          @keyframes kenBurns { 
+            0% { transform: scale(1) translate(0, 0); } 
+            100% { transform: scale(1.1) translate(-1%, -1%); } 
+          }
+          .animate-ken-burns { 
+            animation: kenBurns 30s ease-out infinite alternate; 
+          }
+        `}</style>
+        <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top animate-ken-burns" />
+      </div>
+
+      <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
           <div style={{ background: Y }} className="w-9 h-9 rounded-full flex items-center justify-center shadow">
             <span style={{ color: INK }} className="text-[10px] font-black tracking-tight">PLU</span>
           </div>
           <div>
-            <p style={{ color: INK }} className="text-[11px] font-black tracking-wider uppercase leading-none">PLU Mobi</p>
-            <p style={{ color: MUTE }} className="text-[10px] mt-0.5">v3.0 Secure</p>
+            <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
+            <p className="text-[10px] mt-0.5 drop-shadow-md text-white/80">v3.0 Secure</p>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-md mx-auto px-5 pb-8 flex flex-col justify-center">
-        <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-xl">
+      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pb-8 flex flex-col justify-center">
+        <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
 
           {(view === "login" || view === "mfa" || view === "forgot" || view === "reset") && (
             <div className="text-center mb-6">
@@ -433,7 +449,7 @@ export default function Splash() {
 
         </div>
         
-        <p className="text-center text-[10px] mt-6 tracking-wider uppercase font-medium" style={{ color: MUTE }}>
+        <p className="text-center text-[10px] mt-6 tracking-wider uppercase font-medium text-white drop-shadow-md">
           2026 Patriotic League of Uganda
         </p>
       </main>
