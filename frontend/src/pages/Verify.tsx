@@ -1,7 +1,7 @@
 ﻿import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, CheckCircle, XCircle, User, Shield, MapPin } from "lucide-react";
-import { api } from "../lib/apiBase";
+import { api , apiFetch} from "../lib/apiBase";
 import { PageHeader } from "../components/ui/PageHeader";
 import { Card, CardBody } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
@@ -29,7 +29,7 @@ export default function Verify() {
     if (!query.trim()) return;
     setBusy(true); setResult(null); setErr("");
     try {
-      const r = await fetch(api("/verify/" + query.toUpperCase().trim()));
+      const r = await apiFetch("/verify/" + query.toUpperCase().trim());
       const data = await r.json();
       if (!data.found) setErr("No member or officer found with that identifier.");
       else setResult(data);
@@ -101,4 +101,6 @@ export default function Verify() {
     </div>
   );
 }
+
+
 

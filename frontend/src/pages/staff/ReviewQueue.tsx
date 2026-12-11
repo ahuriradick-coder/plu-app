@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from "react";
+﻿import { apiFetch } from "../../lib/apiBase";
+import { useState, useEffect } from "react";
 import { api } from "../../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../lib/auth";
@@ -31,7 +32,7 @@ export default function ReviewQueue() {
     setLoading(true);
     setError("");
     try {
-      const r = await fetch(api("/review/photos/queue"), { headers: { Authorization: "Bearer " + token } });
+      const r = await apiFetch("/review/photos/queue", { headers: { Authorization: "Bearer " + token } });
       if (!r.ok) throw new Error();
       const j = await r.json();
       setItems(j.records || []);
@@ -47,7 +48,7 @@ export default function ReviewQueue() {
   async function approve(id: string) {
     setBusy(id);
     try {
-      const r = await fetch(api("/review/") + id + "/photo/approve", {
+      const r = await apiFetch("/review/" + id + "/photo/approve", {
         method: "POST",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       });
@@ -64,7 +65,7 @@ export default function ReviewQueue() {
     if (!reason.trim()) { alert("Enter a rejection reason"); return; }
     setBusy(id);
     try {
-      const r = await fetch(api("/review/") + id + "/photo/reject", {
+      const r = await apiFetch("/review/" + id + "/photo/reject", {
         method: "POST",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify({ reason }),
@@ -106,7 +107,7 @@ export default function ReviewQueue() {
               <AlertCircle className="w-5 h-5 text-error shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-bold text-error">{error}</p>
-                <button onClick={load} className="text-xs text-error underline mt-1">Try again</button>
+                <button onClick={async () => { setLoading(true); try { await load(); } finally { setLoading(false); } }} disabled={loading} className="text-xs text-error underline mt-1 disabled:opacity-50">{loading ? "Loading..." : "Try again"}</button>
               </div>
             </div>
           </CardBody>
@@ -180,3 +181,6 @@ export default function ReviewQueue() {
     </>
   );
 }
+
+
+

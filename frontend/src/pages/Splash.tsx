@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useRef } from "react";
-import { api } from "../lib/apiBase";
+import { api , apiFetch} from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth, requestReset, confirmReset } from "../lib/auth";
 import UgandaLocationSelect, { type UgandaLocation } from "../components/UgandaLocationSelect";
@@ -172,7 +172,7 @@ export default function Splash() {
       fd.append("age", String(Number(regAge)));
       fd.append("consent", "true");
       
-      const r = await fetch(api("/auth/register"), { method: "POST", body: fd });
+      const r = await apiFetch("/auth/register", { method: "POST", body: fd });
       const body = await r.json();
       if (!r.ok) throw { response: { status: r.status, data: body } };
       if (body.token) {
@@ -449,3 +449,4 @@ export default function Splash() {
     </div>
   );
 }
+

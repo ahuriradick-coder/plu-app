@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../lib/apiBase";
+import { api , apiFetch} from "../lib/apiBase";
 import { useAuth } from "../lib/auth";
 import { ArrowLeft, Shield, Download, Trash2, CheckCircle, AlertTriangle, Loader2 } from "lucide-react";
 import { PageHeader } from "../components/ui/PageHeader";
@@ -29,7 +29,7 @@ export default function Consent() {
   async function load() {
     setLoading(true);
     try {
-      const r = await fetch(api("/privacy/consent"), { headers: { Authorization: "Bearer " + token } });
+      const r = await apiFetch("/privacy/consent", { headers: { Authorization: "Bearer " + token } });
       if (!r.ok) throw new Error();
       const data = await r.json();
       setConsents(data.consents || {});
@@ -51,7 +51,7 @@ export default function Consent() {
     try {
       const payload: { [k: string]: boolean } = {};
       for (const [k, v] of Object.entries(consents)) payload[k] = v.granted;
-      const r = await fetch(api("/privacy/consent"), {
+      const r = await apiFetch("/privacy/consent", {
         method: "PATCH",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
         body: JSON.stringify({ consents: payload }),
@@ -153,4 +153,5 @@ export default function Consent() {
     </div>
   );
 }
+
 

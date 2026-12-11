@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect } from "react";
-import { api } from "../lib/apiBase";
+import { api , apiFetch} from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { notify } from "../lib/notify";
@@ -47,8 +47,8 @@ export default function Admin() {
     const headers = { Authorization: "Bearer " + token };
     setLoading(true); setError("");
     Promise.all([
-      fetch(api("/admin/stats?period=1m"), { headers }).then(r => r.ok ? r.json() : Promise.reject()),
-      fetch(api("/admin/users?page=" + page + "&limit=20" + (search ? "&q=" + encodeURIComponent(search) : "")), { headers }).then(r => r.ok ? r.json() : Promise.reject()),
+      apiFetch("/admin/stats?period=1m", { headers }).then(r => r.ok ? r.json() : Promise.reject()),
+      apiFetch("/admin/users?page=" + page + "&limit=20" + (search ? "&q=" + encodeURIComponent(search) : ""), { headers }).then(r => r.ok ? r.json() : Promise.reject()),
     ]).then(([s, u]) => {
       setStats(s); setMembers(u.users || []); setTotal(u.total || 0); setPages(u.pages || 1);
     }).catch(() => setError("Could not load admin data."))
@@ -60,7 +60,7 @@ export default function Admin() {
     if (!confirm(action === "suspend" ? "Suspend " + m.name + "?" : "Activate " + m.name + "?")) return;
     setActionId(m.id);
     try {
-      const r = await fetch(api("/admin/users/" + m.id + "/" + action), {
+      const r = await apiFetch("/admin/users/" + m.id + "/" + action, {
         method: "POST",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
       });
@@ -284,3 +284,6 @@ export default function Admin() {
     </div>
   );
 }
+
+
+

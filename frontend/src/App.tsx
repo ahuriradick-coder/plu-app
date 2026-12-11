@@ -7,18 +7,18 @@ import { RoleGuard } from "./components/RoleGuard";
 
 // Core Pages
 const Splash = lazy(() => import("./pages/Splash"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
+import Dashboard from "./pages/Dashboard";
 const Verify = lazy(() => import("./pages/Verify"));
-const MyCard = lazy(() => import("./pages/MyCard"));
+import MyCard from "./pages/MyCard";
 const Endorse = lazy(() => import("./pages/Endorse"));
 const Events = lazy(() => import("./pages/Events"));
-const Notifications = lazy(() => import("./pages/Notifications"));
-const More = lazy(() => import("./pages/More"));
+import Notifications from "./pages/Notifications";
+import More from "./pages/More";
 const Consent = lazy(() => import("./pages/Consent"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Admin & Staff Pages
-const Admin = lazy(() => import("./pages/Admin"));
+import Admin from "./pages/Admin";
 const AdminOfficers = lazy(() => import("./pages/AdminOfficers"));
 const AdminApprovals = lazy(() => import("./pages/AdminApprovals"));
 const AdminEvents = lazy(() => import("./pages/AdminEvents"));
@@ -180,6 +180,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
