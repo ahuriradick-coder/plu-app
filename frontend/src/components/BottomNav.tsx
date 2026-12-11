@@ -1,18 +1,35 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
-import { Home, Settings as SettingsIcon, Shield, Users, Menu, AlertTriangle } from "lucide-react";
+import { Home, Settings as SettingsIcon, Shield, Users, AlertTriangle, Moon } from "lucide-react";
 import { useRole } from "../lib/useRole";
+import { useAuth } from "../lib/auth";
 
 export default function BottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAdmin } = useRole();
+  
+  const auth = useAuth();
+  const user = auth?.user || (auth as any)?.state?.user;
 
-  // 1. Only hide on the exact Splash / Login routes
   if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
     return null;
   }
+  
+  if (!user) {
+    return null;
+  }
 
-  // 2. We removed the `if (!user) return null;` check so it always shows inside the app!
+  // Function to toggle dark mode
+  const toggleDarkMode = () => {
+    const html = document.documentElement;
+    if (html.classList.contains("dark")) {
+      html.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    } else {
+      html.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    }
+  };
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
@@ -20,7 +37,7 @@ export default function BottomNav() {
     { label: "Members", path: "/members", icon: Users, adminOnly: false },
     { label: "Report", path: "/corruption/report", icon: AlertTriangle, isRed: true },
     { label: "Settings", path: "/settings", icon: SettingsIcon },
-    { label: "More", path: "#", icon: Menu, isDrawer: true }
+    { label: "Theme", path: "#", icon: Moon, isAction: true, onClick: toggleDarkMode } // Replaced "More" with Theme Toggle
   ];
 
   const visibleTabs = tabs.filter(tab => {
@@ -31,7 +48,7 @@ export default function BottomNav() {
 
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/90 backdrop-blur-lg border-t border-gray-200/50 flex justify-around items-center"
+      className="fixed bottom-0 left-0 right-0 z-[99999] bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg border-t border-gray-200/50 dark:border-gray-800 flex justify-around items-center"
       style={{ 
         height: "64px", 
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
@@ -39,7 +56,7 @@ export default function BottomNav() {
       }}
     >
       {visibleTabs.map((tab) => {
-        const isActive = !tab.isDrawer && (
+        const isActive = !tab.isAction && (
           location.pathname === tab.path || 
           (tab.path !== '/dashboard' && location.pathname.startsWith(tab.path))
         );
@@ -50,11 +67,11 @@ export default function BottomNav() {
             key={tab.label}
             className={`flex flex-col items-center justify-center w-full h-full space-y-1 transition-all duration-200 ${
               tab.isRed && !isActive ? "text-red-500 hover:text-red-600" : 
-              isActive ? "text-black" : "text-gray-400 hover:text-gray-600"
+              isActive ? "text-black dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             }`}
             onClick={() => {
-              if (tab.isDrawer) {
-                window.dispatchEvent(new Event("open-more-drawer"));
+              if (tab.isAction && tab.onClick) {
+                tab.onClick();
               } else {
                 navigate(tab.path);
               }
@@ -62,7 +79,7 @@ export default function BottomNav() {
           >
             <div className={`relative p-1.5 rounded-xl transition-all duration-300 ${
               isActive && !tab.isRed ? "bg-[#FFD400]/20 scale-105" : 
-              isActive && tab.isRed ? "bg-red-50 scale-105" : 
+              isActive && tab.isRed ? "bg-red-50 dark:bg-red-900/20 scale-105" : 
               "scale-100"
             }`}>
               <Icon className={`w-5 h-5 ${
@@ -77,7 +94,7 @@ export default function BottomNav() {
             </div>
             <span className={`text-[10px] tracking-wide ${
               tab.isRed && !isActive ? "font-bold text-red-500" :
-              isActive ? "font-bold text-black" : "font-medium"
+              isActive ? "font-bold text-black dark:text-white" : "font-medium"
             }`}>
               {tab.label}
             </span>
