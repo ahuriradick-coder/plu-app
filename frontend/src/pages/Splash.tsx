@@ -196,7 +196,7 @@ export default function Splash() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-32 pb-8 flex flex-col justify-start">
+      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[280px] pb-8 flex flex-col justify-start">
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
@@ -397,6 +397,7 @@ export default function Splash() {
     </div>
   );
 }
+
 
 
 
