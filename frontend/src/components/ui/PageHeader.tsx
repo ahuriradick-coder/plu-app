@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import {  useState , useEffect } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { User, ChevronLeft, LogOut, Menu } from "lucide-react";
@@ -27,7 +27,16 @@ function autoVariant(p: string): "user" | "admin" {
   return p.startsWith("/admin") || p.startsWith("/staff") ? "admin" : "user";
 }
 
-export function PageHeader({ icon, title, description, actions, children, variant }: Props) {
+export function PageHeader({
+  icon, title, description, actions, children, variant }: Props) {
+  useEffect(() => {
+    const handleOpen = () => {
+      const drawerBtn = document.querySelector('[data-drawer-trigger="true"]') as HTMLButtonElement;
+      if (drawerBtn) drawerBtn.click();
+    };
+    window.addEventListener("open-more-drawer", handleOpen);
+    return () => window.removeEventListener("open-more-drawer", handleOpen);
+  }, []);
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -58,7 +67,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <button onClick={() => setDrawerOpen(true)} style={{ width: 36, height: 36, borderRadius: "50%", background: BG, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }} aria-label="All pages">
+            <button onClick={() => setDrawerOpen(true)} data-drawer-trigger="true" style={{ width: 36, height: 36, borderRadius: "50%", background: BG, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }} aria-label="All pages">
               <Menu style={{ width: 16, height: 16, color: INK }} />
             </button>
             {actions}
@@ -83,8 +92,10 @@ export function PageHeader({ icon, title, description, actions, children, varian
       </header>
       {children}
       <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <BottomNav variant={v} />
+      <BottomNav />
     </>
   );
 }
+
+
 
