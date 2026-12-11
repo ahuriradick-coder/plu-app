@@ -82,7 +82,7 @@ export default function Admin() {
   if (loading) return (
     <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden">
       
-      <div className="grid grid-cols-2 gap-3 w-full">
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
         {[1,2,3,4].map(i => (
           <Card key={i}><CardBody>
             <div className="h-3 bg-surface-alt rounded w-1/3 mb-3 animate-pulse" />
@@ -109,7 +109,7 @@ export default function Admin() {
       
 
       {/* ===== Quick link chips ===== */}
-      <div className="grid grid-cols-2 gap-3 w-full">
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
         {quickLinks.map((ql, i) => (
           <button key={ql.label} style={{ minWidth: 0 }}
             onClick={() => navigate(ql.path)}
@@ -128,7 +128,7 @@ export default function Admin() {
 
       {/* ===== Stat cards with color tints ===== */}
       {stats && (
-        <div className="grid grid-cols-2 gap-3 w-full">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
           <Card className="relative overflow-hidden bg-gradient-to-br from-info/5 to-transparent border-info/20">
             <CardBody>
               <div className="flex items-center justify-between mb-3">
@@ -284,6 +284,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 
