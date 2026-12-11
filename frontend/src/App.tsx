@@ -8,6 +8,9 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const Verify = lazy(() => import("./pages/Verify"));
+const CorrReport = lazy(() => import("./pages/Report"));
+const CorrTrack = lazy(() => import("./pages/Track"));
+const CorrWall = lazy(() => import("./pages/Wall"));
 const Manifesto = lazy(() => import("./pages/Manifesto"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Docs = lazy(() => import("./pages/Docs"));
@@ -34,6 +37,9 @@ export default function App() {
           <Route path="/settings" element={<Settings />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/verify" element={<Verify />} />
+          <Route path="/corruption/report" element={<CorrReport />} />
+          <Route path="/corruption/track" element={<CorrTrack />} />
+          <Route path="/corruption/wall" element={<CorrWall />} />
           <Route path="/manifesto" element={<Manifesto />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/docs" element={<Docs />} />
