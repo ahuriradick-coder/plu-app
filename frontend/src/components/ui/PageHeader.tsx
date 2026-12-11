@@ -34,6 +34,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
   const [menuOpen, setMenuOpen] = useState(false);
   const logout = useAuth((s: any) => s.logout);
   const v = variant || autoVariant(location.pathname);
+  // Force back button everywhere except main dashboard/admin roots
   const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
 
   return (
@@ -86,4 +87,3 @@ export function PageHeader({ icon, title, description, actions, children, varian
     </>
   );
 }
-
