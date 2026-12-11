@@ -1,4 +1,5 @@
-﻿import { PageHeader } from "../components/ui/PageHeader";
+﻿import { useState, useEffect } from "react";
+import { PageHeader } from "../components/ui/PageHeader";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import {
@@ -13,6 +14,20 @@ export default function Dashboard() {
   const userName = user?.name || "Member";
   const firstName = userName.split(" ")[0];
   const pcNumber = user?.pcNumber || "--";
+  const heroImages = [
+    "/images/mk-portrait.jpg",
+    "/images/rally-crowd.jpg",
+    "/images/executive-team.jpg",
+    "/images/flag-bearers.jpg"
+  ];
+  const [currentImage, setCurrentImage] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   const pluCoreValues = [
     { title: "Patriotism", desc: "Love, loyalty and commitment to Uganda above personal interests." },
@@ -62,12 +77,20 @@ export default function Dashboard() {
       {/* 1. HERO: PLU Identity + Welcome — comes FIRST */}
       {/* ============================================================ */}
       <div className="relative mb-4 rounded-2xl overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(135deg, #FFD400 0%, #FF8800 50%, #E60012 100%)",
-          }}
-        />
+        {heroImages.map((img, index) => (
+          <div
+            key={img}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentImage ? 'opacity-100' : 'opacity-0'}`}
+            style={{
+              backgroundImage: `url(${img})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+        ))}
+        {/* Dark overlay so text stays readable */}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
         <div className="relative px-6 sm:px-10 py-6 sm:py-14 text-black">
           <div className="flex items-center gap-3 mb-4">
             <img src="/plu-logo-circle.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
@@ -346,6 +369,8 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
+
 
 
 
