@@ -1,7 +1,7 @@
-﻿import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+﻿import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { ChevronRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { X, ChevronRight } from "lucide-react";
 import { useRole } from "../lib/useRole";
 
 type Item = { label: string; path: string };
@@ -84,118 +84,130 @@ const SECTIONS: Section[] = [
 export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate();
   const { isAdmin } = useRole();
-  const ref = useRef<HTMLDivElement>(null);
 
+  // Lock body scroll when open
   useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        onClose();
-      }
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
     }
-    function handleEsc(e: KeyboardEvent) {
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("mousedown", handleClick);
-    document.addEventListener("keydown", handleEsc);
-    return () => {
-      document.removeEventListener("mousedown", handleClick);
-      document.removeEventListener("keydown", handleEsc);
     };
+    if (open) window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
   }, [open, onClose]);
 
+  // 1. CRITICAL FIX: Do not render anything if closed. This prevents the invisible click-blocker.
   if (!open) return null;
+
+  const go = (path: string) => {
+    onClose();
+    navigate(path);
+  };
 
   const visible = SECTIONS.filter(s => !s.adminOnly || isAdmin);
 
-  function go(path: string) {
-    onClose();
-    navigate(path);
-  }
-
-  return createPortal(
+  const drawerContent = (
     <>
-      <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,0.4)" }} />
+      {/* 2. Backdrop: Click anywhere outside to close. Fixed inset-0 ensures full screen. */}
+      <div 
+        onClick={onClose} 
+        style={{ 
+          position: "fixed", 
+          inset: 0, 
+          zIndex: 9998, 
+          background: "rgba(0,0,0,0.5)",
+          backdropFilter: "blur(2px)"
+        }} 
+      />
+
+      {/* 3. Drawer Panel: Fixed position from top-right. */}
       <div
-      ref={ref}
-      style={{
-        position: "fixed", top: 64, right: 16, width: "calc(100% - 32px)", maxWidth: 380,
-                maxHeight: "calc(100vh - 80px)",
-        background: "#FFFFFF",
-        border: "1px solid #E5E5E5",
-        borderRadius: 16,
-        boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
-        zIndex: 9999,
-        display: "flex",
-        flexDirection: "column",
-        overflow: "hidden",
-        fontFamily: "Inter, system-ui, sans-serif",
-      }}
-    >
-      <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E5E5", display: "flex", alignItems: "center", gap: 8 }}>
-        <img src="/plu-lion-logo.png" alt="PLU" style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }} />
-        <span style={{ fontSize: 14, fontWeight: 900 }}>All Pages</span>
+        style={{
+          position: "fixed",
+          top: 64, // Adjust this if your header is taller
+          right: 16,
+          width: "calc(100% - 32px)", // Prevents horizontal overflow
+          maxWidth: 380,
+          maxHeight: "calc(100vh - 80px)",
+          background: "#FFFFFF",
+          border: "1px solid #E5E5E5",
+          borderRadius: 16,
+          boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+          zIndex: 9999,
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+          fontFamily: "Inter, system-ui, sans-serif",
+        }}
+      >
+        <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E5E5", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img src="/plu-lion-logo.png" alt="PLU" style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }} />
+            <span style={{ fontSize: 14, fontWeight: 900 }}>All Pages</span>
+          </div>
+          <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", display: "flex", padding: 4 }}>
+            <X size={20} color="#666" />
+          </button>
+        </div>
+        
+        <div style={{ flex: 1, overflowY: "auto", padding: "8px" }}>
+          {visible.map((section, idx) => (
+            <details key={section.title} open={idx < 3} style={{ marginBottom: 4 }}>
+              <summary
+                style={{
+                  cursor: "pointer",
+                  padding: "8px 12px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "#999",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.5px",
+                  outline: "none",
+                }}
+              >
+                {section.title}
+              </summary>
+              <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "0 4px 8px 4px" }}>
+                {section.items.map(item => (
+                  <button
+                    key={item.path}
+                    onClick={() => go(item.path)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "10px 12px",
+                      background: "none",
+                      border: "none",
+                      borderRadius: 8,
+                      cursor: "pointer",
+                      textAlign: "left",
+                      fontSize: 14,
+                      color: "#333",
+                      width: "100%",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = "#F5F5F5")}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
+                  >
+                    {item.label}
+                    <ChevronRight size={14} color="#999" />
+                  </button>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
-      <div style={{ flex: 1, overflowY: "auto", padding: "8px" }}>
-        {visible.map((section, idx) => (
-          <details key={section.title} open={idx < 2} style={{ marginBottom: 4 }}>
-            <summary
-              style={{
-                cursor: "pointer",
-                padding: "8px 8px",
-                fontSize: 11,
-                fontWeight: 900,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                color: "#666",
-                listStyle: "none",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderRadius: 8,
-              }}
-            >
-              <span>{section.title}</span>
-              <ChevronRight style={{ width: 14, height: 14, color: "#999" }} />
-            </summary>
-            <div style={{ paddingLeft: 0 }}>
-              {section.items.map((item, i) => (
-                <button
-                  key={item.path + i}
-                  onClick={() => go(item.path)}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "9px 12px",
-                    fontSize: 13,
-                    fontWeight: 500,
-                    color: "#111",
-                    background: "transparent",
-                    border: "none",
-                    borderRadius: 8,
-                    cursor: "pointer",
-                    textAlign: "left",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "#FFF8D6")}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-                >
-                  <span>{item.label}</span>
-                  <ChevronRight style={{ width: 14, height: 14, color: "#999" }} />
-                </button>
-              ))}
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-    </>,
-    document.body
+    </>
   );
+
+  return createPortal(drawerContent, document.body);
 }
-
-
-
-
-
