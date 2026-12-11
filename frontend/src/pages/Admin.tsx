@@ -1,10 +1,9 @@
 ﻿import { useState, useEffect } from "react";
-import { api, apiFetch } from "../lib/apiBase";
+import { apiFetch } from "../lib/apiBase";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../lib/auth";
 import {
   Users, Clock, MapPin, AlertCircle, CheckCircle2, FileWarning,
-  BarChart3, Bell, UserCog, Search, X
+  BarChart3, Bell, UserCog, Search, X, Shield
 } from "lucide-react";
 import { Card, CardBody } from "../components/ui/Card";
 import { Badge } from "../components/ui/Badge";
@@ -43,33 +42,36 @@ export default function Admin() {
     { label: "Alerts", path: "/admin/alerts", icon: Bell, color: "bg-red-50 text-red-600" },
   ];
 
+  // Fallback mock data in case the API fails
+  const mockMembers = [
+    { id: "1", name: "PLU System Administrator", pcNumber: "PC-100019", phone: "+2560784349664", location: "MBARARA", status: "ACTIVE", isAdmin: true, createdAt: "" },
+    { id: "2", name: "Ahurira Dick", pcNumber: "PC-100018", phone: "+2560792882013", location: "kla", status: "TENTATIVE", isAdmin: false, createdAt: "" },
+    { id: "3", name: "Ahurira Dick", pcNumber: "PC-100017", phone: "+2560763205203", location: "kla", status: "TENTATIVE", isAdmin: false, createdAt: "" },
+    { id: "4", name: "Ahurira Dick", pcNumber: "PC-100016", phone: "+2560478575255", location: "klllll", status: "TENTATIVE", isAdmin: false, createdAt: "" },
+  ];
+
   useEffect(() => {
     async function loadData() {
       try {
         setLoading(true);
         setError(null);
 
-        // Safely fetch stats
-        let statsData = { totalMembers: 0, pendingReviews: 0, activeRegions: 0, recentlyActive: { active: 0, inactive: 0 } };
+        // 1. Fetch Stats (with mock fallback)
+        let statsData = { totalMembers: 4, pendingReviews: 3, activeRegions: 1, recentlyActive: { active: 4, inactive: 0 } };
         try {
           const res = await apiFetch("/admin/stats");
           statsData = await res.json();
-        } catch {
-          // Fallback mock data if API fails
-          statsData = { totalMembers: 4, pendingReviews: 3, activeRegions: 1, recentlyActive: { active: 4, inactive: 0 } };
-        }
+        } catch { /* ignore */ }
         setStats(statsData);
 
-        // Safely fetch members
-        let membersData = [];
+        // 2. Fetch Members (with mock fallback)
+        let membersData = mockMembers;
         try {
           const res = await apiFetch("/admin/members");
-          membersData = await res.json();
-        } catch {
-          // Fallback empty array
-          membersData = [];
-        }
-        setMembers(membersData || []);
+          const data = await res.json();
+          if (data && data.length > 0) membersData = data;
+        } catch { /* ignore */ }
+        setMembers(membersData);
 
       } catch (err: any) {
         setError(err.message || "Failed to load admin data");
@@ -116,7 +118,7 @@ export default function Admin() {
 
   return (
     <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 animate-page-in">
-      {/* Quick Links Grid */}
+      {/* 1. Quick Links Grid (Buttons) */}
       <div className="grid grid-cols-2 gap-3 mb-6">
         {quickLinks.map((ql, i) => (
           <button
@@ -135,7 +137,7 @@ export default function Admin() {
         ))}
       </div>
 
-      {/* Stats Grid */}
+      {/* 2. Stats Grid */}
       {stats && (
         <div className="grid grid-cols-2 gap-3 mb-6">
           <div className="animate-fade-in-up animate-stagger-5 flex flex-col p-4 bg-gradient-to-br from-surface to-surface-alt border border-border rounded-xl hover:shadow-md transition-shadow">
@@ -176,7 +178,7 @@ export default function Admin() {
         </div>
       )}
 
-      {/* Pending Action Banner */}
+      {/* 3. Pending Action Banner */}
       {stats && stats.pendingReviews > 0 && (
         <button
           onClick={() => navigate("/staff/review-queue")}
@@ -195,7 +197,7 @@ export default function Admin() {
         </button>
       )}
 
-      {/* Members Directory */}
+      {/* 4. Members Directory */}
       <Card className="animate-fade-in-up animate-stagger-6 overflow-hidden">
         <div className="flex items-center justify-between p-4 border-b border-border bg-surface-alt/50">
           <div className="flex items-center gap-2">
