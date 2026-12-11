@@ -355,15 +355,60 @@ export default function Splash() {
 
  <div className="flex-1"></div>
 
- <div className="px-8 mb-6" style={{ animation: "slideUp 0.8s ease-out 0.2s both" }}>
- <p className="text-sm font-bold text-plu-yellow uppercase tracking-[0.3em] mb-3">Welcome to</p>
- <h1 className="text-4xl font-black text-white leading-[1.1] tracking-tight mb-3">
- Patriotic<br />League of<br /><span className="text-plu-yellow">Uganda</span>
- </h1>
- <p className="text-sm text-white/60 leading-relaxed max-w-xs">
- To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
- </p>
- </div>
+ <div className="px-6 mb-6" style={{ animation: "slideUp 0.8s ease-out 0.2s both" }}>
+    <div className="flex items-center gap-3 mb-4">
+      <img src="/plu-logo-96.png" alt="PLU" className="w-10 h-10 rounded-full ring-2 ring-plu-yellow/50" />
+      <div>
+        <p className="text-[10px] font-bold text-plu-yellow uppercase tracking-[0.25em]">Patriotic League of Uganda</p>
+        <p className="text-[10px] text-white/50 font-medium mt-0.5">One God · One People · One Army</p>
+      </div>
+    </div>
+
+    <div className="relative w-full overflow-hidden rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl p-4 shadow-2xl">
+      <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-plu-yellow via-plu-red to-plu-yellow" />
+      <div className="relative h-[88px] overflow-hidden mt-1">
+
+        <div className="plu-data-slide">
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Vision</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda where every citizen contributes to national development.</p>
+        </div>
+
+        <div className="plu-data-slide" style={{ animationDelay: "4s" }}>
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Mission</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.</p>
+        </div>
+
+        <div className="plu-data-slide" style={{ animationDelay: "8s" }}>
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Journey</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">From the MK Movement (April 2022) to the Patriotic League of Uganda (February 7, 2024) — built on service and national pride.</p>
+        </div>
+
+        <div className="plu-data-slide" style={{ animationDelay: "12s" }}>
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Momentum</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">Over 255,000 online registrations across 146 districts. Kitgum leads with 26,706 endorsements, ahead of Kampala.</p>
+        </div>
+
+        <div className="plu-data-slide" style={{ animationDelay: "16s" }}>
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Reach</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">Active chapters in the UK, Ireland, and Australia. Nearly 1,400 diaspora patriots registered. A truly global movement.</p>
+        </div>
+
+        <div className="plu-data-slide" style={{ animationDelay: "20s" }}>
+          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Leader</p>
+          <p className="text-[11px] text-white/80 leading-relaxed">Chaired by Gen. Muhoozi Kainerugaba — Chief of Defence Forces and Senior Presidential Advisor on Special Operations.</p>
+        </div>
+
+      </div>
+      <div className="flex justify-center gap-1.5 mt-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-plu-yellow"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+      </div>
+    </div>
+  </div>
 
  <div className="px-6 pb-8" style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}>
  <div className="bg-white/[0.08] backdrop-blur-2xl border border-white/15 rounded-3xl p-6 shadow-2xl">
@@ -401,7 +446,7 @@ export default function Splash() {
  aria-invalid={!!fieldError.identifier}
  aria-describedby={fieldError.identifier? "identifier-error": undefined}
  placeholder={t("auth.identifierPlaceholder")}
- className={`w-full pl-11 pr-10 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]"border-plu-red/60": "border-white/10"}`}
+ className={`w-full pl-11 pr-10 py-3.5 bg-[#16181c] border rounded-xl text-white placeholder-white/40 ${fieldError.identifier ? "border-plu-red/60" : "border-white/20"}`}
  />
  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
  {identifier && (
@@ -435,7 +480,7 @@ export default function Splash() {
  aria-invalid={!!fieldError.pin}
  aria-describedby={fieldError.pin? "pin-error": undefined}
  placeholder={t("auth.pinPlaceholder")}
- className={`w-full pl-11 pr-11 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]"border-plu-red/60": "border-white/10"}`}
+ className={`w-full pl-11 pr-11 py-3.5 bg-[#16181c] border rounded-xl text-white placeholder-white/40 font-mono tracking-[0.3em] ${fieldError.pin ? "border-plu-red/60" : "border-white/20"}`}
  />
  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
  <button type="button" onClick={() => setShowPin(!showPin)} aria-label={showPin? "Hide PIN": "Show PIN"}
@@ -823,7 +868,7 @@ export default function Splash() {
  @keyframes loginFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
  @keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
  @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.15) translate(-2%, -1%); } }
- @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
+ @keyframes pluDataFade{0%,100%{opacity:0;transform:translateY(8px)}3%,14%{opacity:1;transform:translateY(0)}17%{opacity:0;transform:translateY(-8px)}} .plu-data-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;animation:pluDataFade 24s infinite} .plu-data-slide:nth-child(2){animation-delay:4s} .plu-data-slide:nth-child(3){animation-delay:8s} .plu-data-slide:nth-child(4){animation-delay:12s} .plu-data-slide:nth-child(5){animation-delay:16s} .plu-data-slide:nth-child(6){animation-delay:20s} @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
  `}</style>
  </div>
 );
