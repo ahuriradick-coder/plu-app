@@ -322,561 +322,484 @@ export default function Splash() {
  } catch (err: any) { setError(explainError(err)); }
  finally { setBusy(false); }
  }
- return (<div className="fixed inset-0 z-50 overflow-hidden bg-ink-900 font-sans">
- {showLogin && (
- <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto" style={{ animation: "loginFadeIn 1s ease-out" }}>
- <div className="absolute inset-0 z-0 overflow-hidden">
- <div className="absolute inset-0 w-full h-full" style={{ animation: "kenBurns 25s ease-in-out infinite alternate" }}>
- <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top" />
- </div>
- <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/85 to-ink-900/30"></div>
- <div className="absolute inset-0 bg-gradient-to-br from-plu-red/10 via-transparent to-plu-yellow/10"></div>
- </div>
-
- <div className="relative z-10 flex flex-col min-h-screen">
- <h1 className="sr-only">Sign in to PLU Mobi</h1>
-
- <header className="flex items-center justify-between px-6 pt-6 pb-4">
- <div className="flex items-center gap-2">
- <img src="/plu-logo-96.png" alt="PLU" className="w-8 h-8 rounded-full ring-2 ring-plu-yellow/40" />
- <div>
- <p className="text-[10px] font-bold text-plu-yellow tracking-[0.25em] uppercase">PLU Mobi</p>
- <p className="text-[9px] text-white/50 font-medium">v3.0 Secure</p>
-            <p className="text-[9px] text-plu-yellow/90 font-bold tracking-[0.2em] uppercase">One God · One People · One Army</p>
- </div>
- </div>
- <div className="flex items-center gap-2">
- <div className="flex items-center gap-1.5 bg-green-500/20 border border-green-400/30 rounded-full px-2.5 py-1">
- <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
- <span className="text-[9px] text-green-300 font-bold uppercase tracking-wider">Online</span>
- </div>
- </div>
- </header>
-
- <div className="flex-1"></div>
-
- <div className="px-6 mb-6" style={{ animation: "slideUp 0.8s ease-out 0.2s both" }}>
-    <div className="flex items-center gap-3 mb-4">
-      <img src="/plu-logo-96.png" alt="PLU" className="w-10 h-10 rounded-full ring-2 ring-plu-yellow/50" />
-      <div>
-        <p className="text-[10px] font-bold text-plu-yellow uppercase tracking-[0.25em]">Patriotic League of Uganda</p>
-        <p className="text-[10px] text-white/50 font-medium mt-0.5">One God · One People · One Army</p>
+   return (
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#0a0a0a] font-sans selection:bg-[#FFD400] selection:text-black">
+      
+      {/* ================= BACKGROUND ================= */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 w-full h-full" style={{ animation: "kenBurns 30s ease-in-out infinite alternate" }}>
+          <img src="/splash/mk-portrait.jpg" alt="" className="w-full h-full object-cover object-top opacity-40" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#E60012]/10 via-transparent to-[#FFD400]/10"></div>
       </div>
+
+      {/* ================= MAIN CONTAINER ================= */}
+      <div className="relative z-10 flex flex-col min-h-screen overflow-y-auto custom-scrollbar">
+        
+        {/* ===== HEADER ===== */}
+        <header className="flex items-center justify-between px-6 pt-6 pb-2 animate-fade-in-down">
+          <div className="flex items-center gap-3">
+            <img src="/plu-logo-96.png" alt="PLU" className="w-10 h-10 rounded-full ring-2 ring-[#FFD400]/50 shadow-[0_0_15px_rgba(255,212,0,0.3)]" />
+            <div>
+              <p className="text-[11px] font-black text-[#FFD400] tracking-[0.25em] uppercase">PLU Mobi</p>
+              <p className="text-[9px] text-white/50 font-medium">v3.0 Secure</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 bg-green-500/10 border border-green-500/30 rounded-full px-3 py-1.5 backdrop-blur-md">
+            <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_5px_#4ade80]"></span>
+            <span className="text-[9px] text-green-400 font-bold uppercase tracking-wider">Online</span>
+          </div>
+        </header>
+
+        {/* ===== WELCOMING HERO ===== */}
+        <div className="px-6 mt-6 mb-4 animate-slide-up-1">
+          <h1 className="text-4xl font-black text-white leading-tight tracking-tight drop-shadow-lg">
+            Welcome to <br/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFD400] to-[#E60012]">The Movement.</span>
+          </h1>
+          <p className="text-[11px] text-[#FFD400] font-bold tracking-[0.25em] uppercase mt-2 drop-shadow-sm">
+            One God · One People · One Army
+          </p>
+        </div>
+
+        {/* ===== ANIMATED DATA CARD ===== */}
+        <div className="px-6 mb-6 animate-slide-up-2">
+          <div className="relative w-full overflow-hidden rounded-2xl bg-[#0a0a0a]/80 border-2 border-transparent backdrop-blur-xl p-5 shadow-[0_0_30px_rgba(255,212,0,0.1)] plu-card-pulse" 
+               style={{ backgroundImage: "linear-gradient(#0a0a0a, #0a0a0a), linear-gradient(135deg, #FFD400, #E60012)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" }}>
+            
+            <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-[#FFD400] via-[#E60012] to-[#FFD400] animate-shimmer" />
+            
+            <div className="relative h-[100px] overflow-hidden">
+              <div className="plu-data-slide">
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Vision</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda where every citizen contributes to national development.</p>
+              </div>
+              <div className="plu-data-slide" style={{ animationDelay: "4s" }}>
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Mission</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.</p>
+              </div>
+              <div className="plu-data-slide" style={{ animationDelay: "8s" }}>
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Journey</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">From the MK Movement (April 2022) to the Patriotic League of Uganda (February 7, 2024) — built on service and national pride.</p>
+              </div>
+              <div className="plu-data-slide" style={{ animationDelay: "12s" }}>
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Momentum</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">Over 255,000 online registrations across 146 districts. Kitgum leads with 26,706 endorsements, ahead of Kampala.</p>
+              </div>
+              <div className="plu-data-slide" style={{ animationDelay: "16s" }}>
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Reach</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">Active chapters in the UK, Ireland, and Australia. Nearly 1,400 diaspora patriots registered. A truly global movement.</p>
+              </div>
+              <div className="plu-data-slide" style={{ animationDelay: "20s" }}>
+                <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Leader</p>
+                <p className="text-[12px] text-white/90 font-medium leading-relaxed">Chaired by Gen. Muhoozi Kainerugaba — Chief of Defence Forces and Senior Presidential Advisor on Special Operations.</p>
+              </div>
+            </div>
+            
+            <div className="flex justify-center gap-1.5 mt-3">
+              <span className="w-2 h-2 rounded-full bg-[#FFD400] shadow-[0_0_8px_#FFD400]"></span>
+              <span className="w-2 h-2 rounded-full bg-white/20"></span>
+              <span className="w-2 h-2 rounded-full bg-white/20"></span>
+              <span className="w-2 h-2 rounded-full bg-white/20"></span>
+              <span className="w-2 h-2 rounded-full bg-white/20"></span>
+              <span className="w-2 h-2 rounded-full bg-white/20"></span>
+            </div>
+          </div>
+        </div>
+
+        {/* ===== AUTH FORM CONTAINER ===== */}
+        <div className="px-6 pb-8 animate-slide-up-3">
+          <div className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+            
+            {/* Decorative gradient line */}
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#FFD400] via-[#E60012] to-[#FFD400] opacity-80" />
+
+            {/* Alerts */}
+            {error && (
+              <div role="alert" className="mb-5 p-3.5 bg-[#E60012]/20 border border-[#E60012]/50 text-white rounded-xl text-xs font-medium flex items-start gap-2.5 animate-shake backdrop-blur-md">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#E60012]" />
+                <span>{error}</span>
+              </div>
+            )}
+            {success && (
+              <div role="status" className="mb-5 p-3.5 bg-green-500/20 border border-green-500/50 text-white rounded-xl text-xs font-medium flex items-start gap-2.5 animate-fade-in backdrop-blur-md">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-green-400" />
+                <span>{success}</span>
+              </div>
+            )}
+
+            {/* LOGIN VIEW */}
+            {view === "login" && (
+              <form onSubmit={submitLogin} className="space-y-4" noValidate>
+                <div>
+                  <label htmlFor="identifier" className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5 ml-1">
+                    PC Number or Phone
+                  </label>
+                  <div className="relative group">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 group-focus-within:text-[#FFD400] transition-colors" />
+                    <input
+                      id="identifier" ref={firstRef} type="text" inputMode="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
+                      value={identifier} onChange={e => { setIdentifier(e.target.value); setFieldError(f => ({...f, identifier: "" })); }}
+                      placeholder="PC number, email or phone (e.g. PC-001)"
+                      className="w-full h-14 pl-12 pr-10 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 text-[15px] focus:outline-none focus:bg-white/5 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all"
+                    />
+                    {identifier && (
+                      <button type="button" onClick={() => setIdentifier("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-1 transition-colors">
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  {fieldError.identifier && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1 font-medium">{fieldError.identifier}</p>}
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5 ml-1">
+                    <label htmlFor="pin" className="block text-[11px] font-bold text-white/60 uppercase tracking-wider">
+                      6-Digit PIN
+                    </label>
+                    <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[11px] font-bold text-[#FFD400] hover:text-white transition-colors">
+                      Forgot PIN?
+                    </button>
+                  </div>
+                  <div className="relative group">
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 group-focus-within:text-[#FFD400] transition-colors" />
+                    <input
+                      id="pin" type={showPin ? "text" : "password"} inputMode="numeric" autoComplete="current-password" maxLength={6}
+                      value={pin} onChange={e => { setPin(e.target.value.replace(/\D/g, "").slice(0, 6)); setFieldError(f => ({...f, pin: "" })); }}
+                      placeholder="••••••"
+                      className="w-full h-14 pl-12 pr-12 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 font-mono tracking-[0.3em] text-lg focus:outline-none focus:bg-white/5 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all"
+                    />
+                    <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors">
+                      {showPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                  {fieldError.pin && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1 font-medium">{fieldError.pin}</p>}
+                </div>
+
+                <div className="space-y-3 pt-1">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none group">
+                    <div className="relative flex items-center justify-center w-5 h-5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
+                      <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span className="text-[13px] text-white/60 group-hover:text-white/80 transition-colors">Keep me signed in for 30 days</span>
+                  </label>
+
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                    <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
+                      <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setFieldError(f => ({...f, consent: "" })); }} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span className="text-[13px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
+                      I agree to the{" "}
+                      <button type="button" onClick={() => setModal("terms")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Terms</button>{" "}
+                      and{" "}
+                      <button type="button" onClick={() => setModal("privacy")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Privacy Policy</button>
+                    </span>
+                  </label>
+                  {fieldError.consent && <p className="text-[11px] text-[#E60012] ml-1 font-medium">{fieldError.consent}</p>}
+                </div>
+
+                <button
+                  type="submit" disabled={busy}
+                  className="w-full mt-4 h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] relative overflow-hidden group"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shimmer" />
+                  {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
+                  {busy ? "Signing in..." : "Sign In"}
+                </button>
+
+                <div className="text-center pt-4 mt-2 border-t border-white/5">
+                  <p className="text-[13px] text-white/50">
+                    New to PLU?{" "}
+                    <button type="button" onClick={() => { setView("register"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[#FFD400] font-bold hover:text-white transition-colors inline-flex items-center gap-1">
+                      Create Account <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </p>
+                </div>
+              </form>
+            )}
+
+            {/* REGISTER VIEW (Keeping fields intact, matching style) */}
+            {view === "register" && (
+              <form onSubmit={submitRegister} className="space-y-4 animate-fade-in" noValidate>
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="text-xl font-black text-white">Create Account</h2>
+                  <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); setFieldError({}); }} className="text-xs text-white/60 hover:text-white flex items-center gap-1 transition-colors">
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                </div>
+                <p className="text-[12px] text-white/50 mb-4">Join PLU Mobi. Your PC number is issued immediately.</p>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Full Name</label>
+                  <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder="Your full name" required
+                    className={"w-full h-12 px-4 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all" + (fieldError.regName? " border-[#E60012]/60" : " border-white/10")} />
+                  {fieldError.regName && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regName}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Phone Number</label>
+                  <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099" required
+                    className={"w-full h-12 px-4 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all" + (fieldError.regPhone? " border-[#E60012]/60" : " border-white/10")} />
+                  {fieldError.regPhone && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regPhone}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">6-Digit PIN</label>
+                  <div className="relative">
+                    <input type={regShowPin? "text": "password"} inputMode="numeric" maxLength={6} value={regPin}
+                      onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN" required
+                      className={"w-full h-12 px-4 pr-12 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all" + (fieldError.regPin? " border-[#E60012]/60" : " border-white/10")} />
+                    <button type="button" onClick={() => setRegShowPin(!regShowPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors">
+                      {regShowPin? <EyeOff className="w-4 h-4" />: <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                  {fieldError.regPin && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regPin}</p>}
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Sex</label>
+                    <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
+                      className={"w-full h-12 px-3 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:border-[#FFD400] transition-all" + (fieldError.regSex? " border-[#E60012]/60" : " border-white/10")}>
+                      <option value="" className="bg-[#0a0a0a]">Select</option>
+                      <option value="MALE" className="bg-[#0a0a0a]">Male</option>
+                      <option value="FEMALE" className="bg-[#0a0a0a]">Female</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Age</label>
+                    <input type="number" value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18" min="16" max="120"
+                      className={"w-full h-12 px-3 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#FFD400] transition-all" + (fieldError.regAge? " border-[#E60012]/60" : " border-white/10")} />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Pathway</label>
+                  <div className="grid grid-cols-2 gap-2 p-1 bg-black/40 border border-white/10 rounded-xl">
+                    <button type="button" onClick={() => setRegPathway("UGANDA")} className={"py-2 rounded-lg text-sm font-bold transition-all " + (regPathway === "UGANDA"? "bg-[#FFD400] text-black shadow-lg" : "text-white/60 hover:text-white")}>Uganda</button>
+                    <button type="button" onClick={() => setRegPathway("DIASPORA")} className={"py-2 rounded-lg text-sm font-bold transition-all " + (regPathway === "DIASPORA"? "bg-[#FFD400] text-black shadow-lg" : "text-white/60 hover:text-white")}>Diaspora</button>
+                  </div>
+                </div>
+
+                {regPathway === "UGANDA" ? (
+                  <UgandaLocationSelect value={regLocationObj} onChange={setRegLocationObj} errors={{ region: fieldError.regLocation, district: fieldError.regLocation, subCounty: fieldError.regSubCounty, village: fieldError.regVillage }} />
+                ) : (
+                  <DiasporaLocationSelect value={regDiaspora} onChange={setRegDiaspora} />
+                )}
+
+                <label className="flex items-start gap-2.5 cursor-pointer select-none group pt-1">
+                  <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
+                    <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
+                    <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                  </div>
+                  <span className="text-[13px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
+                    I agree to the <button type="button" onClick={() => setModal("terms")} className="text-[#FFD400] hover:underline font-medium">Terms</button> and <button type="button" onClick={() => setModal("privacy")} className="text-[#FFD400] hover:underline font-medium">Privacy Policy</button>
+                  </span>
+                </label>
+                {fieldError.regConsent && <p className="text-[11px] text-[#E60012]">{fieldError.regConsent}</p>}
+
+                <button type="submit" disabled={busy}
+                  className="w-full h-14 mt-2 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] disabled:opacity-50 transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)]">
+                  {busy? <Loader2 className="w-5 h-5 animate-spin" />: <User className="w-5 h-5" />}
+                  {busy? "Creating..." : "Create Account"}
+                </button>
+              </form>
+            )}
+
+            {/* SUCCESS VIEW */}
+            {view === "success" && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="text-center pt-4">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-500/10 border border-green-500/30 mb-4 shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+                    <CheckCircle2 className="w-10 h-10 text-green-400" />
+                  </div>
+                  <h2 className="text-2xl font-black text-white mb-1">Account Created</h2>
+                  <p className="text-sm text-white/60">Welcome to PLU Mobi</p>
+                </div>
+
+                {regSuccessPc && (
+                  <div className="p-5 bg-[#FFD400]/10 border border-[#FFD400]/30 rounded-xl text-center">
+                    <p className="text-[10px] text-[#FFD400] uppercase tracking-widest font-bold mb-1">Your PC Number</p>
+                    <p className="text-3xl font-black text-[#FFD400] font-mono tracking-wider drop-shadow-md">{regSuccessPc}</p>
+                    <p className="text-[10px] text-white/50 mt-2">Save this - it is your permanent member ID</p>
+                  </div>
+                )}
+
+                <div className="bg-black/40 border border-white/10 rounded-xl p-4">
+                  <p className="text-xs font-bold text-white uppercase tracking-wider mb-3">What happens next</p>
+                  <ul className="space-y-3 text-[13px] text-white/70">
+                    <li className="flex items-start gap-2"><span className="text-[#FFD400] mt-0.5">●</span><span>Your ID photo is under review. Approval typically takes up to 24 hours.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-[#FFD400] mt-0.5">●</span><span>A confirmation email has been sent to your registered address.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-[#FFD400] mt-0.5">●</span><span>Once approved, your PLU card will be issued.</span></li>
+                  </ul>
+                </div>
+
+                <button type="button" onClick={() => navigate("/dashboard")}
+                  className="w-full h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)]">
+                  Continue to Dashboard <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            {/* MFA, FORGOT, RESET VIEWS (Kept intact with modern styling) */}
+            {view === "mfa" && (
+              <form onSubmit={submitMfa} className="space-y-4 animate-fade-in" noValidate>
+                <div>
+                  <h2 className="text-lg font-bold text-white mb-1">Two-factor verification</h2>
+                  <p className="text-[13px] text-white/60 mb-4">Enter the 6-digit code from your authenticator app.</p>
+                  <input ref={mfaRef} type="text" inputMode="numeric" maxLength={8} value={mfaCode}
+                    onChange={e => setMfaCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))}
+                    placeholder="000000"
+                    className="w-full h-14 px-4 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 text-center tracking-[0.5em] font-mono text-xl focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all" required />
+                </div>
+                <button type="submit" disabled={busy || mfaCode.length < 6}
+                  className="w-full h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] disabled:opacity-50 transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)]">
+                  {busy? <Loader2 className="w-5 h-5 animate-spin" />: <ShieldCheck className="w-5 h-5" />}
+                  {busy? "Verifying..." : "Verify"}
+                </button>
+                <button type="button" onClick={() => { setView("login"); setMfaCode(""); setMfaToken(""); setError(""); }}
+                  className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1 py-2">
+                  <ArrowLeft className="w-3 h-3" /> Back to sign in
+                </button>
+              </form>
+            )}
+
+            {view === "forgot" && (
+              <form onSubmit={submitForgot} className="space-y-4 animate-fade-in" noValidate>
+                <div>
+                  <h2 className="text-lg font-bold text-white mb-1">Reset your PIN</h2>
+                  <p className="text-[13px] text-white/60 mb-4">Enter your phone number or email. We will send a reset code.</p>
+                  <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email" maxLength={50} required
+                    className="w-full h-14 px-4 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 text-[15px] focus:outline-none focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400] transition-all" />
+                </div>
+                <button type="submit" disabled={busy}
+                  className="w-full h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] disabled:opacity-50 transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)]">
+                  {busy? <Loader2 className="w-5 h-5 animate-spin" />: <Mail className="w-5 h-5" />}
+                  {busy? "Sending..." : "Send Reset Code"}
+                </button>
+                <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
+                  className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1 py-2">
+                  <ArrowLeft className="w-3 h-3" /> Back to sign in
+                </button>
+              </form>
+            )}
+
+            {view === "reset" && (
+              <form onSubmit={submitReset} className="space-y-4 animate-fade-in" noValidate>
+                <div>
+                  <h2 className="text-lg font-bold text-white mb-1">Enter reset code</h2>
+                  <p className="text-[13px] text-white/60 mb-4">Paste the code from your email, then choose a new 6-digit PIN.</p>
+                  <input type="text" value={resetToken} onChange={e => setResetToken(e.target.value.trim())} placeholder="Reset code" required
+                    className="w-full h-12 mb-3 px-4 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#FFD400] transition-all" />
+                  <div className="relative">
+                    <input type={showNewPin? "text": "password"} inputMode="numeric" maxLength={6} value={newPin} onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="New 6-digit PIN" required
+                      className="w-full h-14 px-4 pr-12 bg-black/40 border border-white/10 rounded-xl text-white placeholder-white/30 font-mono tracking-widest text-lg focus:outline-none focus:border-[#FFD400] transition-all" />
+                    <button type="button" onClick={() => setShowNewPin(!showNewPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors">
+                      {showNewPin? <EyeOff className="w-5 h-5" />: <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" disabled={busy || newPin.length !== 6 || !resetToken}
+                  className="w-full h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.98] disabled:opacity-50 transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)]">
+                  {busy? <Loader2 className="w-5 h-5 animate-spin" />: <CheckCircle2 className="w-5 h-5" />}
+                  {busy? "Updating..." : "Set New PIN"}
+                </button>
+                <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
+                  className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1 py-2">
+                  <ArrowLeft className="w-3 h-3" /> Back to sign in
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* ===== FOOTER ===== */}
+          {view === "login" && (
+            <div className="animate-fade-in">
+              <div className="mt-6 flex items-center justify-center gap-6 text-[11px] font-medium text-white/40">
+                <button type="button" onClick={() => setModal("privacy")} className="hover:text-[#FFD400] transition-colors">Privacy</button>
+                <span className="w-1 h-1 bg-white/20 rounded-full"></span>
+                <button type="button" onClick={() => setModal("terms")} className="hover:text-[#FFD400] transition-colors">Terms</button>
+                <span className="w-1 h-1 bg-white/20 rounded-full"></span>
+                <button type="button" onClick={() => setModal("support")} className="hover:text-[#FFD400] transition-colors">Support</button>
+              </div>
+              <p className="text-center text-[9px] text-white/20 mt-4 tracking-[0.2em] uppercase font-medium">
+                2026 Patriotic League of Uganda
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ===== SPLASH INTRO ANIMATION (Kept intact) ===== */}
+      {!showLogin && (
+        <>
+          <div className={"absolute top-0 left-0 right-0 h-1/2 bg-[#e9e4da] overflow-hidden transition-transform duration-1000 ease-in-out z-40 " + (exiting? "-translate-y-full": "translate-y-0")}>
+            <div className="absolute inset-0" style={{ animation: "pluPush 10s ease-out forwards" }}>
+              <img src="/splash/mk-portrait.jpg" alt="Gen. Muhoozi" className="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <div className={"absolute bottom-0 left-0 right-0 h-1/2 bg-[#ffff01] flex items-center justify-center overflow-hidden transition-transform duration-1000 ease-in-out z-40 " + (exiting? "translate-y-full": "translate-y-0")}>
+            <div className="relative w-[70%] max-w-[300px] aspect-[382/523]" style={{ animation: "pluDrift 10s ease-out forwards" }}>
+              <img src="/splash/layers/ribbon.png" alt="" className="absolute top-[10%] left-[15%] w-[72%]" style={{ animation: "pluWipeX 1s ease-out 0.5s both" }} />
+              <img src="/splash/layers/lion.png" alt="" className="absolute top-[27%] left-[20%] w-[62%]" style={{ animation: "pluLionIn 1.5s ease-out 1s both" }} />
+              <img src="/splash/layers/line1.png" alt="" className="absolute top-[59%] left-[10%] w-[79%]" style={{ animation: "pluUp 1s ease-out 2.5s both" }} />
+              <img src="/splash/layers/line2.png" alt="" className="absolute top-[71%] left-[18%] w-[65%]" style={{ animation: "pluUp 1s ease-out 3s both" }} />
+              <img src="/splash/layers/line3.png" alt="" className="absolute top-[86%] left-[25%] w-[54%]" style={{ animation: "pluUp 1s ease-out 3.5s both" }} />
+            </div>
+          </div>
+          <div className={"absolute top-1/2 left-0 right-0 h-2 -mt-1 bg-black/10 transition-opacity duration-500 z-50 " + (exiting? "opacity-0": "opacity-100")}>
+            <div className="h-full bg-gradient-to-r from-black via-[#FFD400] to-[#E60012]" style={{ animation: "loadBar 10s linear forwards" }}></div>
+          </div>
+        </>
+      )}
+
+      {PolicyModal()}
+
+      {/* ===== GLOBAL STYLES & ANIMATIONS ===== */}
+      <style>{`
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp1 { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp2 { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp3 { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+        
+        .animate-fade-in-down { animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .animate-slide-up-1 { animation: slideUp1 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+        .animate-slide-up-2 { animation: slideUp2 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+        .animate-slide-up-3 { animation: slideUp3 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out both; }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+        
+        @keyframes shimmer { 100% { transform: translateX(100%); } }
+        .animate-shimmer { animation: shimmer 2s infinite; }
+        
+        @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.1) translate(-1%, -1%); } }
+        @keyframes loadBar { 0% { width: 0%; } 100% { width: 100%; } }
+        @keyframes pluPush { to { transform: scale(1.22); } }
+        @keyframes pluDrift { to { transform: scale(1.07); } }
+        @keyframes pluWipeX { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+        @keyframes pluLionIn { 0% { clip-path: inset(100% 0 0); transform: translateY(14px) scale(1.05); } 100% { clip-path: inset(0 0 0 0); transform: translateY(0) scale(1); } }
+        @keyframes pluUp { 0% { transform: translateY(100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        
+        @keyframes pluCardPulse { 0%,100% { box-shadow: 0 0 20px rgba(255,212,0,0.1); } 50% { box-shadow: 0 0 30px rgba(230,0,18,0.2); } }
+        .plu-card-pulse { animation: pluCardPulse 6s infinite; }
+        
+        @keyframes pluDataFade { 0% { opacity: 0; transform: translateY(8px); } 4%,14% { opacity: 1; transform: translateY(0); } 18%,100% { opacity: 0; transform: translateY(-8px); } }
+        .plu-data-slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; animation: pluDataFade 24s infinite; }
+        .plu-data-slide:nth-child(2) { animation-delay: 4s; }
+        .plu-data-slide:nth-child(3) { animation-delay: 8s; }
+        .plu-data-slide:nth-child(4) { animation-delay: 12s; }
+        .plu-data-slide:nth-child(5) { animation-delay: 16s; }
+        .plu-data-slide:nth-child(6) { animation-delay: 20s; }
+      `}</style>
     </div>
-
-    <div className="relative w-full overflow-hidden rounded-2xl bg-[#0a0a0a]/90 border-2 border-transparent backdrop-blur-xl p-4 shadow-[0_0_30px_rgba(255,212,0,0.15)] plu-card-pulse" style={{ backgroundImage: "linear-gradient(#0a0a0a, #0a0a0a), linear-gradient(135deg, #FFD400, #E60012)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" }}>
-      <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-plu-yellow via-plu-red to-plu-yellow" />
-      <div className="relative h-[88px] overflow-hidden mt-1">
-
-        <div className="plu-data-slide">
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Vision</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda where every citizen contributes to national development.</p>
-        </div>
-
-        <div className="plu-data-slide" style={{ animationDelay: "4s" }}>
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Mission</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.</p>
-        </div>
-
-        <div className="plu-data-slide" style={{ animationDelay: "8s" }}>
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Journey</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">From the MK Movement (April 2022) to the Patriotic League of Uganda (February 7, 2024) — built on service and national pride.</p>
-        </div>
-
-        <div className="plu-data-slide" style={{ animationDelay: "12s" }}>
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Momentum</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">Over 255,000 online registrations across 146 districts. Kitgum leads with 26,706 endorsements, ahead of Kampala.</p>
-        </div>
-
-        <div className="plu-data-slide" style={{ animationDelay: "16s" }}>
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Reach</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">Active chapters in the UK, Ireland, and Australia. Nearly 1,400 diaspora patriots registered. A truly global movement.</p>
-        </div>
-
-        <div className="plu-data-slide" style={{ animationDelay: "20s" }}>
-          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Leader</p>
-          <p className="text-[11px] text-white font-medium leading-relaxed">Chaired by Gen. Muhoozi Kainerugaba — Chief of Defence Forces and Senior Presidential Advisor on Special Operations.</p>
-        </div>
-
-      </div>
-      <div className="flex justify-center gap-1.5 mt-2">
-        <span className="w-2 h-2 rounded-full bg-[#FFD400] shadow-[0_0_8px_#FFD400]"></span>
-        <span className="w-2 h-2 rounded-full bg-white/30"></span>
-        <span className="w-2 h-2 rounded-full bg-white/30"></span>
-        <span className="w-2 h-2 rounded-full bg-white/30"></span>
-        <span className="w-2 h-2 rounded-full bg-white/30"></span>
-        <span className="w-2 h-2 rounded-full bg-white/30"></span>
-      </div>
-    </div>
-  </div>
-
- <div className="px-6 pb-8" style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}>
- <div className="bg-white/[0.08] backdrop-blur-2xl border border-white/15 rounded-3xl p-6 shadow-2xl">
-
- {error && (
- <div role="alert" className="mb-4 p-3 bg-plu-red/90 text-white rounded-xl text-xs font-medium flex items-start gap-2 animate-[shake_0.5s_ease-in-out]">
- <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
- <span>{error}</span>
- </div>
-)}
- {success && (
- <div role="status" aria-live="polite" className="mb-4 p-3 bg-green-500/90 text-white rounded-xl text-xs font-medium flex items-start gap-2">
- <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" />
- <span>{success}</span>
- </div>
-)}
-
- {view === "login" && (
- <form onSubmit={submitLogin} className="space-y-4" noValidate>
- <div>
- <label htmlFor="identifier" className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-2">
- PC Number or Phone
- </label>
- <div className="relative">
- <input
- id="identifier"
- ref={firstRef}
- type="text"
- inputMode="email"
- autoComplete="username"
- autoCapitalize="none"
- spellCheck={false}
- value={identifier}
- onChange={e => { setIdentifier(e.target.value); setFieldError(f => ({...f, identifier: "" })); }}
- aria-invalid={!!fieldError.identifier}
- aria-describedby={fieldError.identifier? "identifier-error": undefined}
- placeholder={t("auth.identifierPlaceholder")}
- className={`w-full pl-11 pr-10 py-3.5 bg-[#16181c] border rounded-xl text-white placeholder-white/40 ${fieldError.identifier ? "border-plu-red/60" : "border-white/20"}`}
- />
- <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
- {identifier && (
- <button type="button" aria-label="Clear identifier" onClick={() => setIdentifier("")}
- className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-1">
- <X className="w-4 h-4" />
- </button>
-)}
- </div>
- {fieldError.identifier && (
- <p id="identifier-error" className="text-[11px] text-plu-red/90 mt-1.5">{fieldError.identifier}</p>
-)}
- </div>
-
- <div>
- <div className="flex items-center justify-between mb-2">
- <label htmlFor="pin" className="text-[10px] font-bold text-white/50 uppercase tracking-widest">6-Digit PIN</label>
- <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[10px] text-plu-yellow/80 hover:text-plu-yellow font-semibold">
- Forgot PIN?
- </button>
- </div>
- <div className="relative">
- <input
- id="pin"
- type={showPin? "text": "password"}
- inputMode="numeric"
- autoComplete="current-password"
- maxLength={6}
- value={pin}
- onChange={e => { setPin(e.target.value.replace(/\D/g, "").slice(0, 6)); setFieldError(f => ({...f, pin: "" })); }}
- aria-invalid={!!fieldError.pin}
- aria-describedby={fieldError.pin? "pin-error": undefined}
- placeholder={t("auth.pinPlaceholder")}
- className={`w-full pl-11 pr-11 py-3.5 bg-[#16181c] border rounded-xl text-white placeholder-white/40 font-mono tracking-[0.3em] ${fieldError.pin ? "border-plu-red/60" : "border-white/20"}`}
- />
- <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
- <button type="button" onClick={() => setShowPin(!showPin)} aria-label={showPin? "Hide PIN": "Show PIN"}
- className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-plu-yellow transition p-1">
- {showPin? <EyeOff className="w-4 h-4" />: <Eye className="w-4 h-4" />}
- </button>
- </div>
- {fieldError.pin && (
- <p id="pin-error" className="text-[11px] text-plu-red/90 mt-1.5">{fieldError.pin}</p>
-)}
- </div>
-
- <div className="space-y-2.5">
- <label className="flex items-center gap-2 cursor-pointer select-none">
- <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)}
- className="w-4 h-4 rounded border-white/20 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- <span className="text-xs text-white/60">Keep me signed in for 30 days</span>
- </label>
-
- <label className="flex items-start gap-2 cursor-pointer select-none">
- <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setFieldError(f => ({...f, consent: "" })); }}
- aria-invalid={!!fieldError.consent}
- className="w-4 h-4 mt-0.5 rounded border-white/20 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- <span className="text-xs text-white/60 leading-snug">
- I agree to the{" "}
- <button type="button" onClick={() => setModal("terms")} className="hover:text-plu-yellow transition py-2 px-1">Terms</button>{" "}
- and{" "}
- <a href="/privacy" className="text-plu-yellow/90 hover:text-plu-yellow underline">Privacy Policy</a>
- </span>
- </label>
- {fieldError.consent && (
- <p className="text-[11px] text-plu-red/90">{fieldError.consent}</p>
-)}
- </div>
-
- <button
- type="submit"
- disabled={busy}
- aria-busy={busy}
- className="w-full mt-2 py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_8px_24px_rgba(255,255,1,0.25)] min-h-[48px]"
- >
- {busy? <Loader2 className="w-4 h-4 animate-spin" />: <LogIn className="w-4 h-4" />}
- {busy? t("auth.signingIn"): t("auth.signIn")}
- </button>
-
- <div className="text-center pt-2">
- <p className="text-xs text-white/60">
- New to PLU?{" "}
- <button type="button" onClick={() => { setView("register"); setError(""); setSuccess(""); setFieldError({}); }} className="text-plu-yellow font-bold hover:text-yellow-300 inline-flex items-center gap-1">{t("auth.createAccount")} <ArrowRight className="w-3 h-3" /></button>
- </p>
- </div>
- </form>
-)} {view === "register" && (
- <form onSubmit={submitRegister} className="space-y-3" noValidate>
- <div className="flex items-center justify-between mb-1">
- <h2 className="text-lg font-bold text-white">Create account</h2>
- <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); setFieldError({}); }} className="text-xs text-white/60 hover:text-white flex items-center gap-1">
- <ArrowLeft className="w-3 h-3" /> Back
- </button>
- </div>
- <p className="text-xs text-white/60 mb-3">Join PLU Mobi. Your PC number is issued immediately.</p>
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Full Name</label>
- <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder="Your full name" required
- className={"w-full px-4 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regName? "border-plu-red/60": "border-white/10")} />
- {fieldError.regName && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regName}</p>}
- </div>
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">ID Photo (required)</label>
- <input
- type="file"
- accept="image/jpeg,image/jpg,image/png,image/webp"
- capture="user"
- onChange={(e) => {
- const f = e.target.files?.[0];
- setRegPhoto(f || null);
- setRegPhotoPreview(f? URL.createObjectURL(f): "");
- setRegPhotoError("");
- }}
- className="block w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-plu-yellow file:text-ink-900 file:font-bold file:text-xs hover:file:bg-yellow-300 cursor-pointer"
- />
- {regPhotoPreview && (
- <div className="mt-2 flex items-center gap-3 p-2 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]">
- <img src={regPhotoPreview} alt="ID preview" className="w-14 h-14 rounded-full object-cover ring-2 ring-plu-yellow/40" />
- <div className="flex-1 min-w-0">
- <p className="text-xs text-white/80 truncate">{regPhoto?.name || "Photo"}</p>
- <p className="text-[10px] text-white/40">{regPhoto? (regPhoto.size / 1024).toFixed(0): 0} KB</p>
- </div>
- <button
- type="button"
- onClick={() => { setRegPhoto(null); setRegPhotoPreview(""); setRegPhotoError(""); }}
- className="text-white/40 hover:text-plu-red p-1"
- aria-label="Remove"
- >
- <X className="w-4 h-4" />
- </button>
- </div>
-)}
- {regPhotoError && <p className="text-[11px] text-plu-red/90 mt-1.5">{regPhotoError}</p>}
- {fieldError.regPhoto && <p className="text-[11px] text-plu-red/90 mt-1.5">{fieldError.regPhoto}</p>}
- <p className="text-[10px] text-white/40 mt-1">JPG / PNG / WEBP max 2MB</p>
- </div>
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Phone Number</label>
- <input type="tel" inputMode="tel" maxLength={15} value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099" required
- className={"w-full px-4 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regPhone? "border-plu-red/60": "border-white/10")} />
- {fieldError.regPhone && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regPhone}</p>}
- </div>
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Email (optional)</label>
- <input type="email" inputMode="email" maxLength={120} value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="you@example.com"
- className="w-full px-4 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- </div>
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">6-Digit PIN</label>
- <div className="relative">
- <input type={regShowPin? "text": "password"} inputMode="numeric" maxLength={6} value={regPin}
- onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN" required
- className={"w-full px-4 pr-11 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regPin? "border-plu-red/60": "border-white/10")} />
- <button type="button" onClick={() => setRegShowPin(!regShowPin)} aria-label="Toggle PIN"
- className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-plu-yellow p-1">
- {regShowPin? <EyeOff className="w-4 h-4" />: <Eye className="w-4 h-4" />}
- </button>
- </div>
- {fieldError.regPin && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regPin}</p>}
- </div>
-
- <div className="grid grid-cols-2 gap-2">
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Sex</label>
- <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
- className={"w-full px-3 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regSex? "border-plu-red/60": "border-white/10")}>
- <option value="" className="bg-ink-900">Select</option>
- <option value="MALE" className="bg-ink-900">Male</option>
- <option value="FEMALE" className="bg-ink-900">Female</option>
- </select>
- {fieldError.regSex && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regSex}</p>}
- </div>
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Age</label>
- <input type="number" inputMode="numeric" maxLength={3} value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18" min="16" max="120"
- className={"w-full px-3 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regAge? "border-plu-red/60": "border-white/10")} />
- {fieldError.regAge && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regAge}</p>}
- </div>
- </div>
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">National ID / Passport</label>
- <input type="text" value={regIdentity} onChange={e => setRegIdentity(e.target.value.toUpperCase())} maxLength={14}
- placeholder="CM91041234567AB or Passport"
- autoCapitalize="characters" spellCheck={false}
- className={"w-full px-4 py-3 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" + (fieldError.regIdentity? "border-plu-red/60": "border-white/10")} />
- {fieldError.regIdentity && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regIdentity}</p>}
- <p className="text-[10px] text-white/40 mt-1">Optional. Used for identity verification.</p>
- </div>
-
-
- <div>
- <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Pathway</label>
- <div className="grid grid-cols-2 gap-2">
- <button type="button" onClick={() => setRegPathway("UGANDA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "UGANDA"? "bg-plu-yellow text-ink-900": "bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]")}>Uganda</button>
- <button type="button" onClick={() => setRegPathway("DIASPORA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "DIASPORA"? "bg-plu-yellow text-ink-900": "bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]")}>Diaspora</button>
- </div>
- </div>
-
- {regPathway === "UGANDA"? (
- <>
- <UgandaLocationSelect
- value={regLocationObj}
- onChange={setRegLocationObj}
- errors={{
- region: fieldError.regLocation,
- district: fieldError.regLocation,
- subCounty: fieldError.regSubCounty,
- village: fieldError.regVillage,
- }}
- />
- </>
-): (
- <DiasporaLocationSelect
- value={regDiaspora}
- onChange={setRegDiaspora}
- />
-)}
-
- <label className="flex items-start gap-2 cursor-pointer select-none pt-1">
- <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)}
- className="w-4 h-4 mt-0.5 rounded border-white/20 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- <span className="text-xs text-white/60 leading-snug">
- I agree to the <button type="button" onClick={() => setModal("terms")} className="text-plu-yellow/90 hover:text-plu-yellow underline">Terms</button> and <button type="button" onClick={() => setModal("privacy")} className="text-plu-yellow/90 hover:text-plu-yellow underline">Privacy Policy</button>
- </span>
- </label>
- {fieldError.regConsent && <p className="text-[11px] text-plu-red/90">{fieldError.regConsent}</p>}
-
- <button type="submit" disabled={busy}
- className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px]">
- {busy? <Loader2 className="w-4 h-4 animate-spin" />: <User className="w-4 h-4" />}
- {busy? "Creating...": "Create Account"}
- </button>
- </form>
-)}
-
-
- {view === "success" && (
- <div className="space-y-4">
- <div className="text-center pt-2">
- <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-400/40 mb-3">
- <CheckCircle2 className="w-8 h-8 text-green-400" />
- </div>
- <h2 className="text-xl font-black text-white mb-1">Account Created</h2>
- <p className="text-sm text-white/60">Welcome to PLU Mobi</p>
- </div>
-
- {regSuccessPc && (
- <div className="p-4 bg-plu-yellow/10 border border-plu-yellow/40 rounded-xl text-center">
- <p className="text-[10px] text-plu-yellow uppercase tracking-widest font-bold mb-1">Your PC Number</p>
- <p className="text-2xl font-black text-plu-yellow font-mono tracking-wider">{regSuccessPc}</p>
- <p className="text-[10px] text-white/40 mt-1">Save this - it is your permanent member ID</p>
- </div>
-)}
-
- <div className="bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]">
- <p className="text-xs font-bold text-white uppercase tracking-wider mb-2">What happens next</p>
- <ul className="space-y-2 text-xs text-white/70">
- <li className="flex items-start gap-2">
- <span className="text-plu-yellow mt-0.5"></span>
- <span>Your ID photo is under review. Approval typically takes up to 24 hours.</span>
- </li>
- <li className="flex items-start gap-2">
- <span className="text-plu-yellow mt-0.5"></span>
- <span>A confirmation email has been sent to your registered address.</span>
- </li>
- <li className="flex items-start gap-2">
- <span className="text-plu-yellow mt-0.5"></span>
- <span>Once your photo is approved, your PLU card will be issued.</span>
- </li>
- <li className="flex items-start gap-2">
- <span className="text-plu-yellow mt-0.5"></span>
- <span>You can access your dashboard right now to see your card status.</span>
- </li>
- </ul>
- </div>
-
- <button
- type="button"
- onClick={() => navigate("/dashboard")}
- className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] transition-all min-h-[48px]"
- >
- Continue to Dashboard
- <ArrowRight className="w-4 h-4" />
- </button>
- </div>
-)}
- {view === "mfa" && (
- <form onSubmit={submitMfa} className="space-y-4" noValidate>
- <div>
- <h2 className="text-lg font-bold text-white mb-1">Two-factor verification</h2>
- <p className="text-xs text-white/60 mb-4">Enter the 6-digit code from your authenticator app, or a backup code.</p>
- <input
- ref={mfaRef} type="text" inputMode="numeric" autoComplete="one-time-code"
- maxLength={8} value={mfaCode}
- onChange={e => setMfaCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))}
- placeholder="000000"
- className="w-full px-4 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]"
- required
- />
- </div>
- <button type="submit" disabled={busy || mfaCode.length < 6}
- className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px]">
- {busy? <Loader2 className="w-4 h-4 animate-spin" />: <ShieldCheck className="w-4 h-4" />}
- {busy? "Verifying...": "Verify"}
- </button>
- <button type="button" onClick={() => { setView("login"); setMfaCode(""); setMfaToken(""); setError(""); }}
- className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1">
- <ArrowLeft className="w-3 h-3" /> Back to sign in
- </button>
- </form>
-)}
-
- {view === "forgot" && (
- <form onSubmit={submitForgot} className="space-y-4" noValidate>
- <div>
- <h2 className="text-lg font-bold text-white mb-1">Reset your PIN</h2>
- <p className="text-xs text-white/60 mb-4">Enter the phone number or email on your account. We will send a reset code.</p>
- <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email" maxLength={50} required
- className="w-full px-4 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- </div>
- <button type="submit" disabled={busy}
- className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px]">
- {busy? <Loader2 className="w-4 h-4 animate-spin" />: <Mail className="w-4 h-4" />}
- {busy? "Sending...": "Send Reset Code"}
- </button>
- <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
- className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1">
- <ArrowLeft className="w-3 h-3" /> Back to sign in
- </button>
- </form>
-)}
-
- {view === "reset" && (
- <form onSubmit={submitReset} className="space-y-4" noValidate>
- <div>
- <h2 className="text-lg font-bold text-white mb-1">Enter reset code</h2>
- <p className="text-xs text-white/60 mb-4">Paste the code from your email, then choose a new 6-digit PIN.</p>
- <input type="text" value={resetToken} onChange={e => setResetToken(e.target.value.trim())} placeholder="Reset code" required
- className="w-full mb-3 px-4 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- <div className="relative">
- <input type={showNewPin? "text": "password"} inputMode="numeric" maxLength={6}
- value={newPin} onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
- placeholder="New 6-digit PIN" required
- className="w-full px-4 pr-11 py-3.5 bg-[#16181c] border-[#2f3336] text-white placeholder-[#71767b]" />
- <button type="button" onClick={() => setShowNewPin(!showNewPin)} aria-label="Toggle PIN visibility"
- className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-plu-yellow transition p-1">
- {showNewPin? <EyeOff className="w-4 h-4" />: <Eye className="w-4 h-4" />}
- </button>
- </div>
- </div>
- <button type="submit" disabled={busy || newPin.length!== 6 ||!resetToken}
- className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px]">
- {busy? <Loader2 className="w-4 h-4 animate-spin" />: <CheckCircle2 className="w-4 h-4" />}
- {busy? "Updating...": "Set New PIN"}
- </button>
- <button type="button" onClick={() => { setView("login"); setError(""); setSuccess(""); }}
- className="w-full text-xs text-white/60 hover:text-white transition flex items-center justify-center gap-1">
- <ArrowLeft className="w-3 h-3" /> Back to sign in
- </button>
- </form>
-)}
- </div>
-
- {view === "login" && (
- <>
- <div className="mt-4 flex items-center justify-center gap-4 text-[10px] text-white/40">
- <button type="button" onClick={() => setModal("privacy")} className="hover:text-plu-yellow transition py-2 px-1">Privacy</button>
- <span className="w-0.5 h-0.5 bg-white/30 rounded-full"></span>
- <button type="button" onClick={() => setModal("terms")} className="hover:text-plu-yellow transition py-2 px-1">Terms</button>
- <span className="w-0.5 h-0.5 bg-white/30 rounded-full"></span>
- <button type="button" onClick={() => setModal("support")} className="hover:text-plu-yellow transition py-2 px-1">Support</button>
- </div>
- <p className="text-center text-[9px] text-white/25 mt-4 tracking-[0.2em] uppercase">
- 2026 Patriotic League of Uganda
- </p>
- </>
-)}
- </div>
- </div>
- </div>
-)}
-
- {!showLogin && (
- <>
- <div className={"absolute top-0 left-0 right-0 h-1/2 bg-[#e9e4da] overflow-hidden transition-transform duration-1000 ease-in-out z-40 " + (exiting? "-translate-y-full": "translate-y-0")}>
- <div className="absolute inset-0" style={{ animation: "pluPush 10s ease-out forwards" }}>
- <img src="/splash/mk-portrait.jpg" alt="Gen. Muhoozi" className="w-full h-full object-cover object-top" />
- </div>
- </div>
- <div className={"absolute bottom-0 left-0 right-0 h-1/2 bg-[#ffff01] flex items-center justify-center overflow-hidden transition-transform duration-1000 ease-in-out z-40 " + (exiting? "translate-y-full": "translate-y-0")}>
- <div className="relative w-[70%] max-w-[300px] aspect-[382/523]" style={{ animation: "pluDrift 10s ease-out forwards" }}>
- <img src="/splash/layers/ribbon.png" alt="" className="absolute top-[10%] left-[15%] w-[72%]" style={{ animation: "pluWipeX 1s ease-out 0.5s both" }} />
- <img src="/splash/layers/lion.png" alt="" className="absolute top-[27%] left-[20%] w-[62%]" style={{ animation: "pluLionIn 1.5s ease-out 1s both" }} />
- <img src="/splash/layers/line1.png" alt="" className="absolute top-[59%] left-[10%] w-[79%]" style={{ animation: "pluUp 1s ease-out 2.5s both" }} />
- <img src="/splash/layers/line2.png" alt="" className="absolute top-[71%] left-[18%] w-[65%]" style={{ animation: "pluUp 1s ease-out 3s both" }} />
- <img src="/splash/layers/line3.png" alt="" className="absolute top-[86%] left-[25%] w-[54%]" style={{ animation: "pluUp 1s ease-out 3.5s both" }} />
- </div>
- </div>
- <div className={"absolute top-1/2 left-0 right-0 h-2 -mt-1 bg-black/10 transition-opacity duration-500 z-50 " + (exiting? "opacity-0": "opacity-100")}>
- <div className="h-full bg-gradient-to-r from-black via-yellow-400 to-red-600" style={{ animation: "loadBar 10s linear forwards" }}></div>
- </div>
- </>
-)}
-
- {PolicyModal()}
- <style>{`
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
- @keyframes pluPush { to { transform: scale(1.22); } }
- @keyframes pluDrift { to { transform: scale(1.07); } }
- @keyframes pluWipeX { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
- @keyframes pluLionIn { 0% { clip-path: inset(100% 0 0); transform: translateY(14px) scale(1.05); } 100% { clip-path: inset(0 0 0 0); transform: translateY(0) scale(1); } }
- @keyframes pluUp { 0% { transform: translateY(100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
- @keyframes loadBar { 0% { width: 0%; } 100% { width: 100%; } }
- @keyframes loginFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
- @keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
- @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.15) translate(-2%, -1%); } }
- @keyframes pluDataFade{0%{opacity:0;transform:translateY(8px)}4%,14%{opacity:1;transform:translateY(0)}18%,100%{opacity:0;transform:translateY(-8px)}} .plu-data-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;animation:pluDataFade 24s infinite} .plu-data-slide:nth-child(2){animation-delay:4s} .plu-data-slide:nth-child(3){animation-delay:8s} .plu-data-slide:nth-child(4){animation-delay:12s} .plu-data-slide:nth-child(5){animation-delay:16s} .plu-data-slide:nth-child(6){animation-delay:20s} @keyframes pluCardPulse{0%,100%{box-shadow:0 0 20px rgba(255,212,0,0.1)}50%{box-shadow:0 0 30px rgba(230,0,18,0.15)}}
-  .plu-card-pulse{animation:pluCardPulse 6s infinite}
-  @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
- `}</style>
- </div>
-);
+  );
 }
-
-
-
-
-
