@@ -12,12 +12,8 @@ const SECTIONS: Section[] = [
     { label: "Dashboard", path: "/dashboard" },
     { label: "My ID Card", path: "/my-card" },
     { label: "Notifications", path: "/notifications" },
-    { label: "Rewards", path: "/rewards" },
-    { label: "Referral", path: "/referral" },
-    { label: "Verify", path: "/verify" },
-    { label: "Training", path: "/training" },
-    { label: "Passkey", path: "/passkey" },
-  ]},
+            { label: "Verify", path: "/verify" },
+          ]},
   { title: "Community", items: [
     { label: "Events", path: "/events" },
     { label: "Stories", path: "/stories" },
@@ -30,11 +26,7 @@ const SECTIONS: Section[] = [
   { title: "Civic Action", items: [
     { label: "Endorse", path: "/endorse" },
     { label: "Delegates", path: "/delegates" },
-    { label: "Nominations", path: "/nominations" },
-    { label: "Canvassing", path: "/canvassing" },
-    { label: "Field Ops", path: "/field-ops" },
-    { label: "Phone Bank", path: "/phone-bank" },
-  ]},
+                  ]},
   { title: "Elections", items: [
     { label: "Elections", path: "/elections" },
     { label: "E-Ballot", path: "/e-ballot" },
@@ -50,13 +42,8 @@ const SECTIONS: Section[] = [
     { label: "Manifesto", path: "/manifesto" },
     { label: "FAQ", path: "/faq" },
     { label: "Docs", path: "/docs" },
-    { label: "Landing", path: "/landing" },
-    { label: "Language", path: "/language" },
-    { label: "Donations", path: "/donations" },
-    { label: "Officers", path: "/officers" },
-    { label: "Public Bios", path: "/bios" },
-    { label: "Public Stats", path: "/stats" },
-  ]},
+                { label: "Officers", path: "/officers" },
+          ]},
   { title: "Admin", adminOnly: true, items: [
     { label: "Admin Home", path: "/admin" },
     { label: "Approvals", path: "/admin/approvals" },
@@ -211,3 +198,4 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
 
   return createPortal(drawerContent, document.body);
 }
+
