@@ -186,7 +186,7 @@ export default function Admin() {
           </div>
           <div className="">
             <p className="text-base font-bold text-text">{stats.pendingReviews} photos awaiting review</p>
-            <p className="text-xs text-muted mt-0.5">Tap to open the review queue and approve submissions.</p>
+            <p className="text-xs text-muted mt-1 break-all">Tap to open the review queue and approve submissions.</p>
           </div>
           <div className="text-warning font-bold text-sm group-hover:translate-x-1 transition-transform">Open →</div>
         </button>
@@ -195,7 +195,7 @@ export default function Admin() {
       {/* ===== Members list ===== */}
       <Card>
         <div className="p-6 border-b border-border">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 className="text-lg font-bold text-text flex items-center gap-2">
               <div className="p-2 rounded-control bg-brand-yellow/20"><Users className="w-4 h-4 text-black" /></div>
               Members Directory
@@ -284,6 +284,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 
