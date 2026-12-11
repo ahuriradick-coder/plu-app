@@ -93,7 +93,7 @@ export default function Dashboard() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
         <div className="relative px-6 sm:px-10 py-6 sm:py-14 text-black">
           <div className="flex items-center gap-3 mb-4">
-            <img src="/plu-logo-circle.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
+            <img src="/plu-lion-logo.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
             <div>
               <p className="text-[11px] font-black tracking-[0.25em] uppercase text-black/80">
                 Patriotic League of Uganda
@@ -158,11 +158,11 @@ export default function Dashboard() {
             style={{ background: "linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #FFD400 100%)" }}
           >
             <div className="absolute -right-8 -top-8 opacity-20 group-hover:opacity-30 transition-opacity">
-              <img src="/plu-logo-circle.png" alt="" className="w-40 h-40 rounded-full object-contain" />
+              <img src="/plu-lion-logo.png" alt="" className="w-40 h-40 rounded-full object-contain" />
             </div>
             <div className="relative">
               <div className="flex items-center gap-2 mb-4">
-                <img src="/plu-logo-circle.png" alt="PLU" className="w-7 h-7 rounded-md" />
+                <img src="/plu-lion-logo.png" alt="PLU" className="w-7 h-7 rounded-md" />
                 <span className="text-[#FFD400] font-black text-xs tracking-widest">PLU MEMBER</span>
               </div>
               <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">Member Name</p>
@@ -189,7 +189,7 @@ export default function Dashboard() {
           <Card className="h-full border-[#FFD400] bg-gradient-to-br from-[#FFF8E1] to-white">
             <CardBody className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full" />
+                <img src="/plu-lion-logo.png" alt="PLU" className="w-10 h-10 rounded-full" />
                 <div>
                   <h2 className="text-lg font-black text-black tracking-tight">The PLU Standard</h2>
                   <p className="text-[11px] text-[#E5B800] font-bold uppercase tracking-wider">Our Core Values</p>
@@ -369,6 +369,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 

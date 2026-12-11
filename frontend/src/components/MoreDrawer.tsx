@@ -135,7 +135,7 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
       }}
     >
       <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E5E5", display: "flex", alignItems: "center", gap: 8 }}>
-        <img src="/plu-logo-circle.png" alt="PLU" style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }} />
+        <img src="/plu-lion-logo.png" alt="PLU" style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }} />
         <span style={{ fontSize: 14, fontWeight: 900 }}>All Pages</span>
       </div>
       <div style={{ flex: 1, overflowY: "auto", padding: "8px" }}>
@@ -195,3 +195,4 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
     document.body
   );
 }
+

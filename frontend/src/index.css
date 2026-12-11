@@ -27,3 +27,9 @@
   .hover-lift { transition: transform 0.2s, box-shadow 0.2s; }
   .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.12); }
 }
+
+
+/* GAP KILL SWITCH */
+main:empty, div:empty:not([class*='w-']):not([class*='h-']):not([class*='bg-']), section:empty { display: none !important; }
+main, section { min-height: auto !important; flex: none !important; }
+

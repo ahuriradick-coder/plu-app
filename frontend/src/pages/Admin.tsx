@@ -81,7 +81,7 @@ export default function Admin() {
 
   if (loading) return (
     <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
-      <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="System management" />
+      
       <div className="grid grid-cols-2 gap-2 mb-4">
         {[1,2,3,4].map(i => (
           <Card key={i}><CardBody>
@@ -106,7 +106,7 @@ export default function Admin() {
 
   return (
     <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
-      <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="Manage members, approvals, and system activity." />
+      
 
       {/* ===== Quick link chips ===== */}
       <div className="grid grid-cols-2 gap-2 mb-4">
@@ -185,7 +185,7 @@ export default function Admin() {
           <div className="p-3 rounded-full bg-warning text-white shadow-md shrink-0">
             <FileWarning className="w-5 h-5" />
           </div>
-          <div className="flex-1">
+          <div className="">
             <p className="text-base font-bold text-text">{stats.pendingReviews} photos awaiting review</p>
             <p className="text-xs text-muted mt-0.5">Tap to open the review queue and approve submissions.</p>
           </div>
@@ -216,7 +216,7 @@ export default function Admin() {
 
         {members.length === 0 ? (
           <div className="text-center py-6">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-surface-alt flex items-center justify-center">
+            <div className="">
               <Users className="w-8 h-8 text-subtle" />
             </div>
             <p className="font-bold text-text mb-1">No members found</p>
@@ -239,7 +239,7 @@ export default function Admin() {
                   </div>
 
                   {/* Info */}
-                  <div className="flex-1 min-w-0">
+                  <div className="">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       <p className="text-sm font-bold text-text truncate">{m.name}</p>
                       {m.isAdmin && <Badge tone="accent">Admin</Badge>}
@@ -285,6 +285,8 @@ export default function Admin() {
     </div>
   );
 }
+
+
 
 
 

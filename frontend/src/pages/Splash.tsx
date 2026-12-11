@@ -236,7 +236,7 @@ export default function Splash() {
       {/* Header (Top Left Logo) */}
       <header className="relative z-10 w-full mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
-          <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
+          <img src="/plu-lion-logo.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
           <div>
             <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
             <p className="text-[10px] mt-0.5 drop-shadow-md text-white/80">v3.0 Secure</p>
@@ -262,7 +262,7 @@ export default function Splash() {
             <form onSubmit={submitLogin} className="space-y-4">
               
               <div className="flex justify-center mb-4">
-                <img src="/plu-logo-circle.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm bg-white" />
+                <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm bg-white" />
               </div>
 
               <div className="text-center mb-4">
@@ -449,6 +449,7 @@ export default function Splash() {
     </div>
   );
 }
+
 
 
 
