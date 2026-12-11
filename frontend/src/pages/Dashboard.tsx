@@ -22,6 +22,13 @@ export default function Dashboard() {
   ];
   const [currentImage, setCurrentImage] = useState(0);
 
+    useEffect(() => {
+    heroImages.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
@@ -89,8 +96,8 @@ export default function Dashboard() {
           />
         ))}
         {/* Dark overlay so text stays readable */}
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/40" />
         <div className="relative px-6 sm:px-10 py-6 sm:py-14 text-black">
           <div className="flex items-center gap-3 mb-4">
             <img src="/plu-lion-logo.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
@@ -369,6 +376,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 

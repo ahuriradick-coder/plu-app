@@ -47,7 +47,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
                 <ChevronLeft style={{ width: 20, height: 20, color: INK }} />
               </button>
             ) : (
-              <img src="/plu-lion-logo.png" alt="PLU" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
+              <img src="/plu-lion-final.png" alt="PLU" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }} />
             )}
             <div style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 8 }}>
               {icon && <div style={{ width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", color: INK }}>{icon}</div>}
@@ -87,3 +87,4 @@ export function PageHeader({ icon, title, description, actions, children, varian
     </>
   );
 }
+
