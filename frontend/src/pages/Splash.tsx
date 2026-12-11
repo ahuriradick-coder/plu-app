@@ -189,11 +189,7 @@ export default function Splash() {
       </div>
 
       <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
-        <div className="flex items-center gap-2.5">
-          <div style={{ background: Y }} className="w-9 h-9 rounded-full flex items-center justify-center shadow">
-            <span style={{ color: INK }} className="text-[10px] font-black tracking-tight">PLU</span>
-          </div>
-          <div>
+          <img src="/plu-logo.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/20" />
             <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
             <p className="text-[10px] mt-0.5 drop-shadow-md text-white/80">v3.0 Secure</p>
           </div>
