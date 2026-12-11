@@ -2,29 +2,14 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { RoleGuard } from "./components/RoleGuard";
 import BottomNav from "./components/BottomNav";
-
 import Dashboard from "./pages/Dashboard";
-import MyCard from "./pages/MyCard";
 const Splash = lazy(() => import("./pages/Splash"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Events = lazy(() => import("./pages/Events"));
-const Stories = lazy(() => import("./pages/Stories"));
-const Social = lazy(() => import("./pages/Social"));
-const Leaderboard = lazy(() => import("./pages/LeaderboardShare"));
-const PressGallery = lazy(() => import("./pages/PressGallery"));
-const LiveVideo = lazy(() => import("./pages/LiveVideo"));
-const SewaSelfie = lazy(() => import("./pages/SewaSelfie"));
-const Endorse = lazy(() => import("./pages/Endorse"));
-const Delegates = lazy(() => import("./pages/Delegates"));
-const Elections = lazy(() => import("./pages/Elections"));
-const EBallot = lazy(() => import("./pages/EBallot"));
-const Polls = lazy(() => import("./pages/Polls"));
-const PolicyVoting = lazy(() => import("./pages/PolicyVoting"));
+const Settings = lazy(() => import("./pages/Settings"));
 const Manifesto = lazy(() => import("./pages/Manifesto"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Docs = lazy(() => import("./pages/Docs"));
 const Officers = lazy(() => import("./pages/Officers"));
-const Consent = lazy(() => import("./pages/Consent"));
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminApprovals = lazy(() => import("./pages/AdminApprovals"));
 const AdminAnalytics = lazy(() => import("./pages/AdminAnalytics"));
@@ -44,25 +29,11 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Splash />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/my-card" element={<MyCard />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/stories" element={<Stories />} />
-          <Route path="/social" element={<Social />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          <Route path="/press" element={<PressGallery />} />
-          <Route path="/live-video" element={<LiveVideo />} />
-          <Route path="/sewa-selfie" element={<SewaSelfie />} />
-          <Route path="/endorse" element={<Endorse />} />
-          <Route path="/delegates" element={<Delegates />} />
-          <Route path="/elections" element={<Elections />} />
-          <Route path="/e-ballot" element={<EBallot />} />
-          <Route path="/polls" element={<Polls />} />
-          <Route path="/policy-voting" element={<PolicyVoting />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/manifesto" element={<Manifesto />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/docs" element={<Docs />} />
           <Route path="/officers" element={<Officers />} />
-          <Route path="/consent" element={<Consent />} />
           <Route path="/admin" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><Admin /></RoleGuard>} />
           <Route path="/admin/approvals" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminApprovals /></RoleGuard>} />
           <Route path="/admin/analytics" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminAnalytics /></RoleGuard>} />

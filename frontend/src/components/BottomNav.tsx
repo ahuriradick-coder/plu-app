@@ -1,5 +1,5 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
-import { Home, Wallet, Shield, Users, CheckSquare, Menu } from "lucide-react";
+import { Home, Settings as SettingsIcon, Shield, Users, CheckSquare, Menu } from "lucide-react";
 import { useRole } from "../lib/useRole";
 import { useAuth } from "../lib/auth"; // Import auth to check if user is logged in
 
@@ -21,7 +21,7 @@ export default function BottomNav() {
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
-    { label: "Wallet", path: "/wallet", icon: Wallet },
+    { label: "Settings", path: "/settings", icon: SettingsIcon },
     isAdmin 
       ? { label: "Admin", path: "/admin", icon: Shield }
       : { label: "Members", path: "/members", icon: Users },
@@ -74,3 +74,4 @@ export default function BottomNav() {
     </nav>
   );
 }
+
