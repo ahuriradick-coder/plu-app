@@ -82,7 +82,7 @@ export default function Admin() {
   if (loading) return (
     <div className="animate-page-in">
       <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="System management" />
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 gap-2 mb-4">
         {[1,2,3,4].map(i => (
           <Card key={i}><CardBody>
             <div className="h-3 bg-surface-alt rounded w-1/3 mb-3 animate-pulse" />
@@ -109,12 +109,12 @@ export default function Admin() {
       <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="Manage members, approvals, and system activity." />
 
       {/* ===== Quick link chips ===== */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 gap-2 mb-4">
         {quickLinks.map((ql, i) => (
           <button
             key={ql.label}
             onClick={() => navigate(ql.path)}
-            className={`animate-stagger-${i + 1} flex items-center gap-3 p-4 bg-surface border border-border rounded-card hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all text-left group`}
+            className={`animate-stagger-${i + 1} flex items-center gap-2 p-3 bg-surface border border-border rounded-lg hover:border-accent/40 hover:shadow-md hover:-translate-y-0.5 transition-all text-left group`}
           >
             <div className={`p-2.5 rounded-control ${ql.color} group-hover:scale-105 transition-transform`}>
               <ql.icon className="w-5 h-5" />
@@ -129,7 +129,7 @@ export default function Admin() {
 
       {/* ===== Stat cards with color tints ===== */}
       {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 gap-2 mb-4">
           <Card className="relative overflow-hidden bg-gradient-to-br from-info/5 to-transparent border-info/20">
             <CardBody>
               <div className="flex items-center justify-between mb-3">
@@ -180,7 +180,7 @@ export default function Admin() {
       {stats && stats.pendingReviews > 0 && (
         <button
           onClick={() => navigate("/admin")}
-          className="w-full bg-gradient-to-r from-warning/15 via-warning/10 to-transparent border-2 border-warning/40 rounded-card p-4 flex items-center gap-4 hover:from-warning/20 hover:shadow-md transition-all mb-6 text-left group"
+          className="w-full bg-gradient-to-r from-warning/15 via-warning/10 to-transparent border border-warning/40 rounded-lg p-3 flex items-center gap-4 hover:from-warning/20 hover:shadow-md transition-all mb-4 text-left group"
         >
           <div className="p-3 rounded-full bg-warning text-white shadow-md shrink-0">
             <FileWarning className="w-5 h-5" />
@@ -281,9 +281,11 @@ export default function Admin() {
           </div>
         )}
       </Card>
+      <div className="h-24" />
     </div>
   );
 }
+
 
 
 
