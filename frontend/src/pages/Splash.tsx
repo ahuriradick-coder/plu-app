@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
-import { LogIn, Eye, ArrowRight, ShieldCheck } from "lucide-react";
+import { LogIn, Eye, ArrowRight } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -20,46 +20,45 @@ export default function Splash() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style={{ backgroundImage: 'url("/splash/hero.jpg")' }}>
+    <div 
+      className="relative min-h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat"
+      style={{ 
+        // Using the local path that was working in your screenshot
+        backgroundImage: `url('/splash/muhoozi-bg.jpg')`, 
+        backgroundColor: "#E5E5E5" 
+      }}
+    >
       
-      {/* 1. THE FIX: DARK GRADIENT OVERLAY */}
-      {/* This darkens the image significantly so white text is perfectly readable */}
-      <div className="absolute inset-0 bg-black/70 bg-gradient-to-t from-black via-black/60 to-black/40 z-0" />
-
-      <div className="relative z-10 w-full max-w-md p-6 flex flex-col items-center">
+      {/* Main Login Card - Exact match to the screenshot */}
+      <div className="relative z-10 w-full max-w-[420px] p-4">
         
-        {/* Header Text - Now perfectly readable against the dark overlay */}
-        <div className="text-center mb-8">
-          <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-[#E5B800] shadow-xl" />
-          <h1 className="text-3xl font-black text-white tracking-tight">Patriotic League</h1>
-          <p className="text-[#E5B800] text-sm font-bold tracking-widest uppercase mt-1">One God · One People · One Army</p>
-          <p className="text-gray-300 text-sm mt-4 max-w-xs mx-auto leading-relaxed">
-            To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
-          </p>
-        </div>
+        <div className="bg-white rounded-[24px] shadow-2xl p-8 flex flex-col items-center">
+          
+          {/* Logo */}
+          <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-16 h-16 rounded-full mb-4 shadow-sm" />
+          
+          <h1 className="text-[28px] font-black text-gray-900 mb-1">Welcome back</h1>
+          <p className="text-[15px] text-gray-500 mb-8">Sign in to PLU Mobi</p>
 
-        {/* Main Login Card - White Background */}
-        <div className="bg-white rounded-3xl shadow-2xl p-8 w-full">
-          <h2 className="text-2xl font-bold text-gray-900 mb-1">Welcome back</h2>
-          <p className="text-sm text-gray-500 mb-6">Sign in to PLU Mobi</p>
-
-          <form onSubmit={handleLogin} className="w-full flex flex-col gap-4">
+          <form onSubmit={handleLogin} className="w-full flex flex-col gap-5">
             
+            {/* Phone Input */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 tracking-wider mb-2">PHONE OR PC NUMBER</label>
+              <label className="block text-[13px] font-bold text-gray-900 tracking-wide mb-2 uppercase">Phone or PC Number</label>
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. 0779... or PC-001"
-                className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#E5B800] transition-all placeholder-gray-400"
+                className="w-full bg-[#F9F9F9] border border-gray-200 text-gray-900 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#E5B800] transition-all placeholder-gray-400 font-medium"
               />
             </div>
 
+            {/* PIN Input */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="text-xs font-bold text-gray-700 tracking-wider">6-DIGIT PIN</label>
-                <button type="button" className="text-xs font-bold text-gray-900 hover:underline">Forgot PIN?</button>
+                <label className="text-[13px] font-bold text-gray-900 tracking-wide uppercase">6-Digit PIN</label>
+                <a href="#" className="text-[13px] font-bold text-gray-900 hover:underline">Forgot PIN?</a>
               </div>
               <div className="relative">
                 <input
@@ -68,58 +67,44 @@ export default function Splash() {
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="••••••"
                   maxLength={6}
-                  className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#E5B800] transition-all placeholder-gray-400 tracking-widest"
+                  className="w-full bg-[#F9F9F9] border border-gray-200 text-gray-900 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#E5B800] transition-all placeholder-gray-400 tracking-[0.3em] font-black"
                 />
                 <button 
                   type="button" 
                   onClick={() => setShowPin(!showPin)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                 >
-                  <Eye size={18} />
+                  <Eye size={20} />
                 </button>
               </div>
             </div>
 
+            {/* Keep me signed in */}
             <div className="flex items-center gap-2 mt-1">
-              <input type="checkbox" id="keep" className="w-4 h-4 rounded border-gray-300 text-[#E5B800] focus:ring-[#E5B800]" />
-              <label htmlFor="keep" className="text-sm text-gray-600">Keep me signed in</label>
+              <input type="checkbox" id="keep" className="w-5 h-5 rounded border-gray-300 text-[#E5B800] focus:ring-[#E5B800]" />
+              <label htmlFor="keep" className="text-[15px] text-gray-600">Keep me signed in</label>
             </div>
 
+            {/* Sign In Button */}
             <button
               type="submit"
-              className="w-full mt-2 bg-[#E5B800] text-black font-bold text-sm py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-[#d4a700] transition-colors shadow-md"
+              className="w-full mt-2 bg-[#E5B800] text-black font-black text-[16px] py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-[#d4a700] transition-colors shadow-sm tracking-wide"
             >
-              <LogIn size={18} />
+              <LogIn size={20} />
               SIGN IN
             </button>
 
-            {/* Action Buttons in the Card */}
-            <div className="grid grid-cols-2 gap-3 mt-2">
-              <button
-                type="button"
-                onClick={() => navigate("/corruption/report")}
-                className="flex items-center justify-center gap-2 py-3 bg-red-50 text-red-700 font-bold text-xs rounded-xl hover:bg-red-100 transition-colors border border-red-100"
-              >
-                Report Corruption
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/verify")}
-                className="flex items-center justify-center gap-2 py-3 bg-blue-50 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors border border-blue-100"
-              >
-                <ShieldCheck size={16} /> Verify Member
-              </button>
-            </div>
-
-            <div className="text-center mt-2 pt-4 border-t border-gray-100">
-              <p className="text-sm text-gray-600">
-                New to PLU? <button type="button" onClick={() => alert("Registration coming soon")} className="text-gray-900 font-bold hover:underline">Create account</button>
+            {/* Create Account Link */}
+            <div className="text-center mt-3">
+              <p className="text-[15px] text-gray-600">
+                New to PLU? <button type="button" onClick={() => alert("Registration coming soon")} className="text-gray-900 font-bold hover:underline">Create account →</button>
               </p>
             </div>
           </form>
         </div>
         
-        <p className="text-center text-xs text-white/50 mt-8 font-medium tracking-widest">2026 PATRIOTIC LEAGUE OF UGANDA</p>
+        {/* Footer Text outside card */}
+        <p className="text-center text-[12px] text-white font-bold tracking-widest mt-6 drop-shadow-md">2026 PATRIOTIC LEAGUE OF UGANDA</p>
       </div>
     </div>
   );
