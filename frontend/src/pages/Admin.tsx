@@ -80,7 +80,7 @@ export default function Admin() {
   ];
 
   if (loading) return (
-    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden">
+    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 min-w-0">
       
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
         {[1,2,3,4].map(i => (
@@ -97,7 +97,7 @@ export default function Admin() {
   if (error) return (
     <Card><CardBody>
       <div className="text-center py-6">
-        <AlertCircle className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden" />
+        <AlertCircle className="w-5 h-5" />
         <p className="text-sm text-muted mb-4">{error}</p>
         <Button onClick={() => window.location.reload()}>Retry</Button>
       </div>
@@ -105,7 +105,7 @@ export default function Admin() {
   );
 
   return (
-    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 overflow-x-hidden">
+    <div className="w-full max-w-md mx-auto px-4 pt-4 pb-28 min-w-0">
       
 
       {/* ===== Quick link chips ===== */}
@@ -284,6 +284,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 

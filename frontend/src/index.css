@@ -44,3 +44,7 @@ html, body { overflow-x: hidden !important; width: 100% !important; max-width: 1
 /* Force everything to fit the mobile screen */
 .force-contain * { max-width: 100% !important; box-sizing: border-box !important; min-width: 0 !important; }
 
+
+/* Admin layout safety net */
+.admin-fix-contain { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.admin-fix-contain * { min-width: 0; box-sizing: border-box; }

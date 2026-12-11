@@ -120,9 +120,8 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
         position: "fixed",
         top: 64,
         right: 16,
-        width: "calc(100vw - 32px)",
-        maxWidth: 380,
-        maxHeight: "calc(100vh - 80px)",
+        width: "100%", maxWidth: "calc(100vw - 32px)",
+                maxHeight: "calc(100vh - 80px)",
         background: "#FFFFFF",
         border: "1px solid #E5E5E5",
         borderRadius: 16,
@@ -195,4 +194,6 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
     document.body
   );
 }
+
+
 
