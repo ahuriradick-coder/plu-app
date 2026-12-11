@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+﻿import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { RoleGuard } from "./components/RoleGuard";
 import BottomNav from "./components/BottomNav";
@@ -55,6 +55,8 @@ export default function App() {
           <Route path="/admin/bulk-import" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminBulkImport /></RoleGuard>} />
           <Route path="/admin/content-studio" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminContentStudio /></RoleGuard>} />
           <Route path="/admin/retention" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminRetention /></RoleGuard>} />
+          <Route path="/members" element={<div className="p-8 text-center mt-20"><h1 className="text-2xl font-bold">Members Directory</h1><p className="text-gray-500 mt-2">Coming soon...</p></div>} />
+          <Route path="/wallet" element={<div className="p-8 text-center mt-20"><h1 className="text-2xl font-bold">Wallet</h1><p className="text-gray-500 mt-2">Coming soon...</p></div>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -62,3 +64,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+

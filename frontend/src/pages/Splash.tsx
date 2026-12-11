@@ -91,10 +91,6 @@ export default function Splash() {
       navigate("/admin");
       return;
     }
-    if (member?.isReviewer) {
-      navigate("/review");
-      return;
-    }
     navigate("/dashboard");
   }
 
@@ -242,4 +238,5 @@ export default function Splash() {
     </div>
   );
 }
+
 
