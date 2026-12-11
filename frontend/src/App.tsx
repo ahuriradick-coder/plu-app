@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { useAuth } from "./lib/auth";
 import { RequireRole } from "./components/RequireRole";
+import { RoleGuard } from "./components/RoleGuard";
 
 // Core Pages
 const Splash = lazy(() => import("./pages/Splash"));
@@ -147,11 +148,11 @@ export default function App() {
             <Route path="/social" element={<Social />} />
 
             {/* === CAMPAIGN & FIELD OPS === */}
-            <Route path="/field-ops" element={<FieldOps />} />
-            <Route path="/canvassing" element={<Canvassing />} />
-            <Route path="/phone-bank" element={<PhoneBank />} />
+            <Route path="/field-ops" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN", "CANDIDATE", "FIELD_LEADER"]}><FieldOps /></RoleGuard>} />
+            <Route path="/canvassing" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN", "CANDIDATE", "FIELD_LEADER"]}><Canvassing /></RoleGuard>} />
+            <Route path="/phone-bank" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN", "CANDIDATE", "FIELD_LEADER"]}><PhoneBank /></RoleGuard>} />
             <Route path="/policy-voting" element={<PolicyVoting />} />
-            <Route path="/e-ballot" element={<EBallot />} />
+            <Route path="/e-ballot" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN", "POLLING_AGENT"]}><EBallot /></RoleGuard>} />
 
             {/* === MEMBER FEATURES === */}
             <Route path="/rewards" element={<Rewards />} />
@@ -177,4 +178,5 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 

@@ -3,10 +3,13 @@ import { Home, ShieldCheck, ThumbsUp, Calendar, Users, Bell, Settings, LogOut, M
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import DarkModeToggle from "./DarkModeToggle";
+import { useAuth } from "../lib/auth";
+import { getUserRole, ROLE_HIERARCHY } from "./RoleGuard";
 
 export function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { member } = useAuth() as any;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -25,10 +28,14 @@ export function AppShell() {
     { name: "Officers", path: "/officers", icon: Users },
   ];
   
+    const userRole = getUserRole(member);
+  const isAdmin = ROLE_HIERARCHY[userRole] >= 80;
+  const isReviewer = ROLE_HIERARCHY[userRole] >= 30;
+  
   const secondary = [
     { name: "Notifications", path: "/notifications", icon: Bell },
-    { name: "Admin", path: "/admin", icon: Settings },
-    { name: "Report", path: "/corruption/report", icon: ShieldAlert },
+    ...(isAdmin ? [{ name: "Admin", path: "/admin", icon: Settings }] : []),
+    ...(isReviewer ? [{ name: "Review Queue", path: "/review", icon: ShieldAlert }] : []),
   ];
 
   const lb = "flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-[16px] transition-all duration-200";
@@ -143,4 +150,5 @@ export function AppShell() {
     </div>
   );
 }
+
 
