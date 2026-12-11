@@ -1,6 +1,5 @@
 ﻿import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AppShell } from "./components/AppShell";
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./lib/auth";
 import { RequireRole } from "./components/RequireRole";
 import { RoleGuard } from "./components/RoleGuard";
@@ -93,7 +92,7 @@ export default function App() {
           <Route path="/login" element={<Splash />} />
 
           {/* PROTECTED APP */}
-          <Route element={<Protected><AppShell /></Protected>}>
+          <Route element={<Protected><Outlet /></Protected>}>
             
             {/* === CORE MEMBER === */}
             <Route path="/dashboard" element={<Dashboard />} />
@@ -180,6 +179,7 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
 
 
 
