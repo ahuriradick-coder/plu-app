@@ -13,7 +13,7 @@ export default function PressGallery() {
     <PageLayout
       title="Press Gallery"
       icon={<Image className="w-5 h-5" />}
-      color="#3B82F6"
+      color="#FFD400"
       data={galleries}
       renderCard={(item) => (
         <Card key={item.id} className="cursor-pointer hover:border-info transition-colors group">
@@ -32,3 +32,4 @@ export default function PressGallery() {
     />
   );
 }
+

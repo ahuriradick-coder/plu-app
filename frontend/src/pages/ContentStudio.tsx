@@ -14,7 +14,7 @@ export default function ContentStudio() {
     <PageLayout
       title="Content Studio"
       icon={<PenTool className="w-5 h-5" />}
-      color="#8B5CF6"
+      color="#FFD400"
       data={drafts}
       onAddNew={() => alert("Create New Draft")}
       renderCard={(item) => (
@@ -34,3 +34,4 @@ export default function ContentStudio() {
     />
   );
 }
+

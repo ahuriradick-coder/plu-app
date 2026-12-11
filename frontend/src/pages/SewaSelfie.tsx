@@ -14,7 +14,7 @@ export default function SewaSelfie() {
     <PageLayout
       title="Sewa Selfie Verification"
       icon={<Camera className="w-5 h-5" />}
-      color="#F59E0B"
+      color="#FFD400"
       data={uploads}
       onAddNew={() => alert("Upload Photo")}
       renderCard={(item) => (
@@ -35,3 +35,4 @@ export default function SewaSelfie() {
     />
   );
 }
+

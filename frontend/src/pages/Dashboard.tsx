@@ -250,7 +250,7 @@ export default function Dashboard() {
             onClick={() => navigate("/corruption/report")}
             className="text-left bg-white border border-[#E8E1D2] rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#FF0033] hover:-translate-y-1 transition-all duration-300 group"
           >
-            <div className="h-2 shimmer-bg" style={{ background: "linear-gradient(90deg, #FF0033, #FF385C, #FFC800, #FF0033)", backgroundSize: "200% 100%" }} />
+            <div className="h-2 shimmer-bg" style={{ background: "linear-gradient(90deg, #FF0033, #E60012, #FFC800, #FF0033)", backgroundSize: "200% 100%" }} />
             <div className="p-6">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFE5EB] text-[#FF0033]">Security Alert</span>
@@ -365,6 +365,7 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
 
 

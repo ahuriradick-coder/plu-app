@@ -14,7 +14,7 @@ export default function Passkey() {
     <PageLayout
       title="Security & Passkeys"
       icon={<Key className="w-5 h-5" />}
-      color="#10B981"
+      color="#008A05"
       data={passkeys}
       renderCard={(item) => (
         <Card key={item.id} className="hover:border-success transition-colors">
@@ -32,3 +32,4 @@ export default function Passkey() {
     />
   );
 }
+

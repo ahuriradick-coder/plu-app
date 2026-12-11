@@ -15,7 +15,7 @@ export default function FAQ() {
     <PageLayout
       title="FAQ"
       icon={<HelpCircle className="w-5 h-5" />}
-      color="#8B5CF6"
+      color="#FFD400"
       data={faqs}
       renderCard={(item) => (
         <Card key={item.id} className="overflow-hidden hover:border-accent transition-colors">
@@ -37,3 +37,4 @@ export default function FAQ() {
     />
   );
 }
+

@@ -15,7 +15,7 @@ export default function Elections() {
     <PageLayout
       title="Elections"
       icon={<Vote className="w-5 h-5" />}
-      color="#3B82F6"
+      color="#FFD400"
       data={candidates}
       onAddNew={() => alert("Open Add Candidate Modal")}
       onExport={() => alert("Exporting CSV...")}
@@ -39,3 +39,4 @@ export default function Elections() {
     />
   );
 }
+

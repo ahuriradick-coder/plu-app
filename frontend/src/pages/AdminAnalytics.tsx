@@ -5,10 +5,10 @@ import { Badge } from "../components/ui/Badge";
 
 export default function AdminAnalytics() {
   const metrics = [
-    { id: 1, title: "New Members (30d)",  value: "2,450",  trend: "+15%", color: "#10B981" },
-    { id: 2, title: "Active Cadres",      value: "8,120",  trend: "+5%",  color: "#3B82F6" },
-    { id: 3, title: "Reports Resolved",   value: "142",    trend: "+22%", color: "#8B5CF6" },
-    { id: 4, title: "Event Attendance",   value: "12,300", trend: "-2%",  color: "#F59E0B" },
+    { id: 1, title: "New Members (30d)",  value: "2,450",  trend: "+15%", color: "#008A05" },
+    { id: 2, title: "Active Cadres",      value: "8,120",  trend: "+5%",  color: "#FFD400" },
+    { id: 3, title: "Reports Resolved",   value: "142",    trend: "+22%", color: "#FFD400" },
+    { id: 4, title: "Event Attendance",   value: "12,300", trend: "-2%",  color: "#FFD400" },
     { id: 5, title: "Endorsements",       value: "4,200",  trend: "+8%",  color: "#EF4444" },
     { id: 6, title: "Retention Rate",     value: "94%",    trend: "+1%",  color: "#FFD400" },
   ];
@@ -17,7 +17,7 @@ export default function AdminAnalytics() {
     <PageLayout
       title="National Analytics"
       icon={<BarChart className="w-5 h-5" />}
-      color="#3B82F6"
+      color="#FFD400"
       data={metrics}
       renderCard={(item) => (
         <Card key={item.id} className="hover:border-accent transition-colors">
@@ -36,3 +36,4 @@ export default function AdminAnalytics() {
     />
   );
 }
+

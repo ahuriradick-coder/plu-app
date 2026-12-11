@@ -4,9 +4,9 @@ import { Card, CardBody } from "../components/ui/Card";
 
 export default function PublicStats() {
   const stats = [
-    { id: 1, label: "Total Registered Members",       value: "124,592", icon: "Users",       color: "#3B82F6" },
-    { id: 2, label: "Active Regions",                 value: "42 / 45", icon: "MapPin",      color: "#F59E0B" },
-    { id: 3, label: "Verified Cadres",                value: "98,201",  icon: "ShieldCheck", color: "#10B981" },
+    { id: 1, label: "Total Registered Members",       value: "124,592", icon: "Users",       color: "#FFD400" },
+    { id: 2, label: "Active Regions",                 value: "42 / 45", icon: "MapPin",      color: "#FFD400" },
+    { id: 3, label: "Verified Cadres",                value: "98,201",  icon: "ShieldCheck", color: "#008A05" },
     { id: 4, label: "Corruption Reports Resolved",    value: "1,240",   icon: "Activity",    color: "#EF4444" },
   ];
 
@@ -40,3 +40,4 @@ export default function PublicStats() {
     />
   );
 }
+
