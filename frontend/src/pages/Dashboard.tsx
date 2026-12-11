@@ -1,10 +1,10 @@
 ﻿import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
-import { Card, CardBody } from "../components/ui/Card";
 import {
   Shield, MapPin, ShieldAlert, CheckCircle2, ChevronRight,
   Users, Calendar, Award, TrendingUp, ArrowRight, Activity, FileText, Sparkles
 } from "lucide-react";
+import { Card, CardBody } from "../components/ui/Card";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -13,7 +13,6 @@ export default function Dashboard() {
   const firstName = userName.split(" ")[0];
   const pcNumber = user?.pcNumber || "PC-100019";
 
-  
   const pluCoreValues = [
     { title: "Patriotism", desc: "Love, loyalty and commitment to Uganda above personal interests." },
     { title: "National Unity", desc: "Harmony across tribes, religions, regions and political backgrounds." },
@@ -26,73 +25,75 @@ export default function Dashboard() {
     { title: "Constitutionalism & Rule of Law", desc: "Respecting the Constitution and promoting justice." },
     { title: "Community Mobilisation", desc: "Organising citizens for grassroots transformation." },
   ];
+
   const stats = [
-    {
-      label: "Total Cadres", value: "124,592", trend: "+12.5%",
-      icon: Users,
-      grad: "var(--plu-grad-yellow-soft)",
-      iconBg: "bg-[#FFC800]", iconColor: "text-[#1A1A1A]",
-    },
-    {
-      label: "Active Regions", value: "42 / 45", trend: "93%",
-      icon: MapPin,
-      grad: "var(--plu-grad-yellow-soft)",
-      iconBg: "bg-[#FFC800]", iconColor: "text-[#1A1A1A]",
-    },
-    {
-      label: "Pending Reports", value: "18", trend: "Urgent",
-      icon: ShieldAlert,
-      grad: "var(--plu-grad-red-soft)",
-      iconBg: "bg-[#FF0033]", iconColor: "text-white",
-    },
-    {
-      label: "Verified Members", value: "98,201", trend: "+8.2%",
-      icon: CheckCircle2,
-      grad: "var(--plu-grad-yellow-soft)",
-      iconBg: "bg-[#FFC800]", iconColor: "text-[#1A1A1A]",
-    },
+    { label: "Total Cadres",     value: "124,592", trend: "+12.5%", icon: Users,        tone: "info"    as const },
+    { label: "Active Regions",   value: "42 / 45", trend: "93%",    icon: MapPin,       tone: "success" as const },
+    { label: "Pending Reports",  value: "18",      trend: "Urgent", icon: ShieldAlert,  tone: "warning" as const },
+    { label: "Verified Members", value: "98,201",  trend: "+8.2%",  icon: CheckCircle2, tone: "accent"  as const },
   ];
 
+  const toneBg: Record<string, string> = {
+    info:    "bg-[#FFF8E1] text-[#E5B800]",
+    success: "bg-[#E8F5E8] text-[#008A05]",
+    warning: "bg-[#FFE5E8] text-[#E60012]",
+    accent:  "bg-[#FFF8E1] text-[#E5B800]",
+  };
+
   const quickActions = [
-    { label: "Verify a Member",         desc: "Check PC or PO number",   path: "/verify",   icon: Shield },
-    { label: "Browse Officers",         desc: "See the full directory",  path: "/officers", icon: Users },
-    { label: "View my membership card", desc: "Show, share or download", path: "/my-card",  icon: Award },
+    { label: "Verify a Member",         desc: "Check PC or PO number",    path: "/verify",   icon: Shield },
+    { label: "Browse Officers",         desc: "See the full directory",   path: "/officers", icon: Users },
+    { label: "View my membership card", desc: "Show, share or download",  path: "/my-card",  icon: Award },
   ];
 
   const activity = [
-    { icon: CheckCircle2, text: "You verified 3 members today",      time: "2 hours ago",  bg: "bg-[#E8F5E8]", fg: "text-[#008A05]" },
-    { icon: FileText,     text: "New directive from National Office", time: "8 hours ago",  bg: "bg-[#FFF6CC]", fg: "text-[#7A5F00]" },
-    { icon: ShieldAlert,  text: "2 photos awaiting your review",     time: "1 day ago",    bg: "bg-[#FFE5EB]", fg: "text-[#FF0033]" },
-    { icon: Users,        text: "Okot Michael appointed Northern",   time: "3 days ago",   bg: "bg-[#FFF6CC]", fg: "text-[#7A5F00]" },
+    { icon: CheckCircle2, text: "You verified 3 members today",      time: "2 hours ago",  color: "text-[#008A05] bg-[#E8F5E8]" },
+    { icon: FileText,     text: "New directive from National Office", time: "8 hours ago", color: "text-[#E5B800] bg-[#FFF8E1]" },
+    { icon: ShieldAlert,  text: "2 photos awaiting your review",     time: "1 day ago",    color: "text-[#E60012] bg-[#FFE5E8]" },
+    { icon: Users,        text: "Okot Michael appointed Northern",   time: "3 days ago",   color: "text-[#E5B800] bg-[#FFF8E1]" },
   ];
 
   return (
     <div className="animate-page-in">
 
-      {/* ====== HERO HEADER — yellow-to-red gradient ====== */}
-      <div className="relative mb-10 rounded-2xl overflow-hidden">
-        <div className="absolute inset-0 shimmer-bg" style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }} />
-        <div className="relative px-6 sm:px-10 py-10 sm:py-14 text-white">
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-5 h-5" />
-            <span className="text-[13px] font-semibold uppercase tracking-widest opacity-90">Command Center</span>
+      {/* ============================================================ */}
+      {/* 1. HERO: PLU Identity + Welcome — comes FIRST */}
+      {/* ============================================================ */}
+      <div className="relative mb-8 rounded-2xl overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(135deg, #FFD400 0%, #FF8800 50%, #E60012 100%)",
+          }}
+        />
+        <div className="relative px-6 sm:px-10 py-10 sm:py-14 text-black">
+          <div className="flex items-center gap-3 mb-4">
+            <img src="/plu-logo-circle.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
+            <div>
+              <p className="text-[11px] font-black tracking-[0.25em] uppercase text-black/80">
+                Patriotic League of Uganda
+              </p>
+              <p className="text-[9px] font-bold tracking-[0.2em] uppercase text-black/60">
+                One God · One People · One Army
+              </p>
+            </div>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-sm">
             Welcome back, {firstName}
           </h1>
-          <p className="text-[15px] sm:text-base text-white/95 mb-6 max-w-xl leading-relaxed">
-            Here's your national overview for today. Your movement, at a glance.
+          <p className="text-[15px] sm:text-base text-black/85 mb-6 max-w-xl leading-relaxed font-medium">
+            To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => navigate("/corruption/report")}
-              className="bg-[#FF0033] text-white font-bold px-6 py-3 rounded-xl hover:bg-[#E6002E] active:scale-95 transition-all shadow-lg flex items-center gap-2"
+              className="bg-[#000000] text-[#FFD400] font-bold px-6 py-3 rounded-xl hover:bg-[#1A1A1A] active:scale-95 transition-all shadow-lg flex items-center gap-2"
             >
               <ShieldAlert className="w-4 h-4" /> Report Corruption
             </button>
             <button
               onClick={() => navigate("/verify")}
-              className="bg-white/20 backdrop-blur-sm text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/30 active:scale-95 transition-all border border-white/40 flex items-center gap-2"
+              className="bg-white/95 text-black font-bold px-6 py-3 rounded-xl hover:bg-white active:scale-95 transition-all shadow-lg flex items-center gap-2"
             >
               <Shield className="w-4 h-4" /> Verify Member
             </button>
@@ -100,272 +101,246 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ====== ALERT BANNER — red ====== */}
+      {/* ============================================================ */}
+      {/* 2. ALERT: Urgent action needed — right below hero */}
+      {/* ============================================================ */}
       <button
         onClick={() => navigate("/admin")}
-        className="w-full mb-8 flex items-center gap-4 p-4 rounded-2xl border-2 border-[#FF0033]/30 hover:border-[#FF0033] hover:shadow-lg transition-all text-left group bg-gradient-to-r from-[#FFE5EB] to-[#FFF6CC] dark:from-[#3D0F1A] dark:to-[#3D3600]"
+        className="w-full mb-8 flex items-center gap-4 p-4 rounded-2xl border-2 border-[#E60012]/30 hover:border-[#E60012] hover:shadow-lg transition-all text-left group bg-[#FFE5E8]"
       >
         <div className="relative shrink-0">
-          <div className="w-11 h-11 rounded-full bg-[#FF0033] flex items-center justify-center shadow-md">
+          <div className="w-11 h-11 rounded-full bg-[#E60012] flex items-center justify-center shadow-md">
             <ShieldAlert className="w-5 h-5 text-white" />
           </div>
-          <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#FFC800] animate-pulse-dot border-2 border-white" />
+          <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#FFD400] animate-pulse border-2 border-white" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[15px] font-bold text-text">18 pending reports need review</p>
-          <p className="text-[13px] text-muted mt-0.5">Tap to open the queue — urgent attention needed</p>
+          <p className="text-[15px] font-bold text-black">18 pending reports need review</p>
+          <p className="text-[13px] text-black/70 mt-0.5">Tap to open the queue — urgent attention needed</p>
         </div>
-        <ChevronRight className="w-5 h-5 text-[#FF0033] group-hover:translate-x-1 transition-all shrink-0" />
+        <ChevronRight className="w-5 h-5 text-[#E60012] group-hover:translate-x-1 transition-all shrink-0" />
       </button>
 
-      {/* ====== STATS — yellow tint + red for urgent ====== */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-        {stats.map((s, i) => (
-          <div
-            key={s.label}
-            className="animate-stagger-{i} relative overflow-hidden rounded-2xl p-5 border border-[#E8E1D2] hover:shadow-[0_8px_24px_rgba(0,0,0,0.10)] hover:-translate-y-1 transition-all duration-300"
-            style={{ background: s.grad }}
-          >
-            <div className="flex items-start justify-between mb-4">
-              <div className={`w-11 h-11 rounded-full ${s.iconBg} flex items-center justify-center shadow-md animate-float`} style={{ animationDelay: `${i * 200}ms` }}>
-                <s.icon className={`w-5 h-5 ${s.iconColor}`} />
-              </div>
-              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-white/80 text-[#1A1A1A]">
-                {s.trend}
-              </span>
-            </div>
-            <p className="text-[11px] uppercase tracking-wider text-[#6B6560] font-bold mb-1">{s.label}</p>
-            <p className="text-[28px] sm:text-[30px] font-black text-text leading-none tabular-nums">{s.value}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* ====== MAIN GRID ====== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-
-        {/* Membership card — yellow accent */}
-        <div className="lg:col-span-1">
+      {/* ============================================================ */}
+      {/* 3. MEMBERSHIP CARD + PLU STANDARD side by side */}
+      {/* ============================================================ */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
+        {/* Membership Card (2/5 width) */}
+        <div className="lg:col-span-2">
           <button
             onClick={() => navigate("/my-card")}
-            className="w-full text-left rounded-2xl overflow-hidden p-6 relative group shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
-            style={{ background: "var(--plu-grad-membership)" }}
+            className="w-full h-full text-left rounded-2xl overflow-hidden p-6 relative group shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+            style={{ background: "linear-gradient(135deg, #000000 0%, #1A1A1A 50%, #FFD400 100%)" }}
           >
             <div className="absolute -right-8 -top-8 opacity-20 group-hover:opacity-30 transition-opacity">
-              <Shield className="w-40 h-40 text-[#FFC800]" />
+              <img src="/plu-logo-circle.png" alt="" className="w-40 h-40 rounded-full object-contain" />
             </div>
             <div className="relative">
               <div className="flex items-center gap-2 mb-6">
-                <div className="w-7 h-7 rounded-md bg-[#FFC800] flex items-center justify-center">
-                  <Shield className="w-4 h-4 text-[#1A1A1A]" />
-                </div>
-                <span className="text-[#FFC800] font-bold text-xs tracking-widest">PLU MEMBER</span>
+                <img src="/plu-logo-circle.png" alt="PLU" className="w-7 h-7 rounded-md" />
+                <span className="text-[#FFD400] font-black text-xs tracking-widest">PLU MEMBER</span>
               </div>
-
               <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">Member Name</p>
               <p className="text-white font-bold text-lg mb-5 truncate">{userName}</p>
-
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">PC Number</p>
-                  <p className="text-[#FFC800] font-mono font-semibold text-base">{pcNumber}</p>
+                  <p className="text-[#FFD400] font-mono font-semibold text-base">{pcNumber}</p>
                 </div>
-                <div className="flex items-center gap-1 text-[#FFC800] text-[13px] font-semibold group-hover:gap-2 transition-all">
+                <div className="flex items-center gap-1 text-[#FFD400] text-[13px] font-semibold group-hover:gap-2 transition-all">
                   View <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </div>
-
               <div className="mt-5 pt-4 border-t border-white/20 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#FFC800]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFD400]" />
                 <span className="text-white/90 text-xs font-semibold">Verified Member</span>
               </div>
             </div>
           </button>
         </div>
 
-        {/* Quick Actions */}
-        <div className="lg:col-span-2">
-          <div className="bg-white border border-[#E8E1D2] rounded-2xl p-6 h-full shadow-sm">
-            <h3 className="text-[17px] font-bold text-text mb-4 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#FFC800]" /> Quick Actions
-            </h3>
-            <div className="space-y-2">
-              {quickActions.map(a => (
-                <button
-                  key={a.path}
-                  onClick={() => navigate(a.path)}
-                  className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-[#FFF6CC] transition-all group text-left hover:translate-x-1"
-                >
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform" style={{ background: "var(--plu-grad-yellow-rich)" }}>
-                    <a.icon className="w-5 h-5 text-[#1A1A1A]" />
+        {/* THE PLU STANDARD (3/5 width) — Now promoted! */}
+        <div className="lg:col-span-3">
+          <Card className="h-full border-[#FFD400] bg-gradient-to-br from-[#FFF8E1] to-white">
+            <CardBody className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full" />
+                <div>
+                  <h2 className="text-lg font-black text-black tracking-tight">The PLU Standard</h2>
+                  <p className="text-[11px] text-[#E5B800] font-bold uppercase tracking-wider">Our Core Values</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                {pluCoreValues.slice(0, 6).map((v, i) => (
+                  <div key={i} className="flex gap-2 p-2 rounded-lg bg-white border border-[#FFD400]/30">
+                    <div className="w-5 h-5 rounded-full bg-[#FFD400] flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="text-black text-[9px] font-black">{i + 1}</span>
+                    </div>
+                    <div>
+                      <p className="text-[12px] font-bold text-black leading-tight">{v.title}</p>
+                      <p className="text-[10px] text-black/60 leading-snug mt-0.5">{v.desc}</p>
+                    </div>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[15px] font-semibold text-text">{a.label}</p>
-                    <p className="text-[13px] text-muted mt-0.5 truncate">{a.desc}</p>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-muted group-hover:text-[#FF0033] group-hover:translate-x-0.5 transition-all shrink-0" />
-                </button>
-              ))}
-            </div>
-          </div>
+                ))}
+              </div>
+
+              <button
+                onClick={() => navigate("/manifesto")}
+                className="w-full text-center text-[11px] font-bold text-[#E60012] hover:underline flex items-center justify-center gap-1"
+              >
+                See all 10 Core Values <ArrowRight className="w-3 h-3" />
+              </button>
+            </CardBody>
+          </Card>
         </div>
       </div>
 
-      {/* ====== BROADCASTS ====== */}
-      <div className="mb-10">
-        <div className="flex items-baseline justify-between mb-5">
-          <h2 className="text-2xl font-bold text-text flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#FF0033]" /> National Broadcasts
+      {/* ============================================================ */}
+      {/* 4. STATS — 4 cards in a row */}
+      {/* ============================================================ */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {stats.map((s, i) => (
+          <div key={s.label} className={`animate-stagger-${i + 1} bg-white border border-[#E5E5E5] rounded-2xl p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all`}>
+            <div className="flex items-start justify-between mb-3">
+              <div className={`w-10 h-10 rounded-full ${toneBg[s.tone]} flex items-center justify-center`}>
+                <s.icon className="w-5 h-5" />
+              </div>
+              <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-[#F7F7F7] text-black/60">{s.trend}</span>
+            </div>
+            <p className="text-[11px] uppercase tracking-wider text-black/60 font-bold mb-1">{s.label}</p>
+            <p className="text-[26px] sm:text-[28px] font-black text-black leading-none tabular-nums">{s.value}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* ============================================================ */}
+      {/* 5. QUICK ACTIONS */}
+      {/* ============================================================ */}
+      <Card className="mb-8">
+        <CardBody className="p-6">
+          <h3 className="text-[17px] font-bold text-black mb-4 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#FFD400]" /> Quick Actions
+          </h3>
+          <div className="space-y-2">
+            {quickActions.map(a => (
+              <button
+                key={a.path}
+                onClick={() => navigate(a.path)}
+                className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-[#FFF8E1] transition-all group text-left hover:translate-x-1"
+              >
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform bg-gradient-to-br from-[#FFD400] to-[#E5B800]">
+                  <a.icon className="w-5 h-5 text-black" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[15px] font-semibold text-black">{a.label}</p>
+                  <p className="text-[13px] text-black/60 mt-0.5 truncate">{a.desc}</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-black/40 group-hover:text-[#E60012] group-hover:translate-x-0.5 transition-all shrink-0" />
+              </button>
+            ))}
+          </div>
+        </CardBody>
+      </Card>
+
+      {/* ============================================================ */}
+      {/* 6. BROADCASTS */}
+      {/* ============================================================ */}
+      <div className="mb-8">
+        <div className="flex items-baseline justify-between mb-4">
+          <h2 className="text-xl font-black text-black flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-[#E60012]" /> National Broadcasts
           </h2>
-          <button className="text-[15px] font-semibold text-[#FF0033] hover:underline flex items-center gap-1">
+          <button className="text-[14px] font-bold text-[#E60012] hover:underline flex items-center gap-1">
             View all <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Directive — yellow */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <button
             onClick={() => navigate("/admin")}
-            className="text-left bg-white border border-[#E8E1D2] rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#FFC800] hover:-translate-y-1 transition-all duration-300 group"
+            className="text-left bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:shadow-xl hover:border-[#FFD400] hover:-translate-y-1 transition-all group"
           >
-            <div className="h-2 shimmer-bg" style={{ background: "linear-gradient(90deg, #FFC800, #FFD933, #FF8A00, #FFC800)", backgroundSize: "200% 100%" }} />
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFF6CC] text-[#7A5F00]">Directive</span>
-                <span className="text-[12px] text-muted">Today, 08:00 AM</span>
+            <div className="h-2" style={{ background: "linear-gradient(90deg, #FFD400, #E5B800)" }} />
+            <div className="p-5">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-black uppercase tracking-wider px-2 py-1 rounded bg-[#FFF8E1] text-[#E5B800]">Directive</span>
+                <span className="text-[11px] text-black/50">Today, 08:00</span>
               </div>
-              <h3 className="text-lg font-bold text-text mb-2 group-hover:text-[#FF8A00] transition-colors leading-snug">
-                National Membership Drive Phase 2
-              </h3>
-              <p className="text-[14px] text-muted leading-relaxed mb-4 line-clamp-2">
-                All Regional Coordinators must submit weekly registration numbers by Friday 5 PM.
-              </p>
-              <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#7A5F00]">
-                Read directive <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <h3 className="text-base font-black text-black mb-2 group-hover:text-[#E5B800]">National Membership Drive Phase 2</h3>
+              <p className="text-[13px] text-black/70 leading-relaxed mb-3 line-clamp-2">All Regional Coordinators must submit weekly registration numbers.</p>
+              <div className="flex items-center gap-1 text-[13px] font-bold text-[#E5B800]">Read directive <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
             </div>
           </button>
-
-          {/* Security Alert — red */}
           <button
             onClick={() => navigate("/corruption/report")}
-            className="text-left bg-white border border-[#E8E1D2] rounded-2xl overflow-hidden hover:shadow-xl hover:border-[#FF0033] hover:-translate-y-1 transition-all duration-300 group"
+            className="text-left bg-white border border-[#E5E5E5] rounded-xl overflow-hidden hover:shadow-xl hover:border-[#E60012] hover:-translate-y-1 transition-all group"
           >
-            <div className="h-2 shimmer-bg" style={{ background: "linear-gradient(90deg, #FF0033, #E60012, #FFC800, #FF0033)", backgroundSize: "200% 100%" }} />
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FFE5EB] text-[#FF0033]">Security Alert</span>
-                <span className="text-[12px] text-muted">Yesterday</span>
+            <div className="h-2" style={{ background: "linear-gradient(90deg, #E60012, #B8000E)" }} />
+            <div className="p-5">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-black uppercase tracking-wider px-2 py-1 rounded bg-[#FFE5E8] text-[#E60012]">Security Alert</span>
+                <span className="text-[11px] text-black/50">Yesterday</span>
               </div>
-              <h3 className="text-lg font-bold text-text mb-2 group-hover:text-[#FF0033] transition-colors leading-snug">
-                Update on Election Integrity Measures
-              </h3>
-              <p className="text-[14px] text-muted leading-relaxed mb-4 line-clamp-2">
-                New task force deployed to Eastern region. Members are urged to use the anonymous reporting tool.
-              </p>
-              <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#FF0033]">
-                Reporting tool <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <h3 className="text-base font-black text-black mb-2 group-hover:text-[#E60012]">Election Integrity Measures</h3>
+              <p className="text-[13px] text-black/70 leading-relaxed mb-3 line-clamp-2">New task force deployed to Eastern region.</p>
+              <div className="flex items-center gap-1 text-[13px] font-bold text-[#E60012]">Reporting tool <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition" /></div>
             </div>
           </button>
         </div>
       </div>
 
-      {/* ====== ACTIVITY ====== */}
-      <div className="mb-10">
-        <h2 className="text-2xl font-bold text-text mb-5 flex items-center gap-2">
-          <Activity className="w-5 h-5 text-[#FF0033]" /> Recent Activity
+      {/* ============================================================ */}
+      {/* 7. RECENT ACTIVITY */}
+      {/* ============================================================ */}
+      <div className="mb-8">
+        <h2 className="text-xl font-black text-black mb-4 flex items-center gap-2">
+          <Activity className="w-5 h-5 text-[#E60012]" /> Recent Activity
         </h2>
-        <div className="bg-white border border-[#E8E1D2] rounded-2xl divide-y divide-[#F0EBE0] overflow-hidden shadow-sm">
+        <div className="bg-white border border-[#E5E5E5] rounded-xl divide-y divide-[#F7F7F7] overflow-hidden">
           {activity.map((a, i) => (
-            <div key={i} className="flex items-center gap-4 p-4 hover:bg-[#FFF6CC]/30 transition-colors">
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${a.bg}`}>
-                <a.icon className={`w-4 h-4 ${a.fg}`} />
+            <div key={i} className="flex items-center gap-4 p-4 hover:bg-[#FFF8E1]/50 transition-colors">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${a.color}`}>
+                <a.icon className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[15px] font-medium text-text truncate">{a.text}</p>
-                <p className="text-[13px] text-muted mt-0.5">{a.time}</p>
+                <p className="text-[14px] font-medium text-black truncate">{a.text}</p>
+                <p className="text-[12px] text-black/50 mt-0.5">{a.time}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* ====== BOTTOM SHORTCUTS — yellow tinted ====== */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <button
-          onClick={() => navigate("/events")}
-          className="text-left group rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-[#E8E1D2] shadow-sm"
-          style={{ background: "var(--plu-grad-yellow-soft)" }}
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-md">
-              <Calendar className="w-5 h-5 text-[#7A5F00]" />
+      {/* ============================================================ */}
+      {/* 8. BOTTOM SHORTCUTS */}
+      {/* ============================================================ */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button onClick={() => navigate("/events")} className="text-left group bg-[#FFF8E1] border border-[#FFD400]/40 rounded-xl p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+              <Calendar className="w-5 h-5 text-[#E5B800]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[15px] font-bold text-text">Upcoming Events</p>
-              <p className="text-[13px] text-[#7A5F00] mt-0.5">3 this week</p>
+              <p className="text-[14px] font-bold text-black">Upcoming Events</p>
+              <p className="text-[12px] text-black/60 mt-0.5">3 this week</p>
             </div>
-            <ChevronRight className="w-5 h-5 text-[#7A5F00] group-hover:translate-x-1 transition-all shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#E5B800] group-hover:translate-x-0.5 transition-all" />
           </div>
         </button>
-
-        <button
-          onClick={() => navigate("/officers")}
-          className="text-left group rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-[#E8E1D2] shadow-sm"
-          style={{ background: "var(--plu-grad-yellow-soft)" }}
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-md">
-              <Users className="w-5 h-5 text-[#7A5F00]" />
+        <button onClick={() => navigate("/officers")} className="text-left group bg-[#FFF8E1] border border-[#FFD400]/40 rounded-xl p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+              <Users className="w-5 h-5 text-[#E5B800]" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[15px] font-bold text-text">Officers Directory</p>
-              <p className="text-[13px] text-[#7A5F00] mt-0.5">National & regional leadership</p>
+              <p className="text-[14px] font-bold text-black">Officers Directory</p>
+              <p className="text-[12px] text-black/60 mt-0.5">National & regional leadership</p>
             </div>
-            <ChevronRight className="w-5 h-5 text-[#7A5F00] group-hover:translate-x-1 transition-all shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#E5B800] group-hover:translate-x-0.5 transition-all" />
           </div>
         </button>
-      {/* === PLU IDENTITY & CORE VALUES === */}
-      <div className="mt-8 mb-8 animate-stagger-6">
-        <Card className="border-brand-yellow/50 bg-gradient-to-br from-white to-[#FFFDF0]">
-          <CardBody className="p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/plu-logo-circle.png" alt="PLU Lion" className="w-10 h-10 rounded-full object-contain" />
-              <div>
-                <h2 className="text-xl font-black text-text tracking-tight">The PLU Standard</h2>
-                <p className="text-xs text-muted font-medium uppercase tracking-wider">Our Core Values</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-3">
-              {pluCoreValues.map((v, i) => (
-                <div key={i} className="flex gap-3 p-3 rounded-xl bg-white border border-[#E5E5DD]">
-                  <div className="w-6 h-6 rounded-full bg-[#FFD400] flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-black text-[10px] font-bold">{i + 1}</span>
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-text leading-tight">{v.title}</p>
-                    <p className="text-[11px] text-muted leading-snug mt-0.5">{v.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 pt-4 border-t border-[#E5E5DD] flex items-center justify-between">
-              <p className="text-[10px] font-bold text-muted uppercase tracking-widest">
-                Vision: A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda.
-              </p>
-              <span className="text-[10px] font-black text-black bg-[#FFD400] px-2 py-1 rounded">
-                ONE GOD, ONE PEOPLE, ONE ARMY
-              </span>
-            </div>
-          </CardBody>
-        </Card>
       </div>
 
-      </div>
     </div>
   );
 }
-
-
-
-
