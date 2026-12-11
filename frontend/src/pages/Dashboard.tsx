@@ -96,8 +96,8 @@ export default function Dashboard() {
           />
         ))}
         {/* Dark overlay so text stays readable */}
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/40" />
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="relative px-6 sm:px-10 py-6 sm:py-14 text-black">
           <div className="flex items-center gap-3 mb-4">
             <img src="/plu-lion-logo.png" alt="PLU" className="w-14 h-14 rounded-full ring-4 ring-black/20" />
@@ -376,6 +376,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 
