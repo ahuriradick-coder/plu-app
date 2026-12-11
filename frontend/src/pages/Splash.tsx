@@ -200,7 +200,7 @@ export default function Splash() {
         <div onClick={e => e.stopPropagation()} className="bg-ink-900 border border-white/20 rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto shadow-2xl">
           <div className="sticky top-0 bg-ink-900 border-b border-white/10 px-5 py-3 flex items-center justify-between">
             <h2 id="modal-title" className="text-base font-bold text-white">{content.title}</h2>
-            <button aria-label="Close" onClick={() => setModal(null)} className="p-2 hover:bg-white/10 rounded-full transition">
+            <button aria-label="Close" onClick={() => setModal(null)} className="p-2 hover:bg-transparent/10 rounded-full transition">
               <svg className="w-4 h-4 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           </div>
@@ -362,7 +362,7 @@ export default function Splash() {
             </div>
 
             <div className="px-6 pb-8" style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}>
-              <div className="bg-white/[0.08] backdrop-blur-2xl border border-white/15 rounded-3xl p-6 shadow-2xl">
+              <div className="bg-transparent/[0.08] backdrop-blur-2xl border border-white/15 rounded-3xl p-6 shadow-2xl">
 
                 {error && (
                   <div role="alert" className="mb-4 p-3 bg-plu-red/90 text-white rounded-xl text-xs font-medium flex items-start gap-2 animate-[shake_0.5s_ease-in-out]">
@@ -380,7 +380,7 @@ export default function Splash() {
                 {view === "login" && (
                   <form onSubmit={submitLogin} className="space-y-4" noValidate>
                     <div>
-                      <label htmlFor="identifier" className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-2">
+                      <label htmlFor="identifier" className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-2">
                         PC Number or Phone
                       </label>
                       <div className="relative">
@@ -397,7 +397,7 @@ export default function Splash() {
                           aria-invalid={!!fieldError.identifier}
                           aria-describedby={fieldError.identifier ? "identifier-error" : undefined}
                           placeholder={t("auth.identifierPlaceholder")}
-                          className={`w-full pl-11 pr-10 py-3.5 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow focus:border-transparent focus:bg-white/10 transition-all text-sm ${fieldError.identifier ? "border-plu-red/60" : "border-white/10"}`}
+                          className={`w-full pl-11 pr-10 py-3.5 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow focus:border-transparent focus:bg-transparent/10 transition-all text-sm ${fieldError.identifier ? "border-plu-red/60" : "border-white/10"}`}
                         />
                         <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
                         {identifier && (
@@ -414,7 +414,7 @@ export default function Splash() {
 
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label htmlFor="pin" className="text-[10px] font-bold text-white/50 uppercase tracking-widest">6-Digit PIN</label>
+                        <label htmlFor="pin" className="text-[10px] font-bold text-white/90 uppercase tracking-widest">6-Digit PIN</label>
                         <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[10px] text-plu-yellow/80 hover:text-plu-yellow font-semibold">
                           Forgot PIN?
                         </button>
@@ -431,7 +431,7 @@ export default function Splash() {
                           aria-invalid={!!fieldError.pin}
                           aria-describedby={fieldError.pin ? "pin-error" : undefined}
                           placeholder={t("auth.pinPlaceholder")}
-                          className={`w-full pl-11 pr-11 py-3.5 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow focus:border-transparent focus:bg-white/10 transition-all text-sm tracking-widest ${fieldError.pin ? "border-plu-red/60" : "border-white/10"}`}
+                          className={`w-full pl-11 pr-11 py-3.5 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow focus:border-transparent focus:bg-transparent/10 transition-all text-sm tracking-widest ${fieldError.pin ? "border-plu-red/60" : "border-white/10"}`}
                         />
                         <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
                         <button type="button" onClick={() => setShowPin(!showPin)} aria-label={showPin ? "Hide PIN" : "Show PIN"}
@@ -447,14 +447,14 @@ export default function Splash() {
                     <div className="space-y-2.5">
                       <label className="flex items-center gap-2 cursor-pointer select-none">
                         <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)}
-                          className="w-4 h-4 rounded border-white/20 bg-white/5 accent-plu-yellow" />
+                          className="w-4 h-4 rounded border-white/20 bg-black/40 accent-plu-yellow" />
                         <span className="text-xs text-white/60">Keep me signed in for 30 days</span>
                       </label>
 
                       <label className="flex items-start gap-2 cursor-pointer select-none">
                         <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setFieldError(f => ({ ...f, consent: "" })); }}
                           aria-invalid={!!fieldError.consent}
-                          className="w-4 h-4 mt-0.5 rounded border-white/20 bg-white/5 accent-plu-yellow" />
+                          className="w-4 h-4 mt-0.5 rounded border-white/20 bg-black/40 accent-plu-yellow" />
                         <span className="text-xs text-white/60 leading-snug">
                           I agree to the{" "}
                           <button type="button" onClick={() => setModal("terms")} className="hover:text-plu-yellow transition py-2 px-1">Terms</button>{" "}
@@ -495,14 +495,14 @@ export default function Splash() {
                     <p className="text-xs text-white/60 mb-3">Join PLU Mobi. Your PC number is issued immediately.</p>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Full Name</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Full Name</label>
                       <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder="Your full name" required
-                        className={"w-full px-4 py-3 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regName ? "border-plu-red/60" : "border-white/10")} />
+                        className={"w-full px-4 py-3 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regName ? "border-plu-red/60" : "border-white/10")} />
                       {fieldError.regName && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regName}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">ID Photo (required)</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">ID Photo (required)</label>
                       <input
                         type="file"
                         accept="image/jpeg,image/jpg,image/png,image/webp"
@@ -516,7 +516,7 @@ export default function Splash() {
                         className="block w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-plu-yellow file:text-ink-900 file:font-bold file:text-xs hover:file:bg-yellow-300 cursor-pointer"
                       />
                       {regPhotoPreview && (
-                        <div className="mt-2 flex items-center gap-3 p-2 bg-white/5 border border-white/10 rounded-xl">
+                        <div className="mt-2 flex items-center gap-3 p-2 bg-black/40 border border-white/20 border-white/10 rounded-xl">
                           <img src={regPhotoPreview} alt="ID preview" className="w-14 h-14 rounded-full object-cover ring-2 ring-plu-yellow/40" />
                           <div className="flex-1 min-w-0">
                             <p className="text-xs text-white/80 truncate">{regPhoto?.name || "Photo"}</p>
@@ -538,24 +538,24 @@ export default function Splash() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Phone Number</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Phone Number</label>
                       <input type="tel" inputMode="tel" maxLength={15} value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099" required
-                        className={"w-full px-4 py-3 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regPhone ? "border-plu-red/60" : "border-white/10")} />
+                        className={"w-full px-4 py-3 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regPhone ? "border-plu-red/60" : "border-white/10")} />
                       {fieldError.regPhone && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regPhone}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Email (optional)</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Email (optional)</label>
                       <input type="email" inputMode="email" maxLength={120} value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="you@example.com"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm" />
+                        className="w-full px-4 py-3 bg-black/40 border border-white/20 border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm" />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">6-Digit PIN</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">6-Digit PIN</label>
                       <div className="relative">
                         <input type={regShowPin ? "text" : "password"} inputMode="numeric" maxLength={6} value={regPin}
                           onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN" required
-                          className={"w-full px-4 pr-11 py-3 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm tracking-widest " + (fieldError.regPin ? "border-plu-red/60" : "border-white/10")} />
+                          className={"w-full px-4 pr-11 py-3 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm tracking-widest " + (fieldError.regPin ? "border-plu-red/60" : "border-white/10")} />
                         <button type="button" onClick={() => setRegShowPin(!regShowPin)} aria-label="Toggle PIN"
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-plu-yellow p-1">
                           {regShowPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -566,9 +566,9 @@ export default function Splash() {
 
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Sex</label>
+                        <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Sex</label>
                         <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
-                          className={"w-full px-3 py-3 bg-white/5 border rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-plu-yellow " + (fieldError.regSex ? "border-plu-red/60" : "border-white/10")}>
+                          className={"w-full px-3 py-3 bg-black/40 border border-white/20 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-plu-yellow " + (fieldError.regSex ? "border-plu-red/60" : "border-white/10")}>
                           <option value="" className="bg-ink-900">Select</option>
                           <option value="MALE" className="bg-ink-900">Male</option>
                           <option value="FEMALE" className="bg-ink-900">Female</option>
@@ -576,28 +576,28 @@ export default function Splash() {
                         {fieldError.regSex && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regSex}</p>}
                       </div>
                       <div>
-                        <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Age</label>
+                        <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Age</label>
                         <input type="number" inputMode="numeric" maxLength={3} value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18" min="16" max="120"
-                          className={"w-full px-3 py-3 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regAge ? "border-plu-red/60" : "border-white/10")} />
+                          className={"w-full px-3 py-3 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm " + (fieldError.regAge ? "border-plu-red/60" : "border-white/10")} />
                         {fieldError.regAge && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regAge}</p>}
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">National ID / Passport</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">National ID / Passport</label>
                       <input type="text" value={regIdentity} onChange={e => setRegIdentity(e.target.value.toUpperCase())} maxLength={14}
                         placeholder="CM91041234567AB or Passport"
                         autoCapitalize="characters" spellCheck={false}
-                        className={"w-full px-4 py-3 bg-white/5 border rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm font-mono uppercase " + (fieldError.regIdentity ? "border-plu-red/60" : "border-white/10")} />
+                        className={"w-full px-4 py-3 bg-black/40 border border-white/20 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm font-mono uppercase " + (fieldError.regIdentity ? "border-plu-red/60" : "border-white/10")} />
                       {fieldError.regIdentity && <p className="text-[11px] text-plu-red/90 mt-1">{fieldError.regIdentity}</p>}
                       <p className="text-[10px] text-white/40 mt-1">Optional. Used for identity verification.</p>
                     </div>
 
 
                     <div>
-                      <label className="block text-[10px] font-bold text-white/50 uppercase tracking-widest mb-1.5">Pathway</label>
+                      <label className="block text-[10px] font-bold text-white/90 uppercase tracking-widest mb-1.5">Pathway</label>
                       <div className="grid grid-cols-2 gap-2">
-                        <button type="button" onClick={() => setRegPathway("UGANDA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "UGANDA" ? "bg-plu-yellow text-ink-900" : "bg-white/5 text-white/70 border border-white/10")}>Uganda</button>
-                        <button type="button" onClick={() => setRegPathway("DIASPORA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "DIASPORA" ? "bg-plu-yellow text-ink-900" : "bg-white/5 text-white/70 border border-white/10")}>Diaspora</button>
+                        <button type="button" onClick={() => setRegPathway("UGANDA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "UGANDA" ? "bg-plu-yellow text-ink-900" : "bg-black/40 text-white/70 border border-white/10")}>Uganda</button>
+                        <button type="button" onClick={() => setRegPathway("DIASPORA")} className={"py-2.5 rounded-xl text-sm font-bold transition " + (regPathway === "DIASPORA" ? "bg-plu-yellow text-ink-900" : "bg-black/40 text-white/70 border border-white/10")}>Diaspora</button>
                       </div>
                     </div>
 
@@ -623,7 +623,7 @@ export default function Splash() {
 
                     <label className="flex items-start gap-2 cursor-pointer select-none pt-1">
                       <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)}
-                        className="w-4 h-4 mt-0.5 rounded border-white/20 bg-white/5 accent-plu-yellow" />
+                        className="w-4 h-4 mt-0.5 rounded border-white/20 bg-black/40 accent-plu-yellow" />
                       <span className="text-xs text-white/60 leading-snug">
                         I agree to the <button type="button" onClick={() => setModal("terms")} className="text-plu-yellow/90 hover:text-plu-yellow underline">Terms</button> and <button type="button" onClick={() => setModal("privacy")} className="text-plu-yellow/90 hover:text-plu-yellow underline">Privacy Policy</button>
                       </span>
@@ -657,7 +657,7 @@ export default function Splash() {
                       </div>
                     )}
 
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <div className="bg-black/40 border border-white/20 border-white/10 rounded-xl p-4">
                       <p className="text-xs font-bold text-white uppercase tracking-wider mb-2">What happens next</p>
                       <ul className="space-y-2 text-xs text-white/70">
                         <li className="flex items-start gap-2">
@@ -699,7 +699,7 @@ export default function Splash() {
                         maxLength={8} value={mfaCode}
                         onChange={e => setMfaCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))}
                         placeholder="000000"
-                        className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-center text-2xl tracking-[0.5em] font-mono"
+                        className="w-full px-4 py-3.5 bg-black/40 border border-white/20 border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-center text-2xl tracking-[0.5em] font-mono"
                         required
                       />
                     </div>
@@ -721,7 +721,7 @@ export default function Splash() {
                       <h2 className="text-lg font-bold text-white mb-1">Reset your PIN</h2>
                       <p className="text-xs text-white/60 mb-4">Enter the phone number or email on your account. We will send a reset code.</p>
                       <input type="text" value={identifier} onChange={e => setIdentifier(e.target.value)} placeholder="Phone or email" maxLength={50} required
-                        className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm" />
+                        className="w-full px-4 py-3.5 bg-black/40 border border-white/20 border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm" />
                     </div>
                     <button type="submit" disabled={busy}
                       className="w-full py-3.5 bg-plu-yellow text-ink-900 font-black text-sm uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 hover:bg-yellow-300 active:scale-[0.98] disabled:opacity-50 transition-all min-h-[48px]">
@@ -741,12 +741,12 @@ export default function Splash() {
                       <h2 className="text-lg font-bold text-white mb-1">Enter reset code</h2>
                       <p className="text-xs text-white/60 mb-4">Paste the code from your email, then choose a new 6-digit PIN.</p>
                       <input type="text" value={resetToken} onChange={e => setResetToken(e.target.value.trim())} placeholder="Reset code" required
-                        className="w-full mb-3 px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm font-mono" />
+                        className="w-full mb-3 px-4 py-3.5 bg-black/40 border border-white/20 border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm font-mono" />
                       <div className="relative">
                         <input type={showNewPin ? "text" : "password"} inputMode="numeric" maxLength={6}
                           value={newPin} onChange={e => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
                           placeholder="New 6-digit PIN" required
-                          className="w-full px-4 pr-11 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm tracking-widest" />
+                          className="w-full px-4 pr-11 py-3.5 bg-black/40 border border-white/20 border-white/10 rounded-xl text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-plu-yellow text-sm tracking-widest" />
                         <button type="button" onClick={() => setShowNewPin(!showNewPin)} aria-label="Toggle PIN visibility"
                           className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-plu-yellow transition p-1">
                           {showNewPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -770,9 +770,9 @@ export default function Splash() {
                 <>
                   <div className="mt-4 flex items-center justify-center gap-4 text-[10px] text-white/40">
                     <button type="button" onClick={() => setModal("privacy")} className="hover:text-plu-yellow transition py-2 px-1">Privacy</button>
-                    <span className="w-0.5 h-0.5 bg-white/30 rounded-full"></span>
+                    <span className="w-0.5 h-0.5 bg-transparent/30 rounded-full"></span>
                     <button type="button" onClick={() => setModal("terms")} className="hover:text-plu-yellow transition py-2 px-1">Terms</button>
-                    <span className="w-0.5 h-0.5 bg-white/30 rounded-full"></span>
+                    <span className="w-0.5 h-0.5 bg-transparent/30 rounded-full"></span>
                     <button type="button" onClick={() => setModal("support")} className="hover:text-plu-yellow transition py-2 px-1">Support</button>
                   </div>
                   <p className="text-center text-[9px] text-white/25 mt-4 tracking-[0.2em] uppercase">
