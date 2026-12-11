@@ -47,7 +47,7 @@ export default function Dashboard() {
             {/* THE GLOWING RED ALARM BUTTON */}
             <button
               onClick={() => navigate("/corruption/report")}
-              className="w-full flex items-center justify-center gap-3 py-4 bg-red-600 text-white font-bold text-sm rounded-xl shadow-[0_0_30px_rgba(220,38,38,0.8)] border border-red-500 animate-pulse transition-transform hover:scale-[1.02] mb-3"
+              className="w-full flex items-center justify-center gap-3 py-4 bg-red-600 text-white font-black font-bold text-sm rounded-xl shadow-[0_0_30px_rgba(220,38,38,0.8)] border border-red-500 animate-pulse transition-transform hover:scale-[1.02] mb-3"
             >
               <AlertTriangle size={20} />
               REPORT CORRUPTION
@@ -122,3 +122,4 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
