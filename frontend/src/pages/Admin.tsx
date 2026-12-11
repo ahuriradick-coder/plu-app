@@ -80,7 +80,7 @@ export default function Admin() {
   ];
 
   if (loading) return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="System management" />
       <div className="grid grid-cols-2 gap-2 mb-4">
         {[1,2,3,4].map(i => (
@@ -105,7 +105,7 @@ export default function Admin() {
   );
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader icon={<Shield className="w-5 h-5" />} title="Admin Panel" description="Manage members, approvals, and system activity." />
 
       {/* ===== Quick link chips ===== */}
@@ -285,6 +285,7 @@ export default function Admin() {
     </div>
   );
 }
+
 
 
 

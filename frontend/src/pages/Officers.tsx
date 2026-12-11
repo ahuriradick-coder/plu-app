@@ -54,7 +54,7 @@ export default function Officers() {
   }), [search, level]);
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         icon={<Users className="w-5 h-5" />}
         title="Officers Directory"
@@ -147,6 +147,7 @@ export default function Officers() {
     </div>
   );
 }
+
 
 
 

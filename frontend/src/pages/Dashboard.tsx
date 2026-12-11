@@ -56,7 +56,7 @@ export default function Dashboard() {
 
   return (
     <PageHeader title="Home" variant="user">
-      <div className="animate-page-in">
+      <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
 
       {/* ============================================================ */}
       {/* 1. HERO: PLU Identity + Welcome — comes FIRST */}
@@ -346,6 +346,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 

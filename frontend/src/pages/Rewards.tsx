@@ -20,7 +20,7 @@ export default function Rewards() {
   ];
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         icon={<Award className="w-5 h-5" />}
         title="Rewards"
@@ -86,5 +86,6 @@ export default function Rewards() {
     </div>
   );
 }
+
 
 

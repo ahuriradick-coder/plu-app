@@ -23,7 +23,7 @@ export default function StaffDash({ role, title, color }: { role: string; title:
   }, [role]);
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader title={title} description={cases.length + " pending case" + (cases.length !== 1 ? "s" : "")} />
       {loading ? <div className="text-center py-6"><Loader2 className="animate-spin w-8 h-8 mx-auto text-subtle" /></div>
       : cases.length === 0 ? <Card><CardBody><div className="text-center py-6 text-muted text-sm">No cases assigned.</div></CardBody></Card>
@@ -43,4 +43,5 @@ export default function StaffDash({ role, title, color }: { role: string; title:
     </div>
   );
 }
+
 

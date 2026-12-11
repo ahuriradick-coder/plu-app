@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { User, ChevronLeft, LogOut, Sun, Moon, Menu } from "lucide-react";
+import { User, ChevronLeft, LogOut, Menu } from "lucide-react";
 import BottomNav from "../BottomNav";
 import MoreDrawer from "../MoreDrawer";
 import DarkModeToggle from "../DarkModeToggle";
@@ -38,63 +38,66 @@ export function PageHeader({ icon, title, description, actions, children, varian
   const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
 
   return (
-    <div className="w-full" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       <header
-        className="sticky top-0 z-30 w-full"
-        style={{ background: SURF, borderBottom: `1px solid ${BORDER}` }}
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 30,
+          width: "100%",
+          background: SURF,
+          borderBottom: "1px solid " + BORDER,
+        }}
       >
-        <div className="max-w-md mx-auto flex items-center justify-between px-4 h-14">
-          <div className="flex items-center gap-2.5 min-w0">
+        <div style={{ maxWidth: 448, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", height: 56 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
             {!isRoot ? (
               <button
                 onClick={() => navigate(-1)}
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                style={{ background: BG }}
+                style={{ width: 36, height: 36, borderRadius: "50%", background: BG, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}
                 aria-label="Back"
               >
-                <ChevronLeft className="w-5 h-5" style={{ color: INK }} />
+                <ChevronLeft style={{ width: 20, height: 20, color: INK }} />
               </button>
             ) : (
-              <img src="/plu-logo-circle.png" alt="PLU" className="w-9 h-9 rounded-full object-cover shrink-0" />
+              <img src="/plu-logo-circle.png" alt="PLU" style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
             )}
-            <div className="min-w-0 flex items-center gap-2">
-              {icon && <div className="w-5 h-5 flex items-center justify-center" style={{ color: INK }}>{icon}</div>}
-              <div className="min-w0">
-                <p className="text-[13px] font-black leading-tight truncate" style={{ color: INK }}>{title}</p>
-                {description && <p className="text-[10px] leading-tight truncate" style={{ color: MUTE }}>{description}</p>}
+            <div style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 8 }}>
+              {icon && <div style={{ width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", color: INK, flexShrink: 0 }}>{icon}</div>}
+              <div style={{ minWidth: 0 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, lineHeight: 1.2, color: INK, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</p>
+                {description && <p style={{ fontSize: 10, lineHeight: 1.2, color: MUTE, margin: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{description}</p>}
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <button
               onClick={() => setDrawerOpen(true)}
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-              style={{ background: BG }}
+              style={{ width: 36, height: 36, borderRadius: "50%", background: BG, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}
               aria-label="All pages"
             >
-              <Menu className="w-4 h-4" style={{ color: INK }} />
+              <Menu style={{ width: 16, height: 16, color: INK }} />
             </button>
             {actions}
-            <div className="relative">
+            <div style={{ position: "relative" }}>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                style={{ background: v === "admin" ? Y : BG }}
+                style={{ width: 36, height: 36, borderRadius: "50%", background: v === "admin" ? Y : BG, border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}
                 aria-label="Menu"
               >
-                <User className="w-4 h-4" style={{ color: INK }} />
+                <User style={{ width: 16, height: 16, color: INK }} />
               </button>
               {menuOpen && (
-                <div className="absolute right-0 top-11 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden w-44 z-50">
-                  <div className="flex items-center justify-between px-3 py-2.5 border-b border-gray-100">
-                    <span className="text-xs font-bold text-gray-600">Theme</span>
+                <div style={{ position: "absolute", right: 0, top: 44, background: "white", border: "1px solid #E5E5E5", borderRadius: 12, boxShadow: "0 10px 25px rgba(0,0,0,0.15)", overflow: "hidden", width: 176, zIndex: 50 }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 12px", borderBottom: "1px solid #F0F0F0" }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#666" }}>Theme</span>
                     <DarkModeToggle />
                   </div>
                   <button
                     onClick={() => { setMenuOpen(false); logout && logout(); navigate("/"); }}
-                    className="w-full flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50"
+                    style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", fontSize: 14, fontWeight: 700, color: "#dc2626", background: "transparent", border: "none", cursor: "pointer", textAlign: "left" }}
                   >
-                    <LogOut className="w-4 h-4" /> Sign out
+                    <LogOut style={{ width: 16, height: 16 }} /> Sign out
                   </button>
                 </div>
               )}
@@ -103,20 +106,16 @@ export function PageHeader({ icon, title, description, actions, children, varian
         </div>
       </header>
 
-      <main className="w-full">
-        <div className="max-w-md mx-auto px-4 pt-4 pb-28">
+      {children ? (
+        <main style={{ maxWidth: 448, margin: "0 auto", padding: "16px 16px 112px" }}>
           {children}
-        </div>
-      </main>
+        </main>
+      ) : (
+        <div style={{ paddingBottom: 112 }} />
+      )}
 
-            <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <BottomNav variant={v} />
     </div>
   );
 }
-
-
-
-
-
-

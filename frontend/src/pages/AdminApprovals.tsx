@@ -14,7 +14,7 @@ const REQUESTS = [
 
 export default function AdminApprovals() {
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader icon={<UserCheck className="w-5 h-5" />} title="Member Approvals" description="Review and approve new member requests." />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {REQUESTS.map((item, i) => (
@@ -38,3 +38,4 @@ export default function AdminApprovals() {
     </div>
   );
 }
+

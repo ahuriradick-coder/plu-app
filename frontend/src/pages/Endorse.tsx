@@ -26,7 +26,7 @@ export default function Endorse() {
   const filtered = LEADERS.filter(l => l.name.toLowerCase().includes(search.toLowerCase()) || l.role.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         title="Endorse Leaders"
         description="Support the candidates who will shape the movement."
@@ -66,5 +66,6 @@ export default function Endorse() {
     </div>
   );
 }
+
 
 

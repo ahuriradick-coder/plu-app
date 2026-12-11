@@ -21,7 +21,7 @@ export default function Events() {
   const filtered = EVENTS.filter(e => e.title.toLowerCase().includes(search.toLowerCase()) || e.location.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         title="Events"
         description="National and regional events across the party."
@@ -57,4 +57,5 @@ export default function Events() {
     </div>
   );
 }
+
 

@@ -13,7 +13,7 @@ export default function Training() {
   ];
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         icon={<BookOpen className="w-5 h-5" />}
         title="Training"
@@ -82,5 +82,6 @@ export default function Training() {
     </div>
   );
 }
+
 
 

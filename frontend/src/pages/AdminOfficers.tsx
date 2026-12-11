@@ -35,7 +35,7 @@ export default function AdminOfficers() {
   const levelTone = (l: string) => l === "National" ? "error" as const : l === "Regional" ? "warning" as const : "neutral" as const;
 
   return (
-    <div className="animate-page-in">
+    <div className="animate-page-in max-w-md mx-auto px-4 pt-4 pb-28">
       <PageHeader
         icon={<UserCog className="w-6 h-6" />}
         title="Officers Management"
@@ -112,3 +112,4 @@ export default function AdminOfficers() {
     </div>
   );
 }
+
