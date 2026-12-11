@@ -342,6 +342,7 @@ export default function Splash() {
  <div>
  <p className="text-[10px] font-bold text-plu-yellow tracking-[0.25em] uppercase">PLU Mobi</p>
  <p className="text-[9px] text-white/50 font-medium">v3.0 Secure</p>
+            <p className="text-[9px] text-plu-yellow/90 font-bold tracking-[0.2em] uppercase">One God · One People · One Army</p>
  </div>
  </div>
  <div className="flex items-center gap-2">
