@@ -1,7 +1,7 @@
-﻿import { useEffect } from "react";
+﻿import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
-import { X, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useRole } from "../lib/useRole";
 
 type Item = { label: string; path: string };
@@ -84,11 +84,27 @@ const SECTIONS: Section[] = [
 export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate();
   const { isAdmin } = useRole();
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
+    if (!open) return;
+    function handleClick(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        onClose();
+      }
+    }
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
 
   const visible = SECTIONS.filter(s => !s.adminOnly || isAdmin);
 
@@ -98,68 +114,84 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
   }
 
   return createPortal(
-    <>
-      <div
-        onClick={onClose}
-        style={{
-          position: "fixed",
-          inset: 0,
-          background: "rgba(0,0,0,0.5)",
-          zIndex: 9998,
-          opacity: open ? 1 : 0,
-          pointerEvents: open ? "auto" : "none",
-          transition: "opacity 300ms",
-        }}
-        aria-hidden="true"
-      />
-      <aside
-        style={{
-          position: "fixed",
-          top: 0,
-          right: 0,
-          bottom: 0,
-          width: "100%",
-          maxWidth: "24rem",
-          background: "#FFFFFF",
-          boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
-          zIndex: 9999,
-          transform: open ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 300ms ease-out",
-          display: "flex",
-          flexDirection: "column",
-          fontFamily: "Inter, system-ui, sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", height: 56, borderBottom: "1px solid #E5E5E5" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <img src="/plu-logo-circle.png" alt="PLU" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover" }} />
-            <span style={{ fontSize: 14, fontWeight: 900 }}>All Pages</span>
-          </div>
-          <button onClick={onClose} style={{ padding: 8, borderRadius: "50%", background: "transparent", border: "none", cursor: "pointer" }} aria-label="Close">
-            <X style={{ width: 20, height: 20 }} />
-          </button>
-        </div>
-        <div style={{ flex: 1, overflowY: "auto", padding: "16px" }}>
-          {visible.map(section => (
-            <div key={section.title} style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: 10, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.1em", color: "#666", marginBottom: 8 }}>{section.title}</h3>
-              <div style={{ border: "1px solid #E5E5E5", borderRadius: 12, overflow: "hidden" }}>
-                {section.items.map((item, i) => (
-                  <button
-                    key={item.path + i}
-                    onClick={() => go(item.path)}
-                    style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 12px", textAlign: "left", background: "transparent", border: "none", borderBottom: i === section.items.length - 1 ? "none" : "1px solid #F0F0F0", cursor: "pointer" }}
-                  >
-                    <span style={{ fontSize: 13, fontWeight: 500, color: "#111" }}>{item.label}</span>
-                    <ChevronRight style={{ width: 16, height: 16, color: "#999" }} />
-                  </button>
-                ))}
-              </div>
+    <div
+      ref={ref}
+      style={{
+        position: "fixed",
+        top: 64,
+        right: 16,
+        width: "calc(100vw - 32px)",
+        maxWidth: 380,
+        maxHeight: "calc(100vh - 80px)",
+        background: "#FFFFFF",
+        border: "1px solid #E5E5E5",
+        borderRadius: 16,
+        boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+        zIndex: 9999,
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
+        fontFamily: "Inter, system-ui, sans-serif",
+      }}
+    >
+      <div style={{ padding: "12px 16px", borderBottom: "1px solid #E5E5E5", display: "flex", alignItems: "center", gap: 8 }}>
+        <img src="/plu-logo-circle.png" alt="PLU" style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover" }} />
+        <span style={{ fontSize: 14, fontWeight: 900 }}>All Pages</span>
+      </div>
+      <div style={{ flex: 1, overflowY: "auto", padding: "8px" }}>
+        {visible.map((section, idx) => (
+          <details key={section.title} open={idx < 2} style={{ marginBottom: 4 }}>
+            <summary
+              style={{
+                cursor: "pointer",
+                padding: "8px 8px",
+                fontSize: 11,
+                fontWeight: 900,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                color: "#666",
+                listStyle: "none",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                borderRadius: 8,
+              }}
+            >
+              <span>{section.title}</span>
+              <ChevronRight style={{ width: 14, height: 14, color: "#999" }} />
+            </summary>
+            <div style={{ paddingLeft: 0 }}>
+              {section.items.map((item, i) => (
+                <button
+                  key={item.path + i}
+                  onClick={() => go(item.path)}
+                  style={{
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "9px 12px",
+                    fontSize: 13,
+                    fontWeight: 500,
+                    color: "#111",
+                    background: "transparent",
+                    border: "none",
+                    borderRadius: 8,
+                    cursor: "pointer",
+                    textAlign: "left",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = "#FFF8D6")}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                >
+                  <span>{item.label}</span>
+                  <ChevronRight style={{ width: 14, height: 14, color: "#999" }} />
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
-      </aside>
-    </>,
+          </details>
+        ))}
+      </div>
+    </div>,
     document.body
   );
 }
