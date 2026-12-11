@@ -21,7 +21,7 @@ export default function Dashboard() {
           <img 
             src="/splash/mk-portrait.jpg" 
             alt="Gen. Muhoozi" 
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute inset-0 w-full h-full object-cover object-top animate-ken-burns"
           />
           
           {/* Gradient Overlay (Only at the bottom) */}
@@ -119,6 +119,18 @@ export default function Dashboard() {
         </div>
 
       </div>
+    
+      <style>{`
+        @keyframes kenBurnsEffect {
+          0% { transform: scale(1) translate(0, 0); }
+          50% { transform: scale(1.08) translate(-1%, -1%); }
+          100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-ken-burns {
+          animation: kenBurnsEffect 20s ease-in-out infinite alternate;
+        }
+      `}</style>
+
     </PageHeader>
   );
 }
