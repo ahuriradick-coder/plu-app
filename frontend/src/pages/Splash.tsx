@@ -364,48 +364,48 @@ export default function Splash() {
       </div>
     </div>
 
-    <div className="relative w-full overflow-hidden rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl p-4 shadow-2xl">
+    <div className="relative w-full overflow-hidden rounded-2xl bg-[#0a0a0a]/90 border-2 border-transparent backdrop-blur-xl p-4 shadow-[0_0_30px_rgba(255,212,0,0.15)] plu-card-pulse" style={{ backgroundImage: "linear-gradient(#0a0a0a, #0a0a0a), linear-gradient(135deg, #FFD400, #E60012)", backgroundOrigin: "border-box", backgroundClip: "padding-box, border-box" }}>
       <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-plu-yellow via-plu-red to-plu-yellow" />
       <div className="relative h-[88px] overflow-hidden mt-1">
 
         <div className="plu-data-slide">
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Vision</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Vision</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">A united, patriotic, disciplined, prosperous, self-reliant and sovereign Uganda where every citizen contributes to national development.</p>
         </div>
 
         <div className="plu-data-slide" style={{ animationDelay: "4s" }}>
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Mission</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Mission</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.</p>
         </div>
 
         <div className="plu-data-slide" style={{ animationDelay: "8s" }}>
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Journey</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Journey</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">From the MK Movement (April 2022) to the Patriotic League of Uganda (February 7, 2024) — built on service and national pride.</p>
         </div>
 
         <div className="plu-data-slide" style={{ animationDelay: "12s" }}>
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Momentum</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Momentum</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">Over 255,000 online registrations across 146 districts. Kitgum leads with 26,706 endorsements, ahead of Kampala.</p>
         </div>
 
         <div className="plu-data-slide" style={{ animationDelay: "16s" }}>
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Reach</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Reach</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">Active chapters in the UK, Ireland, and Australia. Nearly 1,400 diaspora patriots registered. A truly global movement.</p>
         </div>
 
         <div className="plu-data-slide" style={{ animationDelay: "20s" }}>
-          <p className="text-[9px] font-black text-plu-yellow uppercase tracking-[0.25em] mb-1">Our Leader</p>
+          <p className="text-[10px] font-black text-[#FFD400] uppercase tracking-[0.25em] mb-1.5">Our Leader</p>
           <p className="text-[11px] text-white font-medium leading-relaxed">Chaired by Gen. Muhoozi Kainerugaba — Chief of Defence Forces and Senior Presidential Advisor on Special Operations.</p>
         </div>
 
       </div>
       <div className="flex justify-center gap-1.5 mt-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-plu-yellow"></span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-        <span className="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+        <span className="w-2 h-2 rounded-full bg-[#FFD400] shadow-[0_0_8px_#FFD400]"></span>
+        <span className="w-2 h-2 rounded-full bg-white/30"></span>
+        <span className="w-2 h-2 rounded-full bg-white/30"></span>
+        <span className="w-2 h-2 rounded-full bg-white/30"></span>
+        <span className="w-2 h-2 rounded-full bg-white/30"></span>
+        <span className="w-2 h-2 rounded-full bg-white/30"></span>
       </div>
     </div>
   </div>
@@ -868,7 +868,9 @@ export default function Splash() {
  @keyframes loginFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
  @keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
  @keyframes kenBurns { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.15) translate(-2%, -1%); } }
- @keyframes pluDataFade{0%{opacity:0;transform:translateY(8px)}4%,14%{opacity:1;transform:translateY(0)}18%,100%{opacity:0;transform:translateY(-8px)}} .plu-data-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;animation:pluDataFade 24s infinite} .plu-data-slide:nth-child(2){animation-delay:4s} .plu-data-slide:nth-child(3){animation-delay:8s} .plu-data-slide:nth-child(4){animation-delay:12s} .plu-data-slide:nth-child(5){animation-delay:16s} .plu-data-slide:nth-child(6){animation-delay:20s} @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
+ @keyframes pluDataFade{0%{opacity:0;transform:translateY(8px)}4%,14%{opacity:1;transform:translateY(0)}18%,100%{opacity:0;transform:translateY(-8px)}} .plu-data-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;animation:pluDataFade 24s infinite} .plu-data-slide:nth-child(2){animation-delay:4s} .plu-data-slide:nth-child(3){animation-delay:8s} .plu-data-slide:nth-child(4){animation-delay:12s} .plu-data-slide:nth-child(5){animation-delay:16s} .plu-data-slide:nth-child(6){animation-delay:20s} @keyframes pluCardPulse{0%,100%{box-shadow:0 0 20px rgba(255,212,0,0.1)}50%{box-shadow:0 0 30px rgba(230,0,18,0.15)}}
+  .plu-card-pulse{animation:pluCardPulse 6s infinite}
+  @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
  `}</style>
  </div>
 );
