@@ -11,20 +11,12 @@ import {
 // Reusable Toggle Switch Component
 function Toggle({ isOn, onToggle }: { isOn: boolean, onToggle: () => void }) {
   return (
-    <div 
+    <button 
       onClick={onToggle}
-      style={{
-        width: "48px", height: "28px", borderRadius: "14px", 
-        backgroundColor: isOn ? "#10B981" : "#E5E7EB",
-        padding: "2px", cursor: "pointer", transition: "background-color 0.2s ease",
-        display: "flex", alignItems: "center", justifyContent: isOn ? "flex-end" : "flex-start"
-      }}
+      className={`w-12 h-6 rounded-full transition-colors relative flex items-center ${isOn ? 'bg-green-500' : 'bg-gray-300'}`}
     >
-      <div style={{
-        width: "24px", height: "24px", borderRadius: "50%", backgroundColor: "#FFF",
-        boxShadow: "0 2px 4px rgba(0,0,0,0.2)", transition: "all 0.2s ease"
-      }} />
-    </div>
+      <div className={`w-5 h-5 rounded-full bg-white shadow-md transform transition-transform ${isOn ? 'translate-x-6' : 'translate-x-1'}`} />
+    </button>
   );
 }
 
@@ -70,80 +62,75 @@ export default function Settings() {
   };
 
   const Modal = ({ title, children, onClose }: { title: string, children: React.ReactNode, onClose: () => void }) => (
-    <div style={{ position: "fixed", inset: 0, zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.5)", padding: "16px" }}>
-      <div style={{ backgroundColor: "var(--plu-surface)", width: "100%", maxWidth: "400px", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px", borderBottom: "1px solid var(--plu-border)" }}>
-          <h3 style={{ margin: 0, fontSize: "16px", fontWeight: "bold", color: "var(--plu-text)" }}>{title}</h3>
-          <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--plu-text)" }}><X size={20} /></button>
+    <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-white w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl">
+        <div className="flex justify-between items-center p-4 border-b border-gray-200">
+          <h3 className="font-bold text-gray-900">{title}</h3>
+          <button onClick={onClose} className="p-1 text-gray-500 hover:text-gray-900"><X size={20} /></button>
         </div>
-        <div style={{ padding: "20px" }}>{children}</div>
+        <div className="p-5">{children}</div>
       </div>
     </div>
   );
 
   return (
     <PageHeader title="Settings" description="Manage your account and preferences">
-      <div className="w-full max-w-md mx-auto px-4 pt-4 pb-32 animate-page-in" style={{ backgroundColor: "var(--plu-bg)", minHeight: "100vh" }}>
+      <div className="w-full max-w-md mx-auto px-4 pt-4 pb-32 animate-page-in bg-gray-50 min-h-screen">
         
         {/* Profile Card */}
-        <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "20px", marginBottom: "24px", backgroundColor: "var(--plu-surface)", borderRadius: "16px", border: "1px solid var(--plu-border)" }}>
-          <div style={{ width: "64px", height: "64px", borderRadius: "50%", backgroundColor: "#FFF8E1", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <User size={32} color="#E5B800" />
+        <div className="flex items-center gap-4 p-5 mb-6 bg-white rounded-2xl border border-gray-200 shadow-sm">
+          <div className="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center shrink-0">
+            <User size={32} className="text-yellow-600" />
           </div>
-          <div style={{ flex: 1 }}>
-            <h2 style={{ fontSize: "18px", fontWeight: "bold", margin: 0, color: "var(--plu-text)" }}>{user?.name || "PLU Member"}</h2>
-            <p style={{ fontSize: "14px", color: "var(--plu-muted)", margin: "4px 0 0 0" }}>{user?.pcNumber || "PC-XXXXXX"}</p>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-lg font-bold text-gray-900 truncate">{user?.name || "PLU Member"}</h2>
+            <p className="text-sm text-gray-500 truncate">{user?.pcNumber || "PC-XXXXXX"}</p>
           </div>
-          <button onClick={() => setModalOpen("personal")} style={{ padding: "8px 12px", backgroundColor: "#FFF8E1", color: "#E5B800", fontWeight: "bold", fontSize: "12px", borderRadius: "8px", border: "none", cursor: "pointer" }}>Edit</button>
+          <button onClick={() => setModalOpen("personal")} className="px-3 py-1.5 bg-yellow-50 text-yellow-700 font-bold text-xs rounded-lg hover:bg-yellow-100">Edit</button>
         </div>
 
         {/* Account Section */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-muted)", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>Account</h3>
-        <div style={{ backgroundColor: "var(--plu-surface)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)", marginBottom: "24px" }}>
-          
-          <button onClick={() => setModalOpen("personal")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", borderBottom: "1px solid var(--plu-border)", background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E3F2FD", borderRadius: "8px", color: "#1976D2" }}><User size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Personal Information</span>
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Account</h3>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6 shadow-sm">
+          <button onClick={() => setModalOpen("personal")} className="flex items-center justify-between w-full p-4 border-b border-gray-100 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><User size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Personal Information</span>
             </div>
-            <ChevronRight size={18} color="var(--plu-muted)" />
+            <ChevronRight size={18} className="text-gray-400" />
           </button>
-
-          <button onClick={() => setModalOpen("security")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E8F5E9", borderRadius: "8px", color: "#388E3C" }}><Shield size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Security & Privacy</span>
+          <button onClick={() => setModalOpen("security")} className="flex items-center justify-between w-full p-4 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-green-50 text-green-600 rounded-lg"><Shield size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Security & Privacy</span>
             </div>
-            <ChevronRight size={18} color="var(--plu-muted)" />
+            <ChevronRight size={18} className="text-gray-400" />
           </button>
         </div>
 
         {/* Preferences Section */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-muted)", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>Preferences</h3>
-        <div style={{ backgroundColor: "var(--plu-surface)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)", marginBottom: "24px" }}>
-          
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", borderBottom: "1px solid var(--plu-border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#FFF3E0", borderRadius: "8px", color: "#F57C00" }}><Bell size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Push Notifications</span>
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Preferences</h3>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6 shadow-sm">
+          <div className="flex items-center justify-between p-4 border-b border-gray-100">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-orange-50 text-orange-600 rounded-lg"><Bell size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Push Notifications</span>
             </div>
             <Toggle isOn={pushNotifs} onToggle={() => setPushNotifs(!pushNotifs)} />
           </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", borderBottom: "1px solid var(--plu-border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E8EAF6", borderRadius: "8px", color: "#303F9F" }}><Moon size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Dark Mode</span>
+          <div className="flex items-center justify-between p-4 border-b border-gray-100">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><Moon size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Dark Mode</span>
             </div>
             <Toggle isOn={darkMode} onToggle={toggleDarkMode} />
           </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E0F2F1", borderRadius: "8px", color: "#00796B" }}><Globe size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Language</span>
+          <div className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-teal-50 text-teal-600 rounded-lg"><Globe size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Language</span>
             </div>
-            <select value={language} onChange={(e) => setLanguage(e.target.value)} style={{ padding: "8px", borderRadius: "8px", border: "1px solid var(--plu-border)", backgroundColor: "var(--plu-surface)", color: "var(--plu-text)" }}>
+            <select value={language} onChange={(e) => setLanguage(e.target.value)} className="p-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 text-sm">
               <option>English</option>
               <option>Luganda</option>
               <option>Swahili</option>
@@ -152,115 +139,85 @@ export default function Settings() {
         </div>
 
         {/* App Permissions */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-muted)", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>App Permissions</h3>
-        <div style={{ backgroundColor: "var(--plu-surface)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)", marginBottom: "24px" }}>
-          
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", borderBottom: "1px solid var(--plu-border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#FCE4EC", borderRadius: "8px", color: "#C2185B" }}><Camera size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Camera Access</span>
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">App Permissions</h3>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6 shadow-sm">
+          <div className="flex items-center justify-between p-4 border-b border-gray-100">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-pink-50 text-pink-600 rounded-lg"><Camera size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Camera Access</span>
             </div>
             <Toggle isOn={cameraPerm} onToggle={() => setCameraPerm(!cameraPerm)} />
           </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E0F7FA", borderRadius: "8px", color: "#006064" }}><MapPin size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Location Services</span>
+          <div className="flex items-center justify-between p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-cyan-50 text-cyan-600 rounded-lg"><MapPin size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Location Services</span>
             </div>
             <Toggle isOn={locationPerm} onToggle={() => setLocationPerm(!locationPerm)} />
           </div>
         </div>
 
         {/* Data & Storage */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-muted)", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>Data & Storage</h3>
-        <div style={{ backgroundColor: "var(--plu-surface)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)", marginBottom: "24px" }}>
-          
-          <button onClick={clearCache} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", borderBottom: "1px solid var(--plu-border)", background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#F3E5F5", borderRadius: "8px", color: "#7B1FA2" }}><Database size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Clear Cache</span>
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Data & Storage</h3>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6 shadow-sm">
+          <button onClick={clearCache} className="flex items-center justify-between w-full p-4 border-b border-gray-100 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-purple-50 text-purple-600 rounded-lg"><Database size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Clear Cache</span>
             </div>
-            <span style={{ fontSize: "13px", color: "var(--plu-muted)" }}>14.2 MB</span>
+            <span className="text-xs text-gray-500">14.2 MB</span>
           </button>
-
-          <button onClick={() => alert("Downloading your data as JSON...")} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#E8EAF6", borderRadius: "8px", color: "#303F9F" }}><Download size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Download My Data</span>
+          <button onClick={() => alert("Downloading your data...")} className="flex items-center justify-between w-full p-4 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><Download size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Download My Data</span>
             </div>
-            <ChevronRight size={18} color="var(--plu-muted)" />
+            <ChevronRight size={18} className="text-gray-400" />
           </button>
         </div>
 
         {/* Legal & About */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-muted)", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>Legal & About</h3>
-        <div style={{ backgroundColor: "var(--plu-surface)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--plu-border)", marginBottom: "24px" }}>
-          
-          <div onClick={() => setOpenSection(openSection === 'terms' ? null : 'terms')} style={{ cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px", borderBottom: openSection === 'terms' ? "1px solid var(--plu-border)" : "none" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{ padding: "8px", backgroundColor: "#F5F5F5", borderRadius: "8px", color: "#616161" }}><FileText size={18} /></div>
-                <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Terms of Service</span>
-              </div>
-              {openSection === 'terms' ? <ChevronUp size={18} color="var(--plu-muted)" /> : <ChevronDown size={18} color="var(--plu-muted)" />}
+        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Legal & About</h3>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6 shadow-sm">
+          <button onClick={() => alert("Terms of Service opened")} className="flex items-center justify-between w-full p-4 border-b border-gray-100 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-gray-100 text-gray-600 rounded-lg"><FileText size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Terms of Service</span>
             </div>
-            {openSection === 'terms' && (
-              <div style={{ padding: "16px", backgroundColor: "var(--plu-bg)", fontSize: "13px", color: "var(--plu-muted)", lineHeight: "1.5" }}>
-                By using PLU Mobi, you agree to our Terms of Service. You must be a registered member of the Patriotic League of Uganda. Any misuse of the platform will result in account suspension.
-              </div>
-            )}
-          </div>
-
-          <div onClick={() => setOpenSection(openSection === 'privacy' ? null : 'privacy')} style={{ cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px", borderBottom: openSection === 'privacy' ? "1px solid var(--plu-border)" : "none" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{ padding: "8px", backgroundColor: "#F5F5F5", borderRadius: "8px", color: "#616161" }}><Eye size={18} /></div>
-                <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>Privacy Policy</span>
-              </div>
-              {openSection === 'privacy' ? <ChevronUp size={18} color="var(--plu-muted)" /> : <ChevronDown size={18} color="var(--plu-muted)" />}
+            <ChevronRight size={18} className="text-gray-400" />
+          </button>
+          <button onClick={() => alert("Privacy Policy opened")} className="flex items-center justify-between w-full p-4 border-b border-gray-100 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-gray-100 text-gray-600 rounded-lg"><Eye size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">Privacy Policy</span>
             </div>
-            {openSection === 'privacy' && (
-              <div style={{ padding: "16px", backgroundColor: "var(--plu-bg)", fontSize: "13px", color: "var(--plu-muted)", lineHeight: "1.5" }}>
-                We collect your name, PC number, and phone number to verify your identity. Your data is encrypted and never sold to third parties.
-              </div>
-            )}
-          </div>
-
-          <div onClick={() => setOpenSection(openSection === 'about' ? null : 'about')} style={{ cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px", borderBottom: openSection === 'about' ? "1px solid var(--plu-border)" : "none" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{ padding: "8px", backgroundColor: "#F5F5F5", borderRadius: "8px", color: "#616161" }}><Info size={18} /></div>
-                <span style={{ fontSize: "15px", fontWeight: "500", color: "var(--plu-text)" }}>About PLU Mobi</span>
-              </div>
-              {openSection === 'about' ? <ChevronUp size={18} color="var(--plu-muted)" /> : <ChevronDown size={18} color="var(--plu-muted)" />}
+            <ChevronRight size={18} className="text-gray-400" />
+          </button>
+          <button onClick={() => alert("PLU Mobi v3.0.0")} className="flex items-center justify-between w-full p-4 hover:bg-gray-50">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-gray-100 text-gray-600 rounded-lg"><Info size={18} /></div>
+              <span className="text-sm font-semibold text-gray-900">About PLU Mobi</span>
             </div>
-            {openSection === 'about' && (
-              <div style={{ padding: "16px", backgroundColor: "var(--plu-bg)", fontSize: "13px", color: "var(--plu-muted)", lineHeight: "1.5" }}>
-                PLU Mobi v3.0.0<br/>
-                Built for the Patriotic League of Uganda.<br/>
-                © 2026 PLU. All rights reserved.
-              </div>
-            )}
-          </div>
+            <ChevronRight size={18} className="text-gray-400" />
+          </button>
         </div>
 
         {/* Danger Zone */}
-        <h3 style={{ fontSize: "12px", fontWeight: "bold", color: "#E60012", textTransform: "uppercase", marginBottom: "8px", paddingLeft: "8px" }}>Danger Zone</h3>
-        <div style={{ backgroundColor: "#FFF1F1", borderRadius: "16px", overflow: "hidden", border: "1px solid #FFCDD2", marginBottom: "24px" }}>
-          <button onClick={handleDeleteAccount} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px", background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{ padding: "8px", backgroundColor: "#FFCDD2", borderRadius: "8px", color: "#B71C1C" }}><Trash2 size={18} /></div>
-              <span style={{ fontSize: "15px", fontWeight: "bold", color: "#B71C1C" }}>Delete Account</span>
+        <h3 className="text-xs font-bold text-red-600 uppercase tracking-wider mb-2 px-2">Danger Zone</h3>
+        <div className="bg-red-50 rounded-2xl border border-red-200 overflow-hidden mb-6 shadow-sm">
+          <button onClick={handleDeleteAccount} className="flex items-center justify-between w-full p-4 hover:bg-red-100">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-red-200 text-red-700 rounded-lg"><Trash2 size={18} /></div>
+              <span className="text-sm font-bold text-red-700">Delete Account</span>
             </div>
-            <ChevronRight size={18} color="#B71C1C" />
+            <ChevronRight size={18} className="text-red-700" />
           </button>
         </div>
 
         {/* Logout Button */}
         <button 
           onClick={handleLogout}
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%", padding: "16px", backgroundColor: "var(--plu-surface)", color: "#E60012", fontWeight: "bold", fontSize: "15px", borderRadius: "16px", border: "1px solid #FFCDD2", cursor: "pointer" }}
+          className="flex items-center justify-center gap-2 w-full p-4 bg-white text-red-600 font-bold text-sm rounded-2xl border border-red-200 shadow-sm hover:bg-red-50 mb-8"
         >
           <LogOut size={18} /> Sign Out
         </button>
@@ -269,32 +226,32 @@ export default function Settings() {
       {/* Modals */}
       {modalOpen === "personal" && (
         <Modal title="Personal Information" onClose={() => setModalOpen(null)}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div className="flex flex-col gap-4">
             <div>
-              <label style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-text)" }}>FULL NAME</label>
-              <input type="text" defaultValue={user?.name || "PLU Member"} style={{ width: "100%", padding: "12px", borderRadius: "8px", border: "1px solid var(--plu-border)", marginTop: "4px", backgroundColor: "var(--plu-bg)", color: "var(--plu-text)" }} />
+              <label className="text-xs font-bold text-gray-700">FULL NAME</label>
+              <input type="text" defaultValue={user?.name || "PLU Member"} className="w-full mt-1 p-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
             </div>
             <div>
-              <label style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-text)" }}>PHONE NUMBER</label>
-              <input type="text" defaultValue={user?.phone || "+256 700 000 000"} style={{ width: "100%", padding: "12px", borderRadius: "8px", border: "1px solid var(--plu-border)", marginTop: "4px", backgroundColor: "var(--plu-bg)", color: "var(--plu-text)" }} />
+              <label className="text-xs font-bold text-gray-700">PHONE NUMBER</label>
+              <input type="text" defaultValue={user?.phone || "+256 700 000 000"} className="w-full mt-1 p-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
             </div>
-            <button onClick={() => setModalOpen(null)} style={{ width: "100%", padding: "14px", backgroundColor: "#E5B800", color: "#000", fontWeight: "bold", borderRadius: "8px", border: "none", marginTop: "8px" }}>Save Changes</button>
+            <button onClick={() => setModalOpen(null)} className="w-full py-3 bg-yellow-400 text-black font-bold rounded-lg mt-2">Save Changes</button>
           </div>
         </Modal>
       )}
 
       {modalOpen === "security" && (
         <Modal title="Security Settings" onClose={() => setModalOpen(null)}>
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div className="flex flex-col gap-4">
             <div>
-              <label style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-text)" }}>CURRENT 6-DIGIT PIN</label>
-              <input type="password" maxLength={6} style={{ width: "100%", padding: "12px", borderRadius: "8px", border: "1px solid var(--plu-border)", marginTop: "4px", backgroundColor: "var(--plu-bg)", color: "var(--plu-text)" }} />
+              <label className="text-xs font-bold text-gray-700">CURRENT 6-DIGIT PIN</label>
+              <input type="password" maxLength={6} className="w-full mt-1 p-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400" />
             </div>
             <div>
-              <label style={{ fontSize: "12px", fontWeight: "bold", color: "var(--plu-text)" }}>NEW 6-DIGIT PIN</label>
-              <input type="password" maxLength={6} style={{ width: "100%", padding: "12px", borderRadius: "8px", border: "1px solid var(--plu-border)", marginTop: "4px", backgroundColor: "var(--plu-bg)", color: "var(--plu-text)" }} />
+              <label className="text-xs font-bold text-gray-700">NEW 6-DIGIT PIN</label>
+              <input type="password" maxLength={6} className="w-full mt-1 p-3 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400" />
             </div>
-            <button onClick={() => setModalOpen(null)} style={{ width: "100%", padding: "14px", backgroundColor: "#388E3C", color: "#FFF", fontWeight: "bold", borderRadius: "8px", border: "none", marginTop: "8px" }}>Update PIN</button>
+            <button onClick={() => setModalOpen(null)} className="w-full py-3 bg-green-600 text-white font-bold rounded-lg mt-2">Update PIN</button>
           </div>
         </Modal>
       )}
