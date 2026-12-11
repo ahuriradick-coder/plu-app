@@ -38,7 +38,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
   const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
 
   return (
-    <div className="min-h-screen w-full flex flex-col" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="w-full" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       <header
         className="sticky top-0 z-30 w-full"
         style={{ background: SURF, borderBottom: `1px solid ${BORDER}` }}
@@ -103,7 +103,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
         </div>
       </header>
 
-      <main className="flex-1 w-full">
+      <main className="w-full">
         <div className="max-w-md mx-auto px-4 pt-4 pb-28">
           {children}
         </div>
@@ -114,6 +114,7 @@ export function PageHeader({ icon, title, description, actions, children, varian
     </div>
   );
 }
+
 
 
 
