@@ -6,6 +6,8 @@ import Dashboard from "./pages/Dashboard";
 const Splash = lazy(() => import("./pages/Splash"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Settings = lazy(() => import("./pages/Settings"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const Verify = lazy(() => import("./pages/Verify"));
 const Manifesto = lazy(() => import("./pages/Manifesto"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Docs = lazy(() => import("./pages/Docs"));
@@ -30,6 +32,8 @@ export default function App() {
           <Route path="/" element={<Splash />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/verify" element={<Verify />} />
           <Route path="/manifesto" element={<Manifesto />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/docs" element={<Docs />} />
