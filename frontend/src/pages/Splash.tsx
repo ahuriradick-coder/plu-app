@@ -19,6 +19,11 @@ export default function Splash() {
   const login = useAuth((s: any) => s.login);
   const verifyMfa = useAuth((s: any) => s.verifyMfa);
 
+  // Splash animation state
+  const [showSplash, setShowSplash] = useState(true);
+  const [exiting, setExiting] = useState(false);
+
+  // Auth state
   const [view, setView] = useState<"login"|"mfa"|"forgot"|"reset"|"register"|"success">("login");
   const [identifier, setIdentifier] = useState("");
   const [pin, setPin] = useState("");
@@ -49,6 +54,22 @@ export default function Splash() {
 
   const firstRef = useRef<HTMLInputElement>(null);
   const mfaRef = useRef<HTMLInputElement>(null);
+
+  // --- Splash timer ---
+  useEffect(() => {
+    if (sessionStorage.getItem("plu_splash_seen")) {
+      setShowSplash(false);
+      return;
+    }
+    const t = setTimeout(() => {
+      setExiting(true);
+      setTimeout(() => {
+        setShowSplash(false);
+        sessionStorage.setItem("plu_splash_seen", "1");
+      }, 600);
+    }, 3500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (view === "login") firstRef.current?.focus();
@@ -170,6 +191,34 @@ export default function Splash() {
     color: INK,
   });
 
+  // --- SPLASH SCREEN RENDER ---
+  if (showSplash) {
+    return (
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFD400] overflow-hidden">
+        <div className={`transition-all duration-700 transform ${exiting ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`}>
+           <div className="relative w-[280px] aspect-[382/523] flex flex-col items-center">
+              <img src="/splash/layers/ribbon.png" alt="" className="absolute top-[5%] w-[80%] animate-wipe" />
+              <img src="/splash/layers/lion.png" alt="" className="absolute top-[22%] w-[70%] animate-lion" />
+              <img src="/splash/layers/line1.png" alt="" className="absolute top-[58%] w-[85%] animate-up-1" />
+              <img src="/splash/layers/line2.png" alt="" className="absolute top-[70%] w-[70%] animate-up-2" />
+              <img src="/splash/layers/line3.png" alt="" className="absolute top-[85%] w-[60%] animate-up-3" />
+           </div>
+        </div>
+        <style>{`
+          @keyframes wipe { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+          @keyframes lionIn { 0% { clip-path: inset(100% 0 0); transform: translateY(10px); } 100% { clip-path: inset(0 0 0 0); transform: translateY(0); } }
+          @keyframes slideUp { 0% { transform: translateY(100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+          .animate-wipe { animation: wipe 0.8s ease-out 0.2s both; }
+          .animate-lion { animation: lionIn 1.2s ease-out 0.6s both; }
+          .animate-up-1 { animation: slideUp 0.8s ease-out 1.5s both; }
+          .animate-up-2 { animation: slideUp 0.8s ease-out 1.8s both; }
+          .animate-up-3 { animation: slideUp 0.8s ease-out 2.1s both; }
+        `}</style>
+      </div>
+    );
+  }
+
+  // --- MAIN LOGIN RENDER ---
   return (
     <div className="relative min-h-screen w-full flex flex-col overflow-hidden" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
       
@@ -187,7 +236,6 @@ export default function Splash() {
       {/* Header (Top Left Logo) */}
       <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-between px-5 pt-5 pb-3">
         <div className="flex items-center gap-2.5">
-          {/* This is the tiny top-left logo. You can keep it or remove it. */}
           <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-full object-cover shadow border-2 border-white/30" />
           <div>
             <p className="text-[11px] font-black tracking-wider uppercase leading-none drop-shadow-md text-white">PLU Mobi</p>
@@ -196,9 +244,8 @@ export default function Splash() {
         </div>
       </header>
 
-      {/* Main content - Pushed down 35vh to clear the face */}
-      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[35vh] pb-8 flex flex-col justify-start">
-        
+      {/* Main content */}
+      <main className="relative z-10 flex-1 w-full max-w-md mx-auto px-5 pt-[30vh] pb-8 flex flex-col justify-start">
         <div style={{ background: SURF, borderColor: BORDER }} className="border rounded-3xl p-6 shadow-2xl">
           {error && (
             <div className="mb-4 p-3 rounded-xl text-xs font-medium flex items-start gap-2.5" style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#991B1B" }}>
@@ -214,9 +261,8 @@ export default function Splash() {
           {view === "login" && (
             <form onSubmit={submitLogin} className="space-y-4">
               
-              {/* The Lion Logo now INSIDE the white card */}
               <div className="flex justify-center mb-4">
-                <img src="/plu-logo-circle.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm" />
+                <img src="/plu-logo-circle.png" alt="PLU Logo" className="w-16 h-16 rounded-full object-cover shadow-sm bg-white" />
               </div>
 
               <div className="text-center mb-6">
@@ -403,4 +449,3 @@ export default function Splash() {
     </div>
   );
 }
-
