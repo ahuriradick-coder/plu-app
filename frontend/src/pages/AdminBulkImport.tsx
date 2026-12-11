@@ -19,7 +19,7 @@ export default function AdminBulkImport() {
     <>
       <PageHeader title="Bulk Import" description="Import members from CSV or manual entry." />
 
-      <Card className="max-w-2xl">
+      <Card className="max-w-md">
         <CardBody>
           <p className="text-muted mb-4">
             Welcome to the Bulk Import page. Use the form below to interact with this module.
@@ -49,3 +49,4 @@ export default function AdminBulkImport() {
     </>
   );
 }
+

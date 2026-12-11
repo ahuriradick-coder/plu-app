@@ -45,7 +45,7 @@ export default function CorrTrack() {
   const currentIdx = data ? stageIndex(data.stage) : -1;
 
   return (
-    <div className="max-w-3xl mx-auto animate-page-in">
+    <div className="max-w-md mx-auto animate-page-in">
       <PageHeader title="Track Your Report" description="Enter your tracking code to see the status." />
       <form onSubmit={track} className="flex gap-2 mb-4">
         <Input value={code} onChange={e => setCode(e.target.value.toUpperCase())} placeholder="PLU-COR-XXXX-XXXX" className="flex-1 font-mono uppercase" required disabled={busy} />
@@ -101,3 +101,4 @@ export default function CorrTrack() {
     </div>
   );
 }
+

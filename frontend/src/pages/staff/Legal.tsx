@@ -1,4 +1,11 @@
-﻿import StaffDash from "./StaffDash";
-export default function LegalDash() {
-  return <StaffDash role="legal" title="Legal Dashboard" color="legal" />;
+﻿import { PageHeader } from "../../components/ui/PageHeader";
+
+export default function Legal() {
+  return (
+    <PageHeader title="Legal" variant="admin">
+      <div className="p-6 bg-white rounded-2xl border border-gray-200 text-center">
+        <p className="text-sm text-gray-500">This section is under construction.</p>
+      </div>
+    </PageHeader>
+  );
 }

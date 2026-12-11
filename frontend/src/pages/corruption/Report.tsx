@@ -57,7 +57,7 @@ export default function CorrReport() {
   }
 
   if (trackingCode) return (
-    <div className="max-w-2xl mx-auto animate-page-in">
+    <div className="max-w-md mx-auto animate-page-in">
       <Card className="border-2 border-success/30 bg-success/5">
         <CardBody className="text-center space-y-4 p-8">
           <CheckCircle className="w-16 h-16 text-success mx-auto" />
@@ -90,7 +90,7 @@ export default function CorrReport() {
   );
 
   return (
-    <div className="max-w-3xl mx-auto animate-page-in">
+    <div className="max-w-md mx-auto animate-page-in">
       <PageHeader title="Report Corruption" description="Your identity is protected. Encrypted under whistleblower standards." />
 
       <Card className="mb-4"><CardBody className="p-3">
@@ -176,3 +176,4 @@ export default function CorrReport() {
     </div>
   );
 }
+

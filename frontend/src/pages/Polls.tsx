@@ -16,7 +16,7 @@ export default function Polls() {
   return (
     <>
       <PageHeader title="Polls" description="Active and past polls across the party." />
-      <div className="space-y-4 max-w-4xl mx-auto">
+      <div className="space-y-4 max-w-md mx-auto">
         <Input placeholder="Search polls..." value={search} onChange={e => setSearch(e.target.value)} />
         <div className="space-y-3">
           {filtered.map(p => (
@@ -40,3 +40,4 @@ export default function Polls() {
     </>
   );
 }
+

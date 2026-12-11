@@ -1,4 +1,11 @@
-﻿import StaffDash from "./StaffDash";
-export default function CourtDash() {
-  return <StaffDash role="court" title="Court Dashboard" color="court" />;
+﻿import { PageHeader } from "../../components/ui/PageHeader";
+
+export default function Court() {
+  return (
+    <PageHeader title="Court" variant="admin">
+      <div className="p-6 bg-white rounded-2xl border border-gray-200 text-center">
+        <p className="text-sm text-gray-500">This section is under construction.</p>
+      </div>
+    </PageHeader>
+  );
 }

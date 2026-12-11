@@ -27,7 +27,7 @@ export default function CorrWall() {
   const filtered = entries.filter(e => !search || (e.trackingCode + (e.summary || "") + (e.location || "")).toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="animate-page-in max-w-4xl mx-auto">
+    <div className="animate-page-in max-w-md mx-auto">
       <PageHeader title="Wall of Justice" description="Public record of corruption cases PLU has formally acted on." />
 
       {stats && (
@@ -78,3 +78,4 @@ export default function CorrWall() {
     </div>
   );
 }
+

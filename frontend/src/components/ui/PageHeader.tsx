@@ -1,44 +1,84 @@
-﻿import { Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { User, ChevronLeft } from "lucide-react";
+import BottomNav from "../BottomNav";
 
-export function PageHeader({
-  icon, title, description, actions,
-}: {
-  icon?: React.ReactNode;
+const Y = "#FFD400";
+const INK = "#111111";
+const MUTE = "#666666";
+const BORDER = "#E5E5E5";
+const BG = "#F7F7F7";
+const SURF = "#FFFFFF";
+
+interface PageHeaderProps {
+  icon?: ReactNode;
   title: string;
   description?: string;
-  actions?: React.ReactNode;
-}) {
+  actions?: ReactNode;
+  children?: ReactNode;
+  variant?: "user" | "admin";
+}
+
+function autoVariant(pathname: string): "user" | "admin" {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/staff")) return "admin";
+  return "user";
+}
+
+export function PageHeader({ icon, title, description, actions, children, variant }: PageHeaderProps) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const v = variant || autoVariant(location.pathname);
+  const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
+
   return (
-    <div className="mb-10 animate-page-in">
-      <div className="relative overflow-hidden rounded-2xl mb-6">
-        <div className="absolute inset-0 shimmer-bg" style={{ background: "var(--plu-grad-hero)", backgroundSize: "300% 300%" }} />
-        <div className="relative px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white">
-          <div className="flex items-start gap-4">
-            {icon && (
-              <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm shrink-0 shadow-lg">
-                {icon}
-              </div>
+    <div className="min-h-screen w-full flex flex-col" style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif" }}>
+      <header
+        className="sticky top-0 z-30 w-full"
+        style={{ background: SURF, borderBottom: `1px solid ${BORDER}` }}
+      >
+        <div className="max-w-md mx-auto flex items-center justify-between px-4 h-14">
+          <div className="flex items-center gap-2.5 min-w0">
+            {!isRoot ? (
+              <button
+                onClick={() => navigate(-1)}
+                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                style={{ background: BG }}
+                aria-label="Back"
+              >
+                <ChevronLeft className="w-5 h-5" style={{ color: INK }} />
+              </button>
+            ) : (
+              <img src="/plu-logo-circle.png" alt="PLU" className="w-9 h-9 rounded-full object-cover shrink-0" />
             )}
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="w-4 h-4 text-white/90" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">PLU Command</span>
+            <div className="min-w-0 flex items-center gap-2">
+              {icon && <div className="w-5 h-5 flex items-center justify-center" style={{ color: INK }}>{icon}</div>}
+              <div className="min-w0">
+                <p className="text-[13px] font-black leading-tight truncate" style={{ color: INK }}>{title}</p>
+                {description && <p className="text-[10px] leading-tight truncate" style={{ color: MUTE }}>{description}</p>}
               </div>
-              <h1 className="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-sm mb-1">{title}</h1>
-              {description && <p className="text-white/90 text-[15px] max-w-xl leading-relaxed">{description}</p>}
-              <p className="text-white/70 text-[10px] font-bold tracking-[0.2em] uppercase mt-2">
-                One God · One People · One Army
-              </p>
             </div>
           </div>
-          {actions && (
-            <div className="flex flex-wrap gap-3 shrink-0">
-              {actions}
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            {actions}
+            <button
+              onClick={() => navigate("/profile")}
+              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+              style={{ background: v === "admin" ? Y : BG }}
+              aria-label="Profile"
+            >
+              <User className="w-4 h-4" style={{ color: INK }} />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
+
+      <main className="flex-1 w-full">
+        <div className="max-w-md mx-auto px-4 pt-4 pb-24">
+          {children}
+        </div>
+      </main>
+
+      <BottomNav variant={v} />
     </div>
   );
 }
-

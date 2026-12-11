@@ -1,4 +1,5 @@
-﻿import { useNavigate } from "react-router-dom";
+﻿import { PageHeader } from "../components/ui/PageHeader";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import {
   Shield, MapPin, ShieldAlert, CheckCircle2, ChevronRight,
@@ -54,7 +55,8 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="animate-page-in">
+    <PageHeader title="Home" variant="user">
+      <div className="animate-page-in">
 
       {/* ============================================================ */}
       {/* 1. HERO: PLU Identity + Welcome — comes FIRST */}
@@ -81,7 +83,7 @@ export default function Dashboard() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3 drop-shadow-sm">
             Welcome back, {firstName}
           </h1>
-          <p className="text-[15px] sm:text-base text-black/85 mb-6 max-w-xl leading-relaxed font-medium">
+          <p className="text-[15px] sm:text-base text-black/85 mb-6 max-w-md leading-relaxed font-medium">
             To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -340,7 +342,8 @@ export default function Dashboard() {
           </div>
         </button>
       </div>
-
-    </div>
+      </div>
+    </PageHeader>
   );
 }
+

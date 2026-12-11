@@ -13,7 +13,7 @@ export default function Landing() {
   ];
 
   return (
-    <div className="animate-page-in max-w-4xl mx-auto">
+    <div className="animate-page-in max-w-md mx-auto">
       <PageHeader icon={<Home className="w-5 h-5" />} title="Welcome to PLU Mobi" description="The digital home of the Patriotic League of Uganda." />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -38,3 +38,4 @@ export default function Landing() {
     </div>
   );
 }
+

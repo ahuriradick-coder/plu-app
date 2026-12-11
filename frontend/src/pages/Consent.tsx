@@ -71,7 +71,7 @@ export default function Consent() {
   const OPTIONAL = ["marketing", "research", "shared"];
 
   return (
-    <div className="animate-page-in max-w-2xl mx-auto">
+    <div className="animate-page-in max-w-md mx-auto">
       <PageHeader
         title="Privacy & Consent"
         description="Your data, your choice — under DPPA 2019 and GDPR."
@@ -153,3 +153,4 @@ export default function Consent() {
     </div>
   );
 }
+

@@ -25,7 +25,7 @@ export default function Notifications() {
   const getIconBg = (t: string, read: boolean) => read ? "bg-surface-alt text-subtle" : (t === "success" ? "bg-success/10 text-success" : t === "warning" ? "bg-warning/10 text-warning" : "bg-info/10 text-info");
 
   return (
-    <div className="animate-page-in max-w-3xl mx-auto">
+    <div className="animate-page-in max-w-md mx-auto">
       <PageHeader
         title="Notifications"
         description={`${NOTIFICATIONS.filter(n => !n.read).length} unread notifications`}
@@ -59,3 +59,4 @@ export default function Notifications() {
     </div>
   );
 }
+

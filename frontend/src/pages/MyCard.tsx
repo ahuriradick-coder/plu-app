@@ -30,7 +30,7 @@ export default function MyCard() {
   }
 
   return (
-    <div className="max-w-lg mx-auto animate-page-in">
+    <div className="max-w-md mx-auto animate-page-in">
       <PageHeader
         title="My Card"
         description="Your digital PLU membership card."
@@ -81,3 +81,4 @@ export default function MyCard() {
     </div>
   );
 }
+
