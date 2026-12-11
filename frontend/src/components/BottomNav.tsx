@@ -1,7 +1,6 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
 import { Home, Settings as SettingsIcon, Shield, Users, AlertTriangle, Moon, Sun } from "lucide-react";
 import { useRole } from "../lib/useRole";
-import { useAuth } from "../lib/auth";
 import { useEffect, useState } from "react";
 
 export default function BottomNav() {
@@ -9,24 +8,12 @@ export default function BottomNav() {
   const navigate = useNavigate();
   const { isAdmin } = useRole();
   
-  // Safely get user
-  let user = null;
-  try {
-    const auth = useAuth();
-    user = auth?.user || (auth as any)?.state?.user;
-  } catch (e) {
-    user = true; // Fallback so nav doesn't disappear
-  }
-
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem("theme") === "dark") {
       document.documentElement.classList.add("dark");
       setIsDark(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      setIsDark(false);
     }
   }, []);
 
@@ -44,9 +31,10 @@ export default function BottomNav() {
     }
   };
 
-  // Hide on splash page
-  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") return null;
-  if (!user) return null;
+  // ONLY hide on the exact Splash/Login page
+  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
+    return null;
+  }
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
