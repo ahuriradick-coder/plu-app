@@ -1,26 +1,23 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
 import { Home, Wallet, Shield, Users, CheckSquare, Menu } from "lucide-react";
 import { useRole } from "../lib/useRole";
-import { useAuth } from "../lib/auth";
+import { useAuth } from "../lib/auth"; // Import auth to check if user is logged in
 
 export default function BottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isAdmin } = useRole();
-  
-  // Safely check auth state (handles Zustand, Context, or standard state)
-  const auth = useAuth();
-  const user = auth?.user || (auth as any)?.state?.user;
+  const user = useAuth((state: any) => state.user); // Check if user is logged in
 
-  // 1. ABSOLUTE HIDE: If we are on the root path (Splash/Login), NEVER render.
-  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
-    return null;
-  }
+  // 1. Hide on Splash/Login screens
+  const hideOnRoutes = ["/", "/login", "/splash", "/consent"];
+  if (hideOnRoutes.includes(location.pathname)) return null;
 
-  // 2. ABSOLUTE HIDE: If there is no user logged in, NEVER render.
-  if (!user) {
-    return null;
-  }
+  // 2. Hide if user is not logged in
+  if (!user) return null;
+
+  // 3. Hide on specific full-screen views if needed (like MyCard maybe?)
+  // if (location.pathname === "/my-card") return null;
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
