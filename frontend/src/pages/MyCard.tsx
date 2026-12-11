@@ -11,7 +11,7 @@ const VERIFY_BASE = "https://plu-app.pages.dev/verify";
 
 export default function MyCard() {
   const navigate = useNavigate();
-  const { user } = useAuth() as any;
+  const { member } = useAuth() as any; const user = member;
   const [qr, setQr] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -81,6 +81,7 @@ export default function MyCard() {
     </div>
   );
 }
+
 
 
 

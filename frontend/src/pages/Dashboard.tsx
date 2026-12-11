@@ -9,10 +9,10 @@ import { Card, CardBody } from "../components/ui/Card";
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user } = useAuth() as any;
-  const userName = user?.name || "PLU Administrator";
+  const { member } = useAuth() as any; const user = member;
+  const userName = user?.name || "Member";
   const firstName = userName.split(" ")[0];
-  const pcNumber = user?.pcNumber || "PC-100019";
+  const pcNumber = user?.pcNumber || "--";
 
   const pluCoreValues = [
     { title: "Patriotism", desc: "Love, loyalty and commitment to Uganda above personal interests." },
@@ -346,6 +346,7 @@ export default function Dashboard() {
     </PageHeader>
   );
 }
+
 
 
 
