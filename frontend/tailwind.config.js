@@ -1,30 +1,31 @@
 ﻿/** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: "class",
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  safelist: [
+    {
+      pattern: /(bg|text|border|ring)-(surface|surface-alt|accent|danger|warning|success|muted|subtle|text|bg|border)/,
+    },
+    "grid-cols-1", "grid-cols-2", "grid-cols-3", "grid-cols-4"
+  ],
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: "#eff6ff", 100: "#dbeafe", 200: "#bfdbfe", 300: "#93c5fd",
-          400: "#60a5fa", 500: "#3b82f6", 600: "#2563eb", 700: "#1d4ed8",
-          800: "#1e40af", 900: "#1e3a8a"
-        },
-        ink: {
-          50: "#f8fafc", 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1",
-          400: "#94a3b8", 500: "#64748b", 600: "#475569", 700: "#334155",
-          800: "#1e293b", 900: "#0f172a", 950: "#020617"
-        }
+        bg: "var(--plu-bg)",
+        surface: "var(--plu-surface)",
+        "surface-alt": "var(--plu-surface-alt)",
+        text: "var(--plu-text)",
+        muted: "var(--plu-muted)",
+        subtle: "var(--plu-subtle)",
+        border: "var(--plu-border)",
+        accent: "var(--plu-accent)",
+        success: "var(--plu-success)",
+        warning: "var(--plu-warning)",
+        danger: "var(--plu-danger)",
       },
-      fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"]
-      },
-      maxWidth: { app: "480px" },
-      animation: {
-        "fade-in": "fade-in 0.3s ease-out",
-        "slide-up": "slide-up 0.4s ease-out"
-      }
-    }
+    },
   },
-  plugins: []
-};
+  plugins: [],
+}
