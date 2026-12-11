@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
-import { LogIn, Eye, ArrowRight } from "lucide-react";
+import { LogIn, Eye, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function Splash() {
   const navigate = useNavigate();
@@ -20,24 +20,30 @@ export default function Splash() {
   };
 
   return (
-    // Background with a beautiful dark gradient so the white card pops
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#1A1A1A] via-[#2A2A2A] to-black">
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style={{ backgroundImage: 'url("/splash/hero.jpg")' }}>
       
-      {/* Decorative background elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[300px] h-[300px] bg-[#E5B800] opacity-10 rounded-full blur-[100px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-[#E5B800] opacity-10 rounded-full blur-[100px]" />
+      {/* 1. THE FIX: DARK GRADIENT OVERLAY */}
+      {/* This darkens the image significantly so white text is perfectly readable */}
+      <div className="absolute inset-0 bg-black/70 bg-gradient-to-t from-black via-black/60 to-black/40 z-0" />
 
-      <div className="relative z-10 w-full max-w-md px-6">
+      <div className="relative z-10 w-full max-w-md p-6 flex flex-col items-center">
         
-        {/* Main Login Card */}
-        <div className="bg-white rounded-3xl shadow-2xl p-8 flex flex-col items-center">
-          
-          <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-16 h-16 rounded-full mb-4 shadow-sm" />
-          
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">Welcome back</h1>
-          <p className="text-sm text-gray-500 mb-8">Sign in to PLU Mobi</p>
+        {/* Header Text - Now perfectly readable against the dark overlay */}
+        <div className="text-center mb-8">
+          <img src="/plu-lion-logo.png" alt="PLU Logo" className="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-[#E5B800] shadow-xl" />
+          <h1 className="text-3xl font-black text-white tracking-tight">Patriotic League</h1>
+          <p className="text-[#E5B800] text-sm font-bold tracking-widest uppercase mt-1">One God · One People · One Army</p>
+          <p className="text-gray-300 text-sm mt-4 max-w-xs mx-auto leading-relaxed">
+            To mobilise Ugandans to fulfil their civic duties as citizens of this land, for the benefit of society as a whole.
+          </p>
+        </div>
 
-          <form onSubmit={handleLogin} className="w-full flex flex-col gap-5">
+        {/* Main Login Card - White Background */}
+        <div className="bg-white rounded-3xl shadow-2xl p-8 w-full">
+          <h2 className="text-2xl font-bold text-gray-900 mb-1">Welcome back</h2>
+          <p className="text-sm text-gray-500 mb-6">Sign in to PLU Mobi</p>
+
+          <form onSubmit={handleLogin} className="w-full flex flex-col gap-4">
             
             <div>
               <label className="block text-xs font-bold text-gray-700 tracking-wider mb-2">PHONE OR PC NUMBER</label>
@@ -87,14 +93,23 @@ export default function Splash() {
               SIGN IN
             </button>
 
-            {/* Large Corruption Button */}
-            <button
-              type="button"
-              onClick={() => navigate("/corruption/report")}
-              className="w-full mt-2 bg-red-50 border border-red-200 text-red-700 font-bold text-sm py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-red-100 transition-colors"
-            >
-              REPORT CORRUPTION <ArrowRight size={16} />
-            </button>
+            {/* Action Buttons in the Card */}
+            <div className="grid grid-cols-2 gap-3 mt-2">
+              <button
+                type="button"
+                onClick={() => navigate("/corruption/report")}
+                className="flex items-center justify-center gap-2 py-3 bg-red-50 text-red-700 font-bold text-xs rounded-xl hover:bg-red-100 transition-colors border border-red-100"
+              >
+                Report Corruption
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/verify")}
+                className="flex items-center justify-center gap-2 py-3 bg-blue-50 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors border border-blue-100"
+              >
+                <ShieldCheck size={16} /> Verify Member
+              </button>
+            </div>
 
             <div className="text-center mt-2 pt-4 border-t border-gray-100">
               <p className="text-sm text-gray-600">
