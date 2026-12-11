@@ -330,9 +330,7 @@ export default function Dashboard() {
         <Card className="border-brand-yellow/50 bg-gradient-to-br from-white to-[#FFFDF0]">
           <CardBody className="p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-brand-black flex items-center justify-center">
-                <span className="text-brand-yellow text-lg font-black">🦁</span>
-              </div>
+              <img src="/plu-logo-circle.png" alt="PLU Lion" className="w-10 h-10 rounded-full object-contain" />
               <div>
                 <h2 className="text-xl font-black text-text tracking-tight">The PLU Standard</h2>
                 <p className="text-xs text-muted font-medium uppercase tracking-wider">Our Core Values</p>
@@ -367,5 +365,6 @@ export default function Dashboard() {
     </div>
   );
 }
+
 
 

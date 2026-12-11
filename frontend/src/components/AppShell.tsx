@@ -41,9 +41,7 @@ export function AppShell() {
       {/* ================= DESKTOP SIDEBAR ================= */}
       <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-gray-200 sticky top-0 h-screen p-4 shrink-0 z-40">
         <button onClick={() => navigate("/dashboard")} className="flex items-center gap-3 px-2 mb-8 group">
-          <div className="w-9 h-9 rounded-lg bg-black flex items-center justify-center transition-transform group-hover:scale-105">
-            <ShieldCheck className="w-5 h-5 text-[#FFC800]" />
-          </div>
+          <img src="/plu-logo-circle.png" alt="PLU" className="w-9 h-9 rounded-lg object-contain" />
           <span className="text-lg font-black tracking-tight text-black">PLU</span>
         </button>
 
@@ -74,9 +72,7 @@ export function AppShell() {
       {/* ================= MOBILE TOP BAR ================= */}
       <div className="lg:hidden fixed top-0 inset-x-0 z-40 bg-white border-b border-gray-200 h-16 px-4 flex items-center justify-between">
         <button onClick={() => navigate("/dashboard")} className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
-            <ShieldCheck className="w-4 h-4 text-[#FFC800]" />
-          </div>
+          <img src="/plu-logo-circle.png" alt="PLU" className="w-8 h-8 rounded-lg object-contain" />
           <span className="font-black text-lg text-black">PLU</span>
         </button>
         <div className="flex items-center gap-3">
@@ -118,9 +114,7 @@ export function AppShell() {
           {/* Gradient Header */}
           <div className="h-20 px-4 flex items-center justify-between shrink-0 relative overflow-hidden" style={{ background: "var(--plu-grad-hero)" }}>
             <div className="flex items-center gap-3 relative z-10">
-              <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center shadow-lg">
-                <ShieldCheck className="w-5 h-5 text-[#FFC800]" />
-              </div>
+              <img src="/plu-logo-circle.png" alt="PLU" className="w-10 h-10 rounded-xl object-contain" />
               <span className="font-black text-white text-xl tracking-tight">Menu</span>
             </div>
             <button onClick={() => setMenuOpen(false)} className="p-2 rounded-full bg-white/20 text-white backdrop-blur-sm relative z-10">
@@ -149,3 +143,4 @@ export function AppShell() {
     </div>
   );
 }
+
