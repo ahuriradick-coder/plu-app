@@ -37,8 +37,8 @@ export function PageHeader({ icon, title, description, actions, children, varian
   const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
 
   return (
-    <div style={{ background: BG, fontFamily: "Inter, system-ui, sans-serif", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <header style={{ position: "sticky", top: 0, zIndex: 30, background: SURF, borderBottom: "1px solid " + BORDER }}>
+    <>
+      <header style={{ position: "sticky", top: 0, zIndex: 30, background: SURF, borderBottom: "1px solid " + BORDER, fontFamily: "Inter, system-ui, sans-serif" }}>
         <div style={{ maxWidth: 448, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", height: 56 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
             {!isRoot ? (
@@ -80,15 +80,9 @@ export function PageHeader({ icon, title, description, actions, children, varian
           </div>
         </div>
       </header>
-
-      <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <div style={{ maxWidth: 448, margin: "0 auto", width: "100%", padding: "16px 16px 112px" }}>
-          {children}
-        </div>
-      </div>
-
+      {children}
       <MoreDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <BottomNav variant={v} />
-    </div>
+    </>
   );
 }
