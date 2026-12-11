@@ -8,71 +8,55 @@ type Item = { label: string; path: string };
 type Section = { title: string; items: Item[]; adminOnly?: boolean };
 
 const SECTIONS: Section[] = [
-  { title: "My PLU", items: [
-    { label: "Dashboard", path: "/dashboard" },
-    { label: "My ID Card", path: "/my-card" },
-    { label: "Notifications", path: "/notifications" },
-            { label: "Verify", path: "/verify" },
-          ]},
-  { title: "Community", items: [
-    { label: "Events", path: "/events" },
-    { label: "Stories", path: "/stories" },
-    { label: "Social", path: "/social" },
-    { label: "Leaderboard", path: "/leaderboard" },
-    { label: "Press Gallery", path: "/press" },
-    { label: "Live Video", path: "/live-video" },
-    { label: "Sewa Selfie", path: "/sewa-selfie" },
-  ]},
-  { title: "Civic Action", items: [
-    { label: "Endorse", path: "/endorse" },
-    { label: "Delegates", path: "/delegates" },
-                  ]},
-  { title: "Elections", items: [
-    { label: "Elections", path: "/elections" },
-    { label: "E-Ballot", path: "/e-ballot" },
-    { label: "Polls", path: "/polls" },
-    { label: "Policy Voting", path: "/policy-voting" },
-  ]},
-  { title: "Corruption", items: [
-    { label: "Report Corruption", path: "/corruption/report" },
-    { label: "Track Report", path: "/corruption/track" },
-    { label: "Corruption Wall", path: "/corruption/wall" },
-  ]},
-  { title: "Info", items: [
-    { label: "Manifesto", path: "/manifesto" },
-    { label: "FAQ", path: "/faq" },
-    { label: "Docs", path: "/docs" },
-                { label: "Officers", path: "/officers" },
-          ]},
-  { title: "Admin", adminOnly: true, items: [
-    { label: "Admin Home", path: "/admin" },
-    { label: "Approvals", path: "/admin/approvals" },
-    { label: "Analytics", path: "/admin/analytics" },
-    { label: "Alerts", path: "/admin/alerts" },
-    { label: "Officers", path: "/admin/officers" },
-    { label: "Events", path: "/admin/events" },
-    { label: "Photos", path: "/admin/photos" },
-    { label: "Points Award", path: "/admin/points" },
-    { label: "Bulk Import", path: "/admin/bulk-import" },
-    { label: "Content Studio", path: "/admin/content-studio" },
-    { label: "Retention", path: "/admin/retention" },
-  ]},
-  { title: "Staff", adminOnly: true, items: [
-    { label: "Staff Dashboard", path: "/staff/dash" },
-    { label: "Review Queue", path: "/staff/review-queue" },
-    { label: "Legal", path: "/staff/legal" },
-    { label: "Investigation", path: "/staff/investigation" },
-    { label: "Prosecution", path: "/staff/prosecution" },
-    { label: "Court", path: "/staff/court" },
-    { label: "Superadmin", path: "/staff/superadmin" },
-  ]},
+  {
+    title: "My PLU",
+    items: [
+      { label: "Dashboard", path: "/dashboard" },
+      { label: "Notifications", path: "/notifications" },
+      { label: "Verify", path: "/verify" },
+      { label: "Settings", path: "/settings" },
+    ],
+  },
+  {
+    title: "Corruption",
+    items: [
+      { label: "Report Corruption", path: "/corruption/report" },
+      { label: "Track Report", path: "/corruption/track" },
+      { label: "Corruption Wall", path: "/corruption/wall" },
+    ],
+  },
+  {
+    title: "Info",
+    items: [
+      { label: "Manifesto", path: "/manifesto" },
+      { label: "FAQ", path: "/faq" },
+      { label: "Docs", path: "/docs" },
+      { label: "Officers", path: "/officers" },
+    ],
+  },
+  {
+    title: "Admin",
+    adminOnly: true,
+    items: [
+      { label: "Admin Home", path: "/admin" },
+      { label: "Approvals", path: "/admin/approvals" },
+      { label: "Analytics", path: "/admin/analytics" },
+      { label: "Alerts", path: "/admin/alerts" },
+      { label: "Officers", path: "/admin/officers" },
+      { label: "Events", path: "/admin/events" },
+      { label: "Photos", path: "/admin/photos" },
+      { label: "Points Award", path: "/admin/points" },
+      { label: "Bulk Import", path: "/admin/bulk-import" },
+      { label: "Content Studio", path: "/admin/content-studio" },
+      { label: "Retention", path: "/admin/retention" },
+    ],
+  },
 ];
 
 export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate();
   const { isAdmin } = useRole();
 
-  // Lock body scroll when open
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
@@ -82,7 +66,6 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  // Close on Escape key
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -91,7 +74,6 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
     return () => window.removeEventListener("keydown", handleEsc);
   }, [open, onClose]);
 
-  // 1. CRITICAL FIX: Do not render anything if closed. This prevents the invisible click-blocker.
   if (!open) return null;
 
   const go = (path: string) => {
@@ -103,7 +85,6 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
 
   const drawerContent = (
     <>
-      {/* 2. Backdrop: Click anywhere outside to close. Fixed inset-0 ensures full screen. */}
       <div 
         onClick={onClose} 
         style={{ 
@@ -115,13 +96,12 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
         }} 
       />
 
-      {/* 3. Drawer Panel: Fixed position from top-right. */}
       <div
         style={{
           position: "fixed",
-          top: 64, // Adjust this if your header is taller
+          top: 64,
           right: 16,
-          width: "calc(100% - 32px)", // Prevents horizontal overflow
+          width: "calc(100% - 32px)",
           maxWidth: 380,
           maxHeight: "calc(100vh - 80px)",
           background: "#FFFFFF",
@@ -147,7 +127,7 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
         
         <div style={{ flex: 1, overflowY: "auto", padding: "8px" }}>
           {visible.map((section, idx) => (
-            <details key={section.title} open={idx < 3} style={{ marginBottom: 4 }}>
+            <details key={section.title} open={idx < 2} style={{ marginBottom: 4 }}>
               <summary
                 style={{
                   cursor: "pointer",
@@ -198,4 +178,3 @@ export default function MoreDrawer({ open, onClose }: { open: boolean; onClose: 
 
   return createPortal(drawerContent, document.body);
 }
-
