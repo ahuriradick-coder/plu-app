@@ -1,7 +1,10 @@
+﻿import { useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { User, ChevronLeft } from "lucide-react";
+import { User, ChevronLeft, LogOut, Sun, Moon } from "lucide-react";
 import BottomNav from "../BottomNav";
+import DarkModeToggle from "../DarkModeToggle";
+import { useAuth } from "../../lib/auth";
 
 const Y = "#FFD400";
 const INK = "#111111";
@@ -27,6 +30,8 @@ function autoVariant(pathname: string): "user" | "admin" {
 export function PageHeader({ icon, title, description, actions, children, variant }: PageHeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const logout = useAuth((s: any) => s.logout);
   const v = variant || autoVariant(location.pathname);
   const isRoot = location.pathname === "/dashboard" || location.pathname === "/admin";
 
@@ -60,14 +65,30 @@ export function PageHeader({ icon, title, description, actions, children, varian
           </div>
           <div className="flex items-center gap-2">
             {actions}
-            <button
-              onClick={() => navigate("/profile")}
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-              style={{ background: v === "admin" ? Y : BG }}
-              aria-label="Profile"
-            >
-              <User className="w-4 h-4" style={{ color: INK }} />
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                style={{ background: v === "admin" ? Y : BG }}
+                aria-label="Menu"
+              >
+                <User className="w-4 h-4" style={{ color: INK }} />
+              </button>
+              {menuOpen && (
+                <div className="absolute right-0 top-11 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden w-44 z-50">
+                  <div className="flex items-center justify-between px-3 py-2.5 border-b border-gray-100">
+                    <span className="text-xs font-bold text-gray-600">Theme</span>
+                    <DarkModeToggle />
+                  </div>
+                  <button
+                    onClick={() => { setMenuOpen(false); logout && logout(); navigate("/"); }}
+                    className="w-full flex items-center gap-2 px-3 py-2.5 text-sm font-bold text-red-600 hover:bg-red-50"
+                  >
+                    <LogOut className="w-4 h-4" /> Sign out
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -82,3 +103,4 @@ export function PageHeader({ icon, title, description, actions, children, varian
     </div>
   );
 }
+
