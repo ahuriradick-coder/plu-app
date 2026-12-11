@@ -322,7 +322,7 @@ export default function Splash() {
  } catch (err: any) { setError(explainError(err)); }
  finally { setBusy(false); }
  }
-     return (
+       return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-[#050505] font-sans selection:bg-[#FFD400] selection:text-black">
       
       {/* ================= BACKGROUND LAYERS ================= */}
@@ -332,8 +332,6 @@ export default function Splash() {
         </div>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,212,0,0.12),transparent_60%)]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/90 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-[#E60012]/5 via-transparent to-[#FFD400]/5"></div>
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay" style={{ backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')" }}></div>
       </div>
 
       {/* ================= MAIN SCROLLABLE CONTAINER ================= */}
@@ -365,7 +363,7 @@ export default function Splash() {
               <img src="/plu-logo-96.png" alt="" className="w-6 h-6 rounded-full border border-[#FFD400]/50 object-cover bg-black" />
               <div className="w-6 h-6 rounded-full bg-[#1a1a1a] border border-white/10 flex items-center justify-center text-[8px] font-bold text-white/60">+255K</div>
             </div>
-            <span className="text-[10px] text-white/50 font-medium tracking-wide">Join the movement across 146 districts</span>
+            <span className="text-[10px] text-white/60 font-medium tracking-wide">Join the movement across 146 districts</span>
           </div>
           
           <h1 className="text-[38px] font-black text-white leading-[1.1] tracking-tight drop-shadow-lg">
@@ -440,72 +438,72 @@ export default function Splash() {
 
             {view === "login" && (
               <form onSubmit={submitLogin} className="space-y-4" noValidate>
-                <div className="relative group">
-                  <input
-                    id="identifier" ref={firstRef} type="text" inputMode="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
-                    value={identifier} onChange={e => { setIdentifier(e.target.value); setFieldError(f => ({...f, identifier: "" })); }}
-                    placeholder=" "
-                    className={`peer w-full h-14 pl-12 pr-10 bg-black/40 border rounded-xl text-white text-[15px] focus:outline-none focus:bg-white/5 transition-all ${fieldError.identifier ? "border-[#E60012]/60" : "border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]"}`}
-                  />
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 peer-focus:text-[#FFD400] transition-colors pointer-events-none" />
-                  <label htmlFor="identifier" className="absolute left-12 top-1/2 -translate-y-1/2 text-white/40 text-[15px] pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-wider peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">
-                    PC Number or Phone
-                  </label>
-                  {identifier && (
-                    <button type="button" onClick={() => setIdentifier("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-1 transition-colors z-10">
-                      <X className="w-4 h-4" />
+                <div>
+                  <label htmlFor="identifier" className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">PC Number or Phone</label>
+                  <div className="relative">
+                    <input
+                      id="identifier" ref={firstRef} type="text" inputMode="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
+                      value={identifier} onChange={e => { setIdentifier(e.target.value); setFieldError(f => ({...f, identifier: "" })); }}
+                      placeholder="e.g. PC-001 or +256..."
+                      className={`w-full h-14 pl-11 pr-10 bg-black/40 border rounded-xl text-white placeholder-white/30 text-[15px] focus:outline-none focus:bg-white/5 transition-all ${fieldError.identifier ? "border-[#E60012]/60" : "border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]"}`}
+                    />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 pointer-events-none" />
+                    {identifier && (
+                      <button type="button" onClick={() => setIdentifier("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-1 transition-colors z-10">
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                  {fieldError.identifier && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1 font-medium">{fieldError.identifier}</p>}
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5 ml-1">
+                    <label htmlFor="pin" className="block text-[11px] font-bold text-white/70 uppercase tracking-widest">6-Digit PIN</label>
+                    <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[11px] font-bold text-[#FFD400] hover:text-white transition-colors">Forgot PIN?</button>
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="pin" type={showPin ? "text" : "password"} inputMode="numeric" autoComplete="current-password" maxLength={6}
+                      value={pin} onChange={e => { setPin(e.target.value.replace(/\D/g, "").slice(0, 6)); setFieldError(f => ({...f, pin: "" })); }}
+                      placeholder="••••••"
+                      className={`w-full h-14 pl-11 pr-12 bg-black/40 border rounded-xl text-white placeholder-white/30 font-mono tracking-[0.3em] text-lg focus:outline-none focus:bg-white/5 transition-all ${fieldError.pin ? "border-[#E60012]/60" : "border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]"}`}
+                    />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 pointer-events-none" />
+                    <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors z-10">
+                      {showPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
-                  )}
+                  </div>
+                  {fieldError.pin && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1 font-medium">{fieldError.pin}</p>}
                 </div>
-                {fieldError.identifier && <p className="text-[11px] text-[#E60012] ml-1 font-medium">{fieldError.identifier}</p>}
 
-                <div className="relative group">
-                  <input
-                    id="pin" type={showPin ? "text" : "password"} inputMode="numeric" autoComplete="current-password" maxLength={6}
-                    value={pin} onChange={e => { setPin(e.target.value.replace(/\D/g, "").slice(0, 6)); setFieldError(f => ({...f, pin: "" })); }}
-                    placeholder=" "
-                    className={`peer w-full h-14 pl-12 pr-12 bg-black/40 border rounded-xl text-white font-mono tracking-[0.3em] text-lg focus:outline-none focus:bg-white/5 transition-all ${fieldError.pin ? "border-[#E60012]/60" : "border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]"}`}
-                  />
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 peer-focus:text-[#FFD400] transition-colors pointer-events-none" />
-                  <label htmlFor="pin" className="absolute left-12 top-1/2 -translate-y-1/2 text-white/40 text-[15px] pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-wider peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">
-                    6-Digit PIN
-                  </label>
-                  <button type="button" onClick={() => setShowPin(!showPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors z-10">
-                    {showPin ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
-                {fieldError.pin && <p className="text-[11px] text-[#E60012] ml-1 font-medium">{fieldError.pin}</p>}
-
-                <div className="flex items-center justify-between pt-1">
+                <div className="space-y-3 pt-2">
                   <label className="flex items-center gap-2.5 cursor-pointer select-none group">
                     <div className="relative flex items-center justify-center w-5 h-5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
                       <input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
                       <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                     </div>
-                    <span className="text-[12px] text-white/60 group-hover:text-white/80 transition-colors">Keep me signed in</span>
+                    <span className="text-[13px] text-white/60 group-hover:text-white/80 transition-colors">Keep me signed in for 30 days</span>
                   </label>
-                  <button type="button" onClick={() => { setView("forgot"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[12px] font-bold text-[#FFD400] hover:text-white transition-colors">
-                    Forgot PIN?
-                  </button>
-                </div>
 
-                <label className="flex items-start gap-2.5 cursor-pointer select-none group">
-                  <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
-                    <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setFieldError(f => ({...f, consent: "" })); }} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
-                    <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
-                  </div>
-                  <span className="text-[12px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
-                    I agree to the{" "}
-                    <button type="button" onClick={() => setModal("terms")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Terms</button>{" "}
-                    and{" "}
-                    <button type="button" onClick={() => setModal("privacy")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Privacy Policy</button>
-                  </span>
-                </label>
-                {fieldError.consent && <p className="text-[11px] text-[#E60012] ml-1 font-medium">{fieldError.consent}</p>}
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                    <div className="relative flex items-center justify-center w-5 h-5 mt-0.5 rounded border border-white/20 bg-black/40 group-hover:border-[#FFD400]/50 transition-colors">
+                      <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setFieldError(f => ({...f, consent: "" })); }} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
+                      <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                    </div>
+                    <span className="text-[13px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
+                      I agree to the{" "}
+                      <button type="button" onClick={() => setModal("terms")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Terms</button>{" "}
+                      and{" "}
+                      <button type="button" onClick={() => setModal("privacy")} className="text-[#FFD400] hover:underline hover:text-white transition-colors font-medium">Privacy Policy</button>
+                    </span>
+                  </label>
+                  {fieldError.consent && <p className="text-[11px] text-[#E60012] ml-1 font-medium">{fieldError.consent}</p>}
+                </div>
 
                 <button
                   type="submit" disabled={busy}
-                  className="w-full mt-2 h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] relative overflow-hidden group"
+                  className="w-full mt-4 h-14 bg-[#FFD400] text-black font-black text-[15px] uppercase tracking-wide rounded-xl flex items-center justify-center gap-2 hover:bg-[#E5B800] active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_0_20px_rgba(255,212,0,0.2)] hover:shadow-[0_0_30px_rgba(255,212,0,0.4)] relative overflow-hidden group"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shimmer" />
                   {busy ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
@@ -520,7 +518,7 @@ export default function Splash() {
                   <span className="flex items-center gap-1 text-[10px] text-white/60"><CheckCircle2 className="w-3 h-3" /> 255K+ members</span>
                 </div>
 
-                <div className="text-center pt-2">
+                <div className="text-center pt-4 mt-2 border-t border-white/5">
                   <p className="text-[13px] text-white/50">
                     New to PLU?{" "}
                     <button type="button" onClick={() => { setView("register"); setError(""); setSuccess(""); setFieldError({}); }} className="text-[#FFD400] font-bold hover:text-white transition-colors inline-flex items-center gap-1">
@@ -547,50 +545,55 @@ export default function Splash() {
                   <div className="h-1 flex-1 rounded-full bg-white/10"></div>
                 </div>
 
-                <div className="relative group">
-                  <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder=" " required
-                    className={"peer w-full h-14 px-4 pt-4 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regName? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
-                  <label className="absolute left-4 top-4 text-white/40 text-sm pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">Full Name</label>
+                <div>
+                  <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">Full Name</label>
+                  <input type="text" value={regName} onChange={e => setRegName(e.target.value)} maxLength={80} placeholder="Your full name" required
+                    className={"w-full h-14 px-4 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regName? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
+                  {fieldError.regName && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1">{fieldError.regName}</p>}
                 </div>
-                {fieldError.regName && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regName}</p>}
 
-                <div className="relative group">
-                  <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder=" " required
-                    className={"peer w-full h-14 px-4 pt-4 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regPhone? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
-                  <label className="absolute left-4 top-4 text-white/40 text-sm pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">Phone Number</label>
+                <div>
+                  <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">Phone Number</label>
+                  <input type="tel" value={regPhone} onChange={e => setRegPhone(e.target.value)} placeholder="+256 779 100 099" required
+                    className={"w-full h-14 px-4 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regPhone? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
+                  {fieldError.regPhone && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1">{fieldError.regPhone}</p>}
                 </div>
-                {fieldError.regPhone && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regPhone}</p>}
 
-                <div className="relative group">
-                  <input type={regShowPin? "text": "password"} inputMode="numeric" maxLength={6} value={regPin}
-                    onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder=" " required
-                    className={"peer w-full h-14 px-4 pt-4 pr-12 bg-black/40 border rounded-xl text-white font-mono tracking-widest focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regPin? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
-                  <label className="absolute left-4 top-4 text-white/40 text-sm pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">6-Digit PIN</label>
-                  <button type="button" onClick={() => setRegShowPin(!regShowPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors z-10">
-                    {regShowPin? <EyeOff className="w-4 h-4" />: <Eye className="w-4 h-4" />}
-                  </button>
+                <div>
+                  <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">6-Digit PIN</label>
+                  <div className="relative">
+                    <input type={regShowPin? "text": "password"} inputMode="numeric" maxLength={6} value={regPin}
+                      onChange={e => setRegPin(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="Choose a 6-digit PIN" required
+                      className={"w-full h-14 px-4 pr-12 bg-black/40 border rounded-xl text-white placeholder-white/30 font-mono tracking-widest focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regPin? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
+                    <button type="button" onClick={() => setRegShowPin(!regShowPin)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFD400] p-1 transition-colors z-10">
+                      {regShowPin? <EyeOff className="w-5 h-5" />: <Eye className="w-5 h-5" />}
+                    </button>
+                  </div>
+                  {fieldError.regPin && <p className="text-[11px] text-[#E60012] mt-1.5 ml-1">{fieldError.regPin}</p>}
                 </div>
-                {fieldError.regPin && <p className="text-[11px] text-[#E60012] mt-1">{fieldError.regPin}</p>}
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="relative group">
-                    <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
-                      className={"w-full h-14 px-3 pt-4 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:border-[#FFD400] transition-all appearance-none" + (fieldError.regSex? " border-[#E60012]/60" : " border-white/10")}>
-                      <option value="" className="bg-[#0a0a0a]">Select Sex</option>
-                      <option value="MALE" className="bg-[#0a0a0a]">Male</option>
-                      <option value="FEMALE" className="bg-[#0a0a0a]">Female</option>
-                    </select>
-                    <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
+                  <div>
+                    <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">Sex</label>
+                    <div className="relative">
+                      <select value={regSex} onChange={e => setRegSex(e.target.value as "MALE"|"FEMALE"|"")}
+                        className={"w-full h-14 px-3 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:border-[#FFD400] transition-all appearance-none" + (fieldError.regSex? " border-[#E60012]/60" : " border-white/10")}>
+                        <option value="" className="bg-[#0a0a0a]">Select</option>
+                        <option value="MALE" className="bg-[#0a0a0a]">Male</option>
+                        <option value="FEMALE" className="bg-[#0a0a0a]">Female</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-none" />
+                    </div>
                   </div>
-                  <div className="relative group">
-                    <input type="number" value={regAge} onChange={e => setRegAge(e.target.value)} placeholder=" " min="16" max="120"
-                      className={"peer w-full h-14 px-4 pt-4 bg-black/40 border rounded-xl text-white text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regAge? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
-                    <label className="absolute left-4 top-4 text-white/40 text-sm pointer-events-none transition-all peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#FFD400] peer-focus:font-bold peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-[#FFD400] peer-[:not(:placeholder-shown)]:font-bold">Age</label>
+                  <div>
+                    <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">Age</label>
+                    <input type="number" value={regAge} onChange={e => setRegAge(e.target.value)} placeholder="18" min="16" max="120"
+                      className={"w-full h-14 px-4 bg-black/40 border rounded-xl text-white placeholder-white/30 text-sm focus:outline-none focus:bg-white/5 transition-all" + (fieldError.regAge? " border-[#E60012]/60" : " border-white/10 focus:border-[#FFD400] focus:ring-1 focus:ring-[#FFD400]")} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-white/60 uppercase tracking-wider mb-1.5">Pathway</label>
+                  <label className="block text-[11px] font-bold text-white/70 uppercase tracking-widest mb-1.5 ml-1">Pathway</label>
                   <div className="grid grid-cols-2 gap-2 p-1 bg-black/40 border border-white/10 rounded-xl">
                     <button type="button" onClick={() => setRegPathway("UGANDA")} className={"py-2.5 rounded-lg text-sm font-bold transition-all " + (regPathway === "UGANDA"? "bg-[#FFD400] text-black shadow-lg" : "text-white/60 hover:text-white")}>Uganda</button>
                     <button type="button" onClick={() => setRegPathway("DIASPORA")} className={"py-2.5 rounded-lg text-sm font-bold transition-all " + (regPathway === "DIASPORA"? "bg-[#FFD400] text-black shadow-lg" : "text-white/60 hover:text-white")}>Diaspora</button>
@@ -608,7 +611,7 @@ export default function Splash() {
                     <input type="checkbox" checked={regConsent} onChange={e => setRegConsent(e.target.checked)} className="absolute opacity-0 w-full h-full cursor-pointer peer" />
                     <div className="w-2.5 h-2.5 rounded-sm bg-[#FFD400] opacity-0 peer-checked:opacity-100 transition-opacity"></div>
                   </div>
-                  <span className="text-[12px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
+                  <span className="text-[13px] text-white/60 leading-snug group-hover:text-white/80 transition-colors">
                     I agree to the <button type="button" onClick={() => setModal("terms")} className="text-[#FFD400] hover:underline font-medium">Terms</button> and <button type="button" onClick={() => setModal("privacy")} className="text-[#FFD400] hover:underline font-medium">Privacy Policy</button>
                   </span>
                 </label>
