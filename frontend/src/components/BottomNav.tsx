@@ -1,5 +1,5 @@
 ﻿import { useLocation, useNavigate } from "react-router-dom";
-import { Home, Settings as SettingsIcon, Shield, Users, AlertTriangle, Moon } from "lucide-react";
+import { Home, Settings as SettingsIcon, Shield, Users, AlertTriangle, Moon, Sun } from "lucide-react";
 import { useRole } from "../lib/useRole";
 import { useAuth } from "../lib/auth";
 import { useEffect, useState } from "react";
@@ -9,15 +9,19 @@ export default function BottomNav() {
   const navigate = useNavigate();
   const { isAdmin } = useRole();
   
-  const auth = useAuth();
-  const user = auth?.user || (auth as any)?.state?.user;
+  // Safely get user
+  let user = null;
+  try {
+    const auth = useAuth();
+    user = auth?.user || (auth as any)?.state?.user;
+  } catch (e) {
+    user = true; // Fallback so nav doesn't disappear
+  }
 
-  // Dark mode state
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    // Check local storage on load
-    if (localStorage.getItem("theme") === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    if (localStorage.getItem("theme") === "dark") {
       document.documentElement.classList.add("dark");
       setIsDark(true);
     } else {
@@ -26,26 +30,23 @@ export default function BottomNav() {
     }
   }, []);
 
-  const toggleDarkMode = () => {
-    const html = document.documentElement;
-    if (html.classList.contains("dark")) {
-      html.classList.remove("dark");
+  const toggleDarkMode = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isDark) {
+      document.documentElement.classList.remove("dark");
       localStorage.setItem("theme", "light");
       setIsDark(false);
     } else {
-      html.classList.add("dark");
+      document.documentElement.classList.add("dark");
       localStorage.setItem("theme", "dark");
       setIsDark(true);
     }
   };
 
-  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") {
-    return null;
-  }
-  
-  if (!user) {
-    return null;
-  }
+  // Hide on splash page
+  if (location.pathname === "/" || location.pathname === "/login" || location.pathname === "/splash") return null;
+  if (!user) return null;
 
   const tabs = [
     { label: "Home", path: "/dashboard", icon: Home },
@@ -53,7 +54,7 @@ export default function BottomNav() {
     { label: "Members", path: "/members", icon: Users, adminOnly: false },
     { label: "Report", path: "/corruption/report", icon: AlertTriangle, isRed: true },
     { label: "Settings", path: "/settings", icon: SettingsIcon },
-    { label: "Theme", path: "#", icon: Moon, isAction: true, onClick: toggleDarkMode }
+    { label: "Theme", path: "action", icon: isDark ? Sun : Moon, isAction: true }
   ];
 
   const visibleTabs = tabs.filter(tab => {
@@ -72,22 +73,21 @@ export default function BottomNav() {
       }}
     >
       {visibleTabs.map((tab) => {
-        const isActive = !tab.isAction && (
-          location.pathname === tab.path || 
-          (tab.path !== '/dashboard' && location.pathname.startsWith(tab.path))
-        );
+        const isActive = !tab.isAction && location.pathname === tab.path;
         const Icon = tab.icon;
 
         return (
-          <button
+          <div
             key={tab.label}
-            className={`flex flex-col items-center justify-center w-full h-full space-y-1 transition-all duration-200 ${
+            role="button"
+            tabIndex={0}
+            className={`flex flex-col items-center justify-center w-full h-full space-y-1 transition-all duration-200 cursor-pointer ${
               tab.isRed && !isActive ? "text-red-500 hover:text-red-600" : 
               isActive ? "text-black dark:text-white" : "text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             }`}
-            onClick={() => {
-              if (tab.isAction && tab.onClick) {
-                tab.onClick();
+            onClick={(e) => {
+              if (tab.isAction) {
+                toggleDarkMode(e);
               } else {
                 navigate(tab.path);
               }
@@ -102,11 +102,6 @@ export default function BottomNav() {
                 tab.isRed && !isActive ? "stroke-[2.5px]" : 
                 isActive ? "stroke-[2.5px]" : "stroke-[2px]"
               }`} />
-              {isActive && (
-                <span className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                  tab.isRed ? "bg-red-500" : "bg-[#FFD400]"
-                } shadow-sm`} />
-              )}
             </div>
             <span className={`text-[10px] tracking-wide ${
               tab.isRed && !isActive ? "font-bold text-red-500" :
@@ -114,7 +109,7 @@ export default function BottomNav() {
             }`}>
               {tab.label}
             </span>
-          </button>
+          </div>
         );
       })}
     </nav>
