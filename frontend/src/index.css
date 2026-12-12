@@ -2,34 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --plu-bg: #F7F7F7;
-  --plu-surface: #FFFFFF;
-  --plu-surface-alt: #F0F0F0;
-  --plu-text: #111111;
-  --plu-muted: #666666;
-  --plu-subtle: #999999;
-  --plu-border: #E5E5E5;
-  --plu-accent: #FFD400;
-  --plu-danger: #E60012;
-  --plu-warning: #F59E0B;
-  --plu-success: #10B981;
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+  }
+  .dark body {
+    @apply bg-gray-950 text-gray-100;
+  }
 }
 
-body {
-  background-color: var(--plu-bg);
-  color: var(--plu-text);
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Dark Mode Variables */
-.dark {
-  --plu-bg: #0F172A;
-  --plu-surface: #1E293B;
-  --plu-surface-alt: #334155;
-  --plu-text: #F8FAFC;
-  --plu-muted: #94A3B8;
-  --plu-subtle: #64748B;
-  --plu-border: #334155;
+/* Hide scrollbar for clean mobile feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }

@@ -1,16 +1,16 @@
-﻿import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { RoleGuard } from "./components/RoleGuard";
 import BottomNav from "./components/BottomNav";
 import Dashboard from "./pages/Dashboard";
+import Settings from "./pages/Settings";
+import Members from "./pages/Members";
 const Splash = lazy(() => import("./pages/Splash"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Settings = lazy(() => import("./pages/Settings"));
+const Report = lazy(() => import("./pages/Report"));
+const Track = lazy(() => import("./pages/Track"));
+const Wall = lazy(() => import("./pages/Wall"));
 const Notifications = lazy(() => import("./pages/Notifications"));
-const Verify = lazy(() => import("./pages/Verify"));
-const CorrReport = lazy(() => import("./pages/Report"));
-const CorrTrack = lazy(() => import("./pages/Track"));
-const CorrWall = lazy(() => import("./pages/Wall"));
 const Manifesto = lazy(() => import("./pages/Manifesto"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Docs = lazy(() => import("./pages/Docs"));
@@ -30,16 +30,16 @@ const AdminRetention = lazy(() => import("./pages/RetentionDashboard"));
 export default function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-bg text-muted">Loading...</div>}>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-gray-50 text-gray-500">Loading...</div>}>
         <Routes>
           <Route path="/" element={<Splash />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/members" element={<Members />} />
+          <Route path="/corruption/report" element={<Report />} />
+          <Route path="/corruption/track" element={<Track />} />
+          <Route path="/corruption/wall" element={<Wall />} />
           <Route path="/notifications" element={<Notifications />} />
-          <Route path="/verify" element={<Verify />} />
-          <Route path="/corruption/report" element={<CorrReport />} />
-          <Route path="/corruption/track" element={<CorrTrack />} />
-          <Route path="/corruption/wall" element={<CorrWall />} />
           <Route path="/manifesto" element={<Manifesto />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/docs" element={<Docs />} />
@@ -55,8 +55,6 @@ export default function App() {
           <Route path="/admin/bulk-import" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminBulkImport /></RoleGuard>} />
           <Route path="/admin/content-studio" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminContentStudio /></RoleGuard>} />
           <Route path="/admin/retention" element={<RoleGuard allowedRoles={["SUPER_ADMIN", "PARTY_ADMIN"]}><AdminRetention /></RoleGuard>} />
-          <Route path="/members" element={<div className="p-8 text-center mt-20"><h1 className="text-2xl font-bold">Members Directory</h1><p className="text-gray-500 mt-2">Coming soon...</p></div>} />
-          <Route path="/wallet" element={<div className="p-8 text-center mt-20"><h1 className="text-2xl font-bold">Wallet</h1><p className="text-gray-500 mt-2">Coming soon...</p></div>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -64,5 +62,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
-
